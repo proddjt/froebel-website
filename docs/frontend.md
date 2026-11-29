@@ -1,0 +1,206 @@
+# Frontend
+
+Reference for the Froebel website's frontend (`frontend/`): stack, structure, conventions and how to change things. **Read this before writing frontend code**, and update it (and its changelog) in the same PR as any change to the structure, conventions or tooling described here.
+
+> AI assistants: treat this file as the source of truth for the frontend's intended structure and conventions. If what you observe in the code differs from it, report the difference instead of silently "fixing" either side. Setup steps for humans are in [`frontend/README.md`](../frontend/README.md); the database is in [`database.md`](database.md).
+
+Last verified against the code: **2026-11-29**.
+
+---
+
+## 1. Stack
+
+| Layer      | What                                                                      | Version (see `package.json`) |
+| ---------- | ------------------------------------------------------------------------- | ---------------------------- |
+| Framework  | Next.js, App Router, React Compiler                                       | `next` 16.4.6                |
+| UI runtime | React                                                                     | 19.3.1                       |
+| Language   | TypeScript, `strict`                                                      | 5                            |
+| UI library | Mantine (`core`, `dates`, `carousel`, `modals`, `notifications`, `hooks`) | 9.8                          |
+| CMS        | Payload (Postgres adapter, Lexical editor, S3 storage)                    | 3.94                         |
+| Icons      | `lucide-react`                                                            | 1.x                          |
+| Dates      | `dayjs` (via `@mantine/dates`)                                            | 1.11                         |
+| Font       | Nunito Variable, self-hosted (`@fontsource-variable/nunito`)              |                              |
+| Hosting    | Vercel (`frontend/vercel.json`)                                           |                              |
+
+Runtime: Node **≥ 26.13.1**, **npm only** (`package-lock.json`, CI runs `npm ci`). `package.json` must keep `"type": "module"` (see README § Troubleshooting).
+
+**This is Next.js 16, not the version in your training data.** Before using any Next.js API, read the matching guide in `frontend/node_modules/next/dist/docs/` and heed deprecations. Enabled in `next.config.ts`: `cacheComponents`, `partialPrefetching`, `reactCompiler`.
+
+## 2. Ground rules
+
+1. **The public site is in Italian.** Routes, page copy, `lang="it"` and metadata are Italian. English placeholder text exists only in the dev-only demo (section 4).
+2. **Mantine first.** Build UI from Mantine components and theme tokens (`src/theme.ts`); don't add another UI/CSS framework (no Tailwind, no styled-components). Custom styling goes in CSS modules (`*.module.css`) next to the component.
+3. **Site facts live in one place:** `src/config/site.ts` (name, address, phones, emails, school codes, social links, hours). Never hard-code them in components.
+4. **Content editable by the school goes in Payload**, not in code (section 6). Code holds layout and structure only.
+5. **Generated files are not edited by hand** (section 8).
+6. **Accessibility matters** (this is a school site, with a public accessibility statement): keep the theme's AA contrast, give images meaningful `alt` (decorative → `alt=""`), use real headings in order, keep `focusRing: "auto"`.
+7. **Secrets never reach the browser.** Only `NEXT_PUBLIC_*` variables may be read in client components; anything else stays server-side.
+
+## 3. Folder layout
+
+```
+frontend/
+├── src/
+│   ├── app/
+│   │   ├── (froebel)/            # Public site (root layout, lang="it")
+│   │   │   ├── layout.tsx        # <html>, fonts, Mantine CSS, Providers, metadata from site.ts
+│   │   │   ├── page.tsx          # "/" → redirect("/home")
+│   │   │   ├── home/  contatti/  dove-siamo/  struttura/  lavora-con-noi/
+│   │   │   ├── didattica/{nido,infanzia,primaria}/
+│   │   │   └── extra/{gite,pn,pnrr,pon}/
+│   │   ├── (payload)/            # Payload admin (/admin) and API (/api, /api/graphql…) — generated
+│   │   ├── mantine/              # Dev-only demo: /mantine, /mantine/kitchensink (404 in production)
+│   │   └── my-route/route.ts     # Payload's sample custom route (placeholder, see section 9)
+│   ├── components/
+│   │   ├── Providers.tsx         # MantineProvider + DatesProvider(it) + Notifications + ModalsProvider
+│   │   └── mantine/              # Demo components: SiteHeader, SiteFooter, Landing, NewsCard, PhotoCarousel, Kitchensink
+│   ├── collections/              # Payload collections (Users, Media)
+│   ├── config/site.ts            # School information (single source of truth)
+│   ├── demo/content.ts           # Placeholder data for the demo pages
+│   ├── lib/supabase-env.ts       # Reads DB / Storage env vars for Payload
+│   ├── migrations/               # Payload migrations (generated)
+│   ├── payload.config.ts         # Payload configuration
+│   ├── payload-types.ts          # Payload types (generated)
+│   └── theme.ts                  # Mantine theme
+├── public/                       # Static assets (public/demo/* = demo images)
+├── next.config.ts  postcss.config.mjs  eslint.config.mjs  .prettierrc.json  vercel.json
+└── .env.example                  # Every env var, explained
+```
+
+There is **no top-level `src/app/layout.tsx`**: each route group has its own root layout (`(froebel)`, `(payload)`, `mantine`), each rendering its own `<html>`. A new top-level area needs its own layout or must live inside an existing group.
+
+Import alias: `@/*` → `src/*`; `@payload-config` → `src/payload.config.ts`.
+
+## 4. Routes
+
+### Public site — `src/app/(froebel)/`
+
+| URL                   | Page                           | Status |
+| --------------------- | ------------------------------ | ------ |
+| `/`                   | redirects to `/home`           | done   |
+| `/home`               | Home                           | stub   |
+| `/didattica/nido`     | Asilo nido                     | stub   |
+| `/didattica/infanzia` | Scuola dell'infanzia           | stub   |
+| `/didattica/primaria` | Scuola primaria                | stub   |
+| `/struttura`          | The building and facilities    | stub   |
+| `/extra/gite`         | School trips                   | stub   |
+| `/extra/pn`           | PN funding projects            | stub   |
+| `/extra/pnrr`         | PNRR funding projects          | stub   |
+| `/extra/pon`          | PON funding projects           | stub   |
+| `/dove-siamo`         | Where we are (map, directions) | stub   |
+| `/contatti`           | Contacts                       | stub   |
+| `/lavora-con-noi`     | Work with us                   | stub   |
+
+"Stub" = the page only renders its name. Route segments are **Italian, lowercase, kebab-case**. Each page should export `metadata` with an Italian `title` (the layout's template appends `| Istituto Froebel`).
+
+The public layout has **no header/footer yet**; the demo `SiteHeader`/`SiteFooter` are the visual reference.
+
+### Payload — `src/app/(payload)/`
+
+`/admin` (admin panel, Italian by default, English selectable), `/api/*` (REST), `/api/graphql`, `/api/graphql-playground`. All generated by Payload: don't edit.
+
+### Dev-only demo — `src/app/mantine/`
+
+`/mantine` (landing mockup) and `/mantine/kitchensink` (component gallery). The layout calls `notFound()` when `NODE_ENV === "production"` and sets `robots: noindex`. Uses English placeholder data from `src/demo/content.ts`. It is the **visual reference** for the real site: when building a real page, move/adapt the component out of `components/mantine/` (and off `demo/content.ts`) rather than importing demo code from the public site.
+
+## 5. Styling and theme
+
+Defined in `src/theme.ts`, applied by `Providers.tsx` (`forceColorScheme="light"`: **light mode only**).
+
+- **Primary colour:** custom `cyan`, primary shade **7** (`#0b7285`, 5.6:1 with white). Shades 6–9 were darkened for WCAG AA; don't swap back to Mantine's stock cyan.
+- `autoContrast: true` (black/white text picked automatically on filled components).
+- Default gradient `cyan.7 → teal.5`.
+- **Typography:** Nunito Variable for body and headings; headings weight 800 (h1 900), `textWrap: balance`.
+- **Radius:** default `md`; `Button`/`Badge` `xl` (pill), `Card`/`Paper` `lg`. `Container` default size `lg`.
+- **Section colour coding** (`theme.other.sectionColors`, type `SectionKey`): kindergarten → `orange`, middle school → `grape`, events → `pink`, notices → `cyan`. Use these for badges, card borders and news categories instead of picking colours ad hoc.
+- `theme.other.decorationColors`: `yellow.3`, `pink.3`, `cyan.4` (hero shapes).
+- Use CSS variables (`var(--mantine-primary-color-filled)`, `var(--mantine-color-orange-5)`…) rather than hex values.
+- PostCSS: `postcss-preset-mantine` + `$mantine-breakpoint-{xs,sm,md,lg,xl}` variables (36/48/62/75/88 em) for CSS modules.
+- Mantine stylesheets are imported in the route group's layout (`@mantine/core/styles.css` first, then `carousel`, `dates`, `notifications`). Adding a Mantine package with its own CSS → add its import there.
+
+Dates: `DatesProvider` locale is `it`. Format dates for visitors in Italian (`it-IT`). The demo's `formatDate` uses `en-GB` and is demo-only.
+
+## 6. Data and content
+
+| Kind of data                            | Where it lives                                                                                                    | How the frontend gets it                                                                   |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| School facts (address, phones, codes…)  | `src/config/site.ts`                                                                                              | `import { site } from "@/config/site"`                                                     |
+| Editable content (pages, news, images…) | Payload, schema `public` ([database.md § 3](database.md#3-schema-public-payload-cms))                             | Payload Local API in Server Components: `getPayload({ config })` from `@payload-config`    |
+| Uploaded files                          | Supabase Storage bucket `media` (public)                                                                          | `media.url` from Payload; `next/image` is allowed for the Supabase host (`next.config.ts`) |
+| Booking availability / requests         | Supabase, schema `froebel_booking` ([database.md § 4–5](database.md#4-schema-froebel_booking-appointment-system)) | supabase-js with the publishable key (not wired yet, see section 9)                        |
+
+Payload collections today: `users` (admin accounts) and `media` (uploads, required `alt`, publicly readable). There are no content collections yet (pages, news, events, documents). Adding one is a **database change**: follow [database.md § 7](database.md#7-how-to-change-the-database) (collection → `npm run dev` → `generate:types` → `migrate:create`).
+
+Server vs client:
+
+- Pages and layouts are **Server Components** by default; fetch Payload data there.
+- Add `"use client"` only to components that need state, effects, event handlers or client-only Mantine features (carousel, modals, notifications…). Pass data to them as props.
+- Mantine components work in Server Components only when they don't need client features; when in doubt, keep the interactive part in a small client component.
+
+## 7. Environment variables
+
+All documented in `frontend/.env.example`; copy to `frontend/.env` (dev Supabase project only, never production values locally).
+
+| Variable                                                                           | Used by                                                    | Exposed to browser |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------ |
+| `PAYLOAD_SECRET`                                                                   | Payload                                                    | no                 |
+| `DATABASE_URL`, `DATABASE_PASSWORD`                                                | Payload (`lib/supabase-env.ts`)                            | no                 |
+| `NEXT_PUBLIC_SUPABASE_URL`                                                         | Storage URLs, `next/image` host                            | yes                |
+| `SUPABASE_STORAGE_BUCKET`                                                          | Payload storage (default `media`)                          | no                 |
+| `SUPABASE_S3_REGION`, `SUPABASE_S3_ACCESS_KEY_ID`, `SUPABASE_S3_SECRET_ACCESS_KEY` | Payload storage (empty locally → uploads go to local disk) | no                 |
+
+A new variable must be added to `.env.example` (with an explanation and where to find it), to Vercel for both Preview and Production, and to this table.
+
+## 8. Generated files (don't edit)
+
+| File / folder                                                      | Regenerate with                                          |
+| ------------------------------------------------------------------ | -------------------------------------------------------- |
+| `src/payload-types.ts`                                             | `npm run generate:types` (also by `npm run dev`)         |
+| `src/app/(payload)/**` (layout, admin, api)                        | Payload; `importMap.js` via `npm run generate:importmap` |
+| `src/migrations/**`                                                | `npm run migrate:create`                                 |
+| `frontend/AGENTS.md`, block between `BEGIN/END:nextjs-agent-rules` | `next dev` (commit as-is; edit only outside the block)   |
+| `.next/`, `next-env.d.ts`, route types                             | `next dev` / `npx next typegen`                          |
+
+These are ignored by ESLint (`eslint.config.mjs`).
+
+## 9. Conventions
+
+- **Formatting:** Prettier (`.prettierrc.json`: 100 columns, 2 spaces, double quotes, semicolons, trailing commas, LF). ESLint reports any formatting difference as an error (`prettier/prettier`).
+- **Lint:** `eslint-config-next` core-web-vitals + TypeScript.
+- **Components:** PascalCase file per component, named exports (`export function NewsCard`), props typed inline or with a local `type`. Pages use `export default function Page()`.
+- **Layout props:** use Next's generated `LayoutProps<"/route">` / `PageProps<"/route">` types (run `npx next typegen` if missing).
+- **Links:** internal links through `next/link` (`<Anchor component={NextLink} href=…>`).
+- **Images:** decorative → `alt=""`; content images → descriptive Italian `alt` (Payload's `media.alt`).
+- **Icons:** `lucide-react`; mark decorative icons `aria-hidden`.
+- **Language:** code, comments and identifiers in English; user-facing text in Italian.
+
+### Checks before pushing (same as CI)
+
+```bash
+npx next typegen
+npm run types:check
+npm run lint
+npm run format:check
+npm run build
+```
+
+CI: `.github/workflows/ci.yml`, job "Typecheck & build", runs on pushes to non-`main` branches and PRs into `main`/`staging`. `main` changes only through PRs. Production deploys run `payload migrate` before `next build` (`build:vercel`); Preview deploys don't.
+
+## 10. Known gaps / to do
+
+- All public pages are stubs; no real header, footer or navigation in `(froebel)` yet.
+- No Payload content collections (pages, news, events, documents) yet; the demo uses `src/demo/content.ts`.
+- Booking system not wired: `@supabase/supabase-js` is not installed and there is no publishable-key env var (e.g. `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`) yet. When adding it, follow [database.md § 5](database.md#5-access-rules) (read only `unavailable_slots`; insert appointments without `.select()`) and add the variable to section 7.
+- `src/app/my-route/route.ts` is Payload's sample route (`GET /my-route`); remove it or replace it with a real one.
+- `src/theme.ts`'s comment and `frontend/README.md` § 9 still describe an old `src/app/layout.tsx` and a `/` → `/mantine` redirect; the actual structure is the route groups in section 3.
+- No `sitemap.ts`, `robots.ts`, favicon/OG image set or structured data (school `LocalBusiness`/`School`) yet.
+- No privacy policy, cookie notice or accessibility statement pages yet (linked as plain text in the demo footer).
+- No tests.
+
+## 11. Changelog
+
+Newest first.
+
+### 2026-11-29: document created
+
+- Documented the current state: Next.js 16 + Mantine 9 + Payload 3, route groups `(froebel)`, `(payload)`, `mantine`, theme, conventions and gaps.
