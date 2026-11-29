@@ -1,3 +1,5 @@
+import "../globals.css";
+
 import "@fontsource-variable/nunito";
 
 import "@mantine/core/styles.css";
