@@ -44,7 +44,6 @@ frontend/
 │   ├── app/
 │   │   ├── (froebel)/            # Public site (root layout, lang="it")
 │   │   │   ├── layout.tsx        # <html>, fonts, Mantine CSS, Providers, metadata from site.ts
-│   │   │   ├── page.tsx          # "/" → redirect("/home")
 │   │   │   ├── home/  contatti/  dove-siamo/  struttura/  lavora-con-noi/
 │   │   │   ├── didattica/{nido,infanzia,primaria}/
 │   │   │   └── extra/{gite,pn,pnrr,pon}/
@@ -58,6 +57,8 @@ frontend/
 │   ├── config/site.ts            # School information (single source of truth)
 │   ├── demo/content.ts           # Placeholder data for the demo pages
 │   ├── lib/supabase-env.ts       # Reads DB / Storage env vars for Payload
+│   ├── lib/supabase/client.ts    # createClient(): supabase-js for Client Components
+│   ├── lib/supabase/server.ts    # createServerClient(): supabase-js for server code (cookies)
 │   ├── migrations/               # Payload migrations (generated)
 │   ├── payload.config.ts         # Payload configuration
 │   ├── payload-types.ts          # Payload types (generated)
@@ -77,7 +78,7 @@ Import alias: `@/*` → `src/*`; `@payload-config` → `src/payload.config.ts`.
 
 | URL                   | Page                           | Status |
 | --------------------- | ------------------------------ | ------ |
-| `/`                   | redirects to `/home`           | done   |
+| `/`                   | redirects to `/home` (307, in `next.config.ts` `redirects()`) | done   |
 | `/home`               | Home                           | stub   |
 | `/didattica/nido`     | Asilo nido                     | stub   |
 | `/didattica/infanzia` | Scuola dell'infanzia           | stub   |
@@ -127,7 +128,7 @@ Dates: `DatesProvider` locale is `it`. Format dates for visitors in Italian (`it
 | School facts (address, phones, codes…)  | `src/config/site.ts`                                                                                              | `import { site } from "@/config/site"`                                                     |
 | Editable content (pages, news, images…) | Payload, schema `public` ([database.md § 3](database.md#3-schema-public-payload-cms))                             | Payload Local API in Server Components: `getPayload({ config })` from `@payload-config`    |
 | Uploaded files                          | Supabase Storage bucket `media` (public)                                                                          | `media.url` from Payload; `next/image` is allowed for the Supabase host (`next.config.ts`) |
-| Booking availability / requests         | Supabase, schema `froebel_booking` ([database.md § 4–5](database.md#4-schema-froebel_booking-appointment-system)) | supabase-js with the publishable key (not wired yet, see section 9)                        |
+| Booking availability / requests         | Supabase, schema `froebel_booking` ([database.md § 4–5](database.md#4-schema-froebel_booking-appointment-system)) | supabase-js with the publishable key: `@/lib/supabase/client` or `@/lib/supabase/server`  |
 
 Payload collections today: `users` (admin accounts) and `media` (uploads, required `alt`, publicly readable). There are no content collections yet (pages, news, events, documents). Adding one is a **database change**: follow [database.md § 7](database.md#7-how-to-change-the-database) (collection → `npm run dev` → `generate:types` → `migrate:create`).
 
@@ -146,6 +147,7 @@ All documented in `frontend/.env.example`; copy to `frontend/.env` (dev Supabase
 | `PAYLOAD_SECRET`                                                                   | Payload                                                    | no                 |
 | `DATABASE_URL`, `DATABASE_PASSWORD`                                                | Payload (`lib/supabase-env.ts`)                            | no                 |
 | `NEXT_PUBLIC_SUPABASE_URL`                                                         | Storage URLs, `next/image` host                            | yes                |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`                                             | supabase-js clients (`lib/supabase/`)                      | yes                |
 | `SUPABASE_STORAGE_BUCKET`                                                          | Payload storage (default `media`)                          | no                 |
 | `SUPABASE_S3_REGION`, `SUPABASE_S3_ACCESS_KEY_ID`, `SUPABASE_S3_SECRET_ACCESS_KEY` | Payload storage (empty locally → uploads go to local disk) | no                 |
 
@@ -190,7 +192,7 @@ CI: `.github/workflows/ci.yml`, job "Typecheck & build", runs on pushes to non-`
 
 - All public pages are stubs; no real header, footer or navigation in `(froebel)` yet.
 - No Payload content collections (pages, news, events, documents) yet; the demo uses `src/demo/content.ts`.
-- Booking system not wired: `@supabase/supabase-js` is not installed and there is no publishable-key env var (e.g. `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`) yet. When adding it, follow [database.md § 5](database.md#5-access-rules) (read only `unavailable_slots`; insert appointments without `.select()`) and add the variable to section 7.
+- Booking system not wired: the Supabase clients exist (`src/lib/supabase/`) but nothing uses them yet. Follow [database.md § 5](database.md#5-access-rules) (read only `unavailable_slots`; insert appointments without `.select()`). No generated database types yet, and no `proxy.ts` refreshing Supabase Auth sessions (needed once staff log in through Supabase Auth).
 - `src/app/my-route/route.ts` is Payload's sample route (`GET /my-route`); remove it or replace it with a real one.
 - `src/theme.ts`'s comment and `frontend/README.md` § 9 still describe an old `src/app/layout.tsx` and a `/` → `/mantine` redirect; the actual structure is the route groups in section 3.
 - No `sitemap.ts`, `robots.ts`, favicon/OG image set or structured data (school `LocalBusiness`/`School`) yet.
@@ -200,6 +202,15 @@ CI: `.github/workflows/ci.yml`, job "Typecheck & build", runs on pushes to non-`
 ## 11. Changelog
 
 Newest first.
+
+### 2026-11-29: Supabase clients
+
+- Added `src/lib/supabase/client.ts` (`createClient()`, browser) and `src/lib/supabase/server.ts` (`createServerClient()`, async, reads/writes auth cookies via `next/headers`), both on `@supabase/ssr` with the publishable key.
+- New env var `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (`.env.example`, section 7).
+
+### 2026-11-29: `/` redirect moved to `next.config.ts`
+
+- Removed `src/app/(froebel)/page.tsx` (it only called `redirect("/home")`). With `cacheComponents` and `partialPrefetching` on, Next validates `instant` navigation by rendering each segment, and a page that always throws `NEXT_REDIRECT` fails that check. The redirect is now a non-permanent `redirects()` entry in `next.config.ts`.
 
 ### 2026-11-29: document created
 
