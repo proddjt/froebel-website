@@ -36,6 +36,8 @@
     "@payloadcms/richtext-lexical": "^3.94.2",
     "@payloadcms/storage-s3": "^3.94.2",
     "@payloadcms/translations": "^3.94.2",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.2",
     "dayjs": "^1.11.23",
     "embla-carousel": "^8.6.0",
     "embla-carousel-autoplay": "^8.6.0",
