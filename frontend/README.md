@@ -92,6 +92,8 @@ There are two Supabase projects:
 
 All `.env*` files except `.env.example` are git-ignored. Put local-only overrides in `frontend/.env.local`.
 
+The database layout, access rules and changelog are in [`docs/database.md`](../docs/database.md): read it before changing anything in Supabase.
+
 ### Changing collections (database schema)
 
 While developing, `npm run dev` applies collection changes directly to `froebel-payload-dev`, and regenerates `src/payload-types.ts`. Production changes only through migrations. Before committing a schema change:
