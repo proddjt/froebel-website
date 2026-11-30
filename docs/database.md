@@ -152,12 +152,12 @@ supabase.schema("froebel_booking").from("appointments").insert({ ... });
 
 These live in the Supabase dashboard and can't be read or set through SQL migrations. Keep both projects the same and update this table when you change them.
 
-| Setting                                     | Intended value                            | Status                                                             |
-| ------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------ |
-| Data API → Exposed schemas                  | `froebel_booking` only (not `public`)     | Set on dev 2026-11-29 (not readable via SQL); **check production** |
-| Authentication → Allow new users to sign up | **Off** (staff accounts created manually) | **Check on both**                                                  |
-| Storage bucket `media`                      | Exists, public                            | Verified on both (2026-11-29)                                      |
-| Storage → S3 access keys                    | One pair per environment                  | Production keys must not be in local files                         |
+| Setting                                     | Intended value                            | Status                                                                                |
+| ------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------- |
+| Data API → Exposed schemas                  | `froebel_booking` only (not `public`)     | Set on dev 2026-11-29 (not readable via SQL); **check production**                    |
+| Authentication → Allow new users to sign up | **Off** (staff accounts created manually) | **Check on both.** Critical: every Supabase Auth user can log into Payload (`/admin`) |
+| Storage bucket `media`                      | Exists, public                            | Verified on both (2026-11-29)                                                         |
+| Storage → S3 access keys                    | One pair per environment                  | Production keys must not be in local files                                            |
 
 ## 7. How to change the database
 
@@ -177,13 +177,18 @@ Never change one project by hand in the dashboard without doing the same to the 
 
 - **No double-booking protection in the database.** A visitor can insert an appointment for a slot already in `unavailable_slots`; only the app's own check stops it. Candidate fix: a check in `appointments_insert_public`, or a trigger.
 - `date` / `time` are `text`, not `date` / `time`: formats aren't enforced, and sorting/comparison depends on everyone using `YYYY-MM-DD` / `HH:MM`.
-- Staff auth: `authenticated` means a **Supabase Auth** user. Payload admin users (`public.users`) are a separate system; if staff should manage bookings from Payload's admin panel, this needs extra wiring (server-side with `service_role`).
+- Staff auth: Supabase Auth is the only login (`/froebel-admin/login`). Payload users (`public.users`) are linked to Supabase Auth users **by email** and created automatically on first visit to `/admin` (see `frontend/src/lib/supabase/payload-strategy.ts`, [frontend.md § 4](frontend.md#4-routes)). Changing a staff member's email in Supabase means changing it in Payload too. Payload's `hash`/`salt` columns are kept but no longer used. No roles yet: any Supabase Auth user is staff.
 - `unavailable_appointment_times.date_id` is nullable, but rows without a day have no meaning yet (ignored by the view).
 - Payload's admin has no email adapter yet (password-reset emails only go to the server log).
 
 ## 9. Changelog
 
 Newest first. One entry per change, applied to both projects unless stated.
+
+### 2026-11-30: Payload login through Supabase Auth (no schema change)
+
+- No SQL, no Payload migration: `Users` keeps its auth columns (`disableLocalStrategy.enableFields`).
+- Payload admin access now comes from the Supabase Auth session; `public.users` rows are matched by email and created on first login. Staff accounts are managed in Supabase → Authentication → Users (both projects). Each existing Payload admin needs a Supabase Auth user with the same email.
 
 ### 2026-11-29: `froebel_booking_baseline`
 
