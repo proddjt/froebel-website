@@ -61,7 +61,7 @@
     "postcss-preset-mantine": "^1.18.0",
     "postcss-simple-vars": "^7.0.1",
     "prettier": "3.10.1",
-    "typescript": "^5"
+    "typescript": "^6"
   },
   "allowScripts": {
     "esbuild@0.18.20": true,
