@@ -1,0 +1,31 @@
+"use server";
+
+import { safeNextPath } from "@/lib/staff-routes";
+import { createServerClient } from "@/lib/supabase/server";
+
+export type LoginResult = { data: string; error: null } | { data: null; error: string };
+
+/**
+ * Staff login (Supabase Auth). Runs on the server so the session cookies are
+ * set on the response; the same session then opens /froebel-admin and /admin.
+ */
+export async function loginStaff(
+  email: string,
+  password: string,
+  next?: string | null,
+): Promise<LoginResult> {
+  if (!email || !password) return { data: null, error: "Email e password sono obbligatori" };
+
+  const supabase = await createServerClient();
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+
+  if (error) {
+    if (error.code === "invalid_credentials") {
+      return { data: null, error: "Email o password non corretti" };
+    }
+    console.error("[staff login]", error);
+    return { data: null, error: "Accesso non riuscito. Riprova tra qualche minuto." };
+  }
+
+  return { data: safeNextPath(next), error: null };
+}
