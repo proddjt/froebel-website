@@ -1,6 +1,8 @@
 import { createServerClient as createSupabaseServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 
+import type { Database } from "@/types/supabase/database.generated";
+
 /**
  * Supabase client for Server Components, Server Actions and Route Handlers.
  *
@@ -25,7 +27,7 @@ export async function createServerClient() {
     );
   }
 
-  return createSupabaseServerClient(url, key, {
+  return createSupabaseServerClient<Database>(url, key, {
     cookies: {
       getAll() {
         return cookieStore.getAll();

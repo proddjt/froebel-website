@@ -1,5 +1,7 @@
 "use server";
 
+import { connection } from "next/server";
+
 import { safeNextPath } from "@/lib/staff-routes";
 import { createServerClient } from "@/lib/supabase/server";
 
@@ -31,6 +33,12 @@ export const loginStaff = async (
 };
 
 export const getUser = async () => {
+  // getClaims() checks the token's expiry against Date.now(). With
+  // partialPrefetching, Next prerenders the staff pages with the session
+  // cookies available, and reading the clock while prerendering is an error.
+  // connection() stops the prerender here, so the check runs at request time.
+  await connection();
+
   const supabase = await createServerClient();
 
   const { data } = await supabase.auth.getClaims();

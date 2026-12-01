@@ -61,8 +61,11 @@ frontend/
 │   ├── lib/supabase/server.ts    # createServerClient(): supabase-js for server code (cookies)
 │   ├── lib/supabase/payload-strategy.ts # Payload auth strategy: trusts the Supabase session
 │   ├── lib/staff-routes.ts       # Staff-area paths + safeNextPath() (post-login redirect)
+│   ├── lib/booking/slots.ts      # buildDaySlots(): appointment start times from config_params
 │   ├── data/admin/auth.ts        # loginStaff() Server Action (Supabase Auth)
 │   ├── proxy.ts                  # Session refresh + gate for /froebel-admin, /admin, /api
+│   ├── types/supabase/supabase.yml # Supabase types, source of truth (section 8)
+│   ├── types/supabase/database.generated.ts # Supabase types (generated from supabase.yml)
 │   ├── migrations/               # Payload migrations (generated)
 │   ├── payload.config.ts         # Payload configuration
 │   ├── payload-types.ts          # Payload types (generated)
@@ -177,12 +180,22 @@ A new variable must be added to `.env.example` (with an explanation and where to
 | File / folder                                                      | Regenerate with                                          |
 | ------------------------------------------------------------------ | -------------------------------------------------------- |
 | `src/payload-types.ts`                                             | `npm run generate:types` (also by `npm run dev`)         |
+| `src/types/supabase/database.generated.ts`                         | `npm run types:supabase` (from `supabase.yml`)           |
 | `src/app/(payload)/**` (layout, admin, api)                        | Payload; `importMap.js` via `npm run generate:importmap` |
 | `src/migrations/**`                                                | `npm run migrate:create`                                 |
 | `frontend/AGENTS.md`, block between `BEGIN/END:nextjs-agent-rules` | `next dev` (commit as-is; edit only outside the block)   |
 | `.next/`, `next-env.d.ts`, route types                             | `next dev` / `npx next typegen`                          |
 
-These are ignored by ESLint (`eslint.config.mjs`).
+These are ignored by ESLint (`eslint.config.mjs`), except `database.generated.ts`, which its generator formats with Prettier and which is linted normally.
+
+### Supabase types (`supabase.yml`)
+
+`src/types/supabase/supabase.yml` is the hand-written description of the `froebel_booking` schema; `scripts/generate-supabase-types.ts` turns it into `database.generated.ts`. Keep the YAML in sync with the database: a SQL migration that changes a table updates `supabase.yml` in the same PR ([database.md § 7](database.md#7-how-to-change-the-database)). The key reference is at the top of the YAML.
+
+- **Generated:** `Database` (same shape as `supabase gen types`, passed to both Supabase clients so queries return typed rows); named row types (`Appointment`, `ConfigParams`, `UnavailableSlot`, …) with `<Name>Insert` / `<Name>Update`; enum types (`AppointmentStatus`); format aliases (`IsoDate`, `TimeOfDay`, …, all `string`); `FormatPatterns` (regexes for runtime checks); `Constants` (enum values and their descriptions).
+- **Extras over `supabase gen types`:** descriptions, formats and examples become JSDoc (shown on hover); view columns can be declared non-null (Postgres reports every view column as nullable).
+- **Import:** `import type { Appointment } from "@/types/supabase/database.generated";`
+- **Check:** `npm run types:supabase -- --check` fails if the generated file is out of date (runs in CI). It doesn't compare against the live database: to spot drift, compare with the types the Supabase dashboard (or the Supabase MCP `generate_typescript_types`) generates.
 
 ## 9. Conventions
 
@@ -199,6 +212,7 @@ These are ignored by ESLint (`eslint.config.mjs`).
 
 ```bash
 npx next typegen
+npm run types:supabase -- --check
 npm run types:check
 npm run lint
 npm run format:check
@@ -211,8 +225,7 @@ CI: `.github/workflows/ci.yml`, job "Typecheck & build", runs on pushes to non-`
 
 - All public pages are stubs; no real header, footer or navigation in `(froebel)` yet.
 - No Payload content collections (pages, news, events, documents) yet; the demo uses `src/demo/content.ts`.
-- Booking system not wired: the Supabase clients exist (`src/lib/supabase/`) but nothing uses them yet. Follow [database.md § 5](database.md#5-access-rules) (read only `unavailable_slots`; insert appointments without `.select()`). No generated database types yet.
-- Section 3 and the "Public site" route table still describe `src/app/(froebel)/` at the top level; in the code the public site is `src/app/(app)/(froebel)/` and the staff area `src/app/(app)/(admin)/`, sharing the root layout `src/app/(app)/layout.tsx`. Not yet reconciled.
+- Booking system not wired: the Supabase clients exist (`src/lib/supabase/`) but nothing uses them yet. Follow [database.md § 5](database.md#5-access-rules) (read only `unavailable_slots`; insert appointments without `.select()`).- Section 3 and the "Public site" route table still describe `src/app/(froebel)/` at the top level; in the code the public site is `src/app/(app)/(froebel)/` and the staff area `src/app/(app)/(admin)/`, sharing the root layout `src/app/(app)/layout.tsx`. Not yet reconciled.
 - The staff dashboard is a placeholder (email, CMS button, logout). No roles: every Supabase Auth user is staff and, with `AUTO_CREATE_PAYLOAD_USERS`, gets CMS access.
 - `src/app/my-route/route.ts` is Payload's sample route (`GET /my-route`); remove it or replace it with a real one.
 - `src/theme.ts`'s comment and `frontend/README.md` § 9 still describe an old `src/app/layout.tsx` and a `/` → `/mantine` redirect; the actual structure is the route groups in section 3.
@@ -223,6 +236,23 @@ CI: `.github/workflows/ci.yml`, job "Typecheck & build", runs on pushes to non-`
 ## 11. Changelog
 
 Newest first.
+
+### 2026-12-01: staff area, mobile and accessibility pass
+
+- `theme.ts` exports `cssVariablesResolver` (passed to `MantineProvider` in `Providers.tsx`): `--mantine-color-dimmed` is now gray.7 site-wide, as Mantine's gray.6 is below AA on white.
+- `/froebel-admin` and its login: `<main>` landmarks, stacked layout below `md`, staff navigation as a `<nav>` of links (not tabs), heading order h1 → h2 → h3, working "Esci" logout link (desktop button, mobile menu), day labels on the calendar, keyboard/tap access to the request date hover card, required fields exposed to assistive tech, colour shades chosen for AA contrast.
+
+### 2026-12-01: staff dashboard, unavailable days and times
+
+- New accordion panel "Giorni e orari non disponibili" (`components/admin-page/panels/UnavailabilityConfig.tsx`): create, edit and delete closures (runs of whole closed days) and days with only some times blocked, on `unavailable_appointment_days` / `unavailable_appointment_times`. Server Actions in `data/actions/admin/unavailability.ts`.
+- Panel "Richieste appuntamenti" (`components/admin-page/panels/Requests.tsx`): lists `PENDING` appointments with "Accetta" (→ `CONFIRMED`) and "Rifiuta" (→ `DENIED`, after confirmation). Server Actions in `data/actions/admin/requests.ts`; only `PENDING` rows are updated.
+- Added `src/lib/booking/slots.ts`: `buildDaySlots()` turns `config_params` into the day's appointment start times (also meant for the public date picker).
+
+### 2026-12-01: Supabase types generated from `supabase.yml`
+
+- Added `src/types/supabase/supabase.yml`, `scripts/generate-supabase-types.ts`, `npm run types:supabase` (dev dependency `yaml`) and a CI step checking the generated file is up to date (section 8).
+- Both Supabase clients are typed with the generated `Database`. Removed the hand-written `src/types/supabase/appointments.ts`.
+- `Appointment.time` is now `string | null`, as in the database. The staff calendar now marks a whole-day appointment (no time) as done once the day is over; before, it always showed it as done.
 
 ### 2026-11-30: single staff login (Supabase Auth → Payload)
 

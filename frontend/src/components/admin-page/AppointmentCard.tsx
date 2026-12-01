@@ -1,7 +1,7 @@
 import { Anchor, Badge, Card, Group, Stack, Text } from "@mantine/core";
 import { Baby, CircleCheck, Clock, Mail, Phone } from "lucide-react";
 
-import type { Appointment } from "@/types/supabase/appointments";
+import type { Appointment } from "@/types/supabase/database.generated";
 
 type Props = {
   appointment: Appointment;
@@ -12,16 +12,11 @@ export default function AppointmentCard({ appointment, done = false }: Props) {
   const { time, parent_firstname, parent_lastname, parent_email, parent_phone, age } = appointment;
 
   return (
-    <Card
-      withBorder
-      padding="sm"
-      radius="md"
-      bg={done ? "gray.0" : undefined}
-      opacity={done ? 0.65 : 1}
-      aria-label={done ? "Appuntamento concluso" : undefined}
-    >
+    // Done = grey background + "Concluso" badge. No opacity: it would push the
+    // text below AA contrast.
+    <Card withBorder padding="sm" radius="md" bg={done ? "gray.0" : undefined}>
       <Group justify="space-between" wrap="nowrap" align="flex-start" gap="sm">
-        <Stack gap={4} miw={0}>
+        <Stack gap={4} miw={0} flex={1}>
           <Text fw={700} truncate>
             {parent_firstname} {parent_lastname}
           </Text>
@@ -49,20 +44,20 @@ export default function AppointmentCard({ appointment, done = false }: Props) {
           </Group>
         </Stack>
 
-        <Stack gap={4} align="flex-end">
+        <Stack gap={4} align="flex-end" style={{ flexShrink: 0 }}>
           <Badge
             size="lg"
             variant="light"
             color={done ? "gray" : undefined}
             leftSection={<Clock size={14} aria-hidden />}
           >
-            {time}
+            {time ?? "Tutto il giorno"}
           </Badge>
           {done && (
             <Badge
               size="sm"
               variant="outline"
-              color="gray"
+              color="gray.7"
               leftSection={<CircleCheck size={12} aria-hidden />}
             >
               Concluso

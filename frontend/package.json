@@ -12,6 +12,7 @@
     "build:vercel": "if [ \"$VERCEL_TARGET_ENV\" = production ]; then payload migrate; fi && next build",
     "start": "next start",
     "types:check": "tsc --noEmit",
+    "types:supabase": "node scripts/generate-supabase-types.ts",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
     "format": "prettier --write .",
@@ -64,7 +65,8 @@
     "postcss-preset-mantine": "^1.18.0",
     "postcss-simple-vars": "^7.0.1",
     "prettier": "3.10.1",
-    "typescript": "^5"
+    "typescript": "^5",
+    "yaml": "^2.9.1"
   },
   "allowScripts": {
     "esbuild@0.18.20": true,

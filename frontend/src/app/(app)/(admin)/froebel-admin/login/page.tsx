@@ -12,14 +12,15 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <Center h="100%" w="100%">
+    <Center component="main" flex={1} w="100%" p="md">
       <Stack
         align="center"
         gap="0"
         bd="2px solid var(--mantine-primary-color-light-hover)"
         p="lg"
         bdrs="md"
-        w={300}
+        w="100%"
+        maw={360}
       >
         <Image
           component={NextImage}
@@ -29,7 +30,9 @@ export default function Page() {
           h="auto"
           preload
         />
-        <Title order={3}>Froebel Staff Login</Title>
+        <Title order={1} fz="h3" ta="center">
+          Accesso staff
+        </Title>
         <Suspense>
           <LoginForm />
         </Suspense>

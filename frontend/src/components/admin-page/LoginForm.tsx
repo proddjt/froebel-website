@@ -27,12 +27,13 @@ export default function LoginForm() {
   };
 
   return (
-    <form onSubmit={form.onSubmit(handleSubmit)} style={{ width: "100%" }}>
+    <form noValidate onSubmit={form.onSubmit(handleSubmit)} style={{ width: "100%" }}>
       <Stack mt="md">
         <TextInput
-          withAsterisk
+          required
           label="Email"
-          placeholder="your@email.com"
+          placeholder="nome@esempio.it"
+          type="email"
           autoComplete="username"
           key={form.key("email")}
           {...form.getInputProps("email")}
@@ -40,7 +41,8 @@ export default function LoginForm() {
         />
 
         <PasswordInput
-          withAsterisk
+          required
+          visibilityToggleButtonProps={{ "aria-label": "Mostra o nascondi la password" }}
           label="Password"
           placeholder="La tua password"
           autoComplete="current-password"

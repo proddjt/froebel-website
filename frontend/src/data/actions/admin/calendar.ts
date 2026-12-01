@@ -33,5 +33,5 @@ export const getConfirmedAppointmentDates = async (from: string, to: string) => 
 
   if (error) return { data: null, error: `Errore dal database: ${error.message}` };
 
-  return { data: [...new Set(data.map((row) => row.date as string))], error: null };
+  return { data: [...new Set(data.map((row) => row.date))], error: null };
 };

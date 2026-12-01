@@ -1,6 +1,6 @@
 import { getConfirmedAppointments } from "@/data/actions/admin/calendar";
 import { useQuery } from "@/lib/tanstack/useQuery";
-import { Appointment } from "@/types/supabase/appointments";
+import type { Appointment } from "@/types/supabase/database.generated";
 import { useQuery as tanstackUseQuery } from "@tanstack/react-query";
 
 function useQueryConfirmedAppointments(date: string | null) {
