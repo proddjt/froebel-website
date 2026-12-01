@@ -12,6 +12,11 @@ import { cookies } from "next/headers";
  * the component that uses it inside <Suspense>.
  */
 export async function createServerClient() {
+  // Read cookies first: during prerendering this suspends the caller (it's
+  // request-time data), so nothing below runs at build time and the build
+  // doesn't need the Supabase env vars.
+  const cookieStore = await cookies();
+
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) {
@@ -19,8 +24,6 @@ export async function createServerClient() {
       "Missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (see .env.example).",
     );
   }
-
-  const cookieStore = await cookies();
 
   return createSupabaseServerClient(url, key, {
     cookies: {
