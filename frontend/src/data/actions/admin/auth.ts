@@ -9,11 +9,11 @@ export type LoginResult = { data: string; error: null } | { data: null; error: s
  * Staff login (Supabase Auth). Runs on the server so the session cookies are
  * set on the response; the same session then opens /froebel-admin and /admin.
  */
-export async function loginStaff(
+export const loginStaff = async (
   email: string,
   password: string,
   next?: string | null,
-): Promise<LoginResult> {
+): Promise<LoginResult> => {
   if (!email || !password) return { data: null, error: "Email e password sono obbligatori" };
 
   const supabase = await createServerClient();
@@ -28,4 +28,13 @@ export async function loginStaff(
   }
 
   return { data: safeNextPath(next), error: null };
-}
+};
+
+export const getUser = async () => {
+  const supabase = await createServerClient();
+
+  const { data } = await supabase.auth.getClaims();
+  const claims = data?.claims;
+
+  return claims;
+};

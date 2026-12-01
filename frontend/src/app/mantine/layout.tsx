@@ -4,7 +4,7 @@ import "@mantine/carousel/styles.css";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { mantineHtmlProps } from "@mantine/core";
-import { Providers } from "@/components/Providers";
+import { Providers } from "@/components/layout/Providers";
 import { SiteHeader } from "@/components/mantine/SiteHeader";
 
 export const metadata: Metadata = {

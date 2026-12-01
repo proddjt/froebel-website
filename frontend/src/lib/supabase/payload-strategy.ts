@@ -29,11 +29,6 @@ export const supabaseStrategy: AuthStrategy = {
   name: "supabase",
   authenticate: async ({ headers, payload, canSetHeaders }) => {
     const cookieHeader = headers.get("cookie");
-    // TEMP debug: remove once CMS access works.
-    console.log(
-      "[supabase strategy] cookie names",
-      cookieHeader?.split(";").map((c) => c.split("=")[0].trim()),
-    );
     if (!cookieHeader) return { user: null };
 
     const { url, key } = supabaseAuthConfig();
@@ -57,13 +52,9 @@ export const supabaseStrategy: AuthStrategy = {
 
     const { data, error } = await supabase.auth.getClaims();
     const email = data?.claims?.email?.toLowerCase();
-    // TEMP debug: remove once CMS access works.
-    console.log("[supabase strategy] claims", { error, email, hasClaims: Boolean(data?.claims) });
     if (error || !email) return { user: null };
 
     const user = await findPayloadUser(payload, email);
-    // TEMP debug: remove once CMS access works.
-    console.log("[supabase strategy] payload user", user && { id: user.id, email: user.email });
     if (!user) return { user: null };
 
     return {
