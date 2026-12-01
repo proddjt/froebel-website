@@ -16,7 +16,7 @@ jobs:
     steps:
       - name: Controlla permessi utente
         id: auth
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const { data: perm } = await github.rest.repos.getCollaboratorPermissionLevel({
@@ -30,7 +30,7 @@ jobs:
 
       - name: Recupera dettagli della PR
         id: pr
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const pr = await github.rest.pulls.get({
@@ -42,7 +42,7 @@ jobs:
             core.setOutput('head_sha', pr.data.head.sha);
 
       - name: Checkout della branch della PR
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ steps.pr.outputs.head_sha }}
           fetch-depth: 0
@@ -52,7 +52,7 @@ jobs:
           git push origin HEAD:refs/heads/vercel/staging --force
 
       - name: Conferma nei commenti della PR
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             await github.rest.issues.createComment({
