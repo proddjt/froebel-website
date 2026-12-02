@@ -35,3 +35,20 @@ export const getConfirmedAppointmentDates = async (from: string, to: string) => 
 
   return { data: [...new Set(data.map((row) => row.date))], error: null };
 };
+
+/** Date and time of every confirmed appointment from `from` to `to` (YYYY-MM-DD, inclusive). */
+export const getConfirmedAppointmentSlots = async (from: string, to: string) => {
+  const supabase = await createServerClient();
+
+  const { data, error } = await supabase
+    .schema("froebel_booking")
+    .from("appointments")
+    .select("date, time")
+    .eq("status", "CONFIRMED")
+    .gte("date", from)
+    .lte("date", to);
+
+  if (error) return { data: null, error: `Errore dal database: ${error.message}` };
+
+  return { data, error: null };
+};

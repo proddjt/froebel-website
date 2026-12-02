@@ -237,6 +237,10 @@ CI: `.github/workflows/ci.yml`, job "Typecheck & build", runs on pushes to non-`
 
 Newest first.
 
+### 2026-12-02: confirmed appointments warning on blocked days
+
+- The "Nuova chiusura" / "Blocca orari" modals show how many `CONFIRMED` appointments fall in the selected days or times (`unavailability/ConfirmedAppointmentsAlert.tsx`). An appointment with no time counts against any blocked time of its day. Data from `getConfirmedAppointmentSlots()` (`data/actions/admin/calendar.ts`) via `useQueryConfirmedAppointmentSlots`, under the `confirmed-appointments` query key. Saving is not blocked.
+
 ### 2026-12-01: staff area, mobile and accessibility pass
 
 - `theme.ts` exports `cssVariablesResolver` (passed to `MantineProvider` in `Providers.tsx`): `--mantine-color-dimmed` is now gray.7 site-wide, as Mantine's gray.6 is below AA on white.

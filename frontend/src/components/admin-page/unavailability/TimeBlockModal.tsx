@@ -9,46 +9,25 @@ import {
   Group,
   Input,
   Loader,
-  Modal,
   Stack,
   Text,
   Textarea,
 } from "@mantine/core";
 import { DatePickerInput } from "@mantine/dates";
 import { useForm } from "@mantine/form";
+import { modals } from "@mantine/modals";
 import { CalendarDays, Info } from "lucide-react";
 import dayjs from "dayjs";
 
 import useMutationSaveTimeBlock from "@/data/mutations/admin/useMutationSaveTimeBlock";
 import { useQueryConfigParams } from "@/data/queries/admin/useQueryConfigParams";
+import { useQueryConfirmedAppointmentSlots } from "@/data/queries/admin/useQueryConfirmedAppointmentSlots";
 import { buildDaySlots } from "@/lib/booking/slots";
+import ConfirmedAppointmentsAlert from "./ConfirmedAppointmentsAlert";
 
-/** One day on which only some times are blocked. */
 export type TimeBlock = { id: number; date: string; times: string[]; reason: string | null };
 
-type Props = {
-  opened: boolean;
-  /** The block being edited; undefined to create a new one. */
-  block?: TimeBlock;
-  onClose: () => void;
-};
-
 type FormValues = { date: string | null; times: string[]; reason: string };
-
-export default function TimeBlockModal({ opened, block, onClose }: Props) {
-  return (
-    <Modal
-      opened={opened}
-      onClose={onClose}
-      title={block ? "Modifica orari bloccati" : "Blocca orari"}
-      centered
-      size="lg"
-    >
-      {/* Mounted only while open, so the form starts from `block` every time. */}
-      {opened && <TimeBlockForm key={block?.id ?? "new"} block={block} onDone={onClose} />}
-    </Modal>
-  );
-}
 
 function TimeBlockForm({ block, onDone }: { block?: TimeBlock; onDone: () => void }) {
   const save = useMutationSaveTimeBlock();
@@ -71,6 +50,13 @@ function TimeBlockForm({ block, onDone }: { block?: TimeBlock; onDone: () => voi
   // grid (e.g. after the appointment length changed), so it can be unticked.
   const slots = config?.params ? buildDaySlots(config.params) : [];
   const options = [...new Set([...slots, ...(block?.times ?? [])])].sort();
+
+  // Confirmed appointments at a blocked time; one without a time takes the whole day.
+  const { date, times } = form.values;
+  const { data: appointments } = useQueryConfirmedAppointmentSlots(date, date);
+  const clashes = times.length
+    ? (appointments ?? []).filter((a) => a.time === null || times.includes(a.time)).length
+    : 0;
 
   const handleSubmit = ({ date, times, reason }: FormValues) => {
     if (!date) return;
@@ -157,6 +143,8 @@ function TimeBlockForm({ block, onDone }: { block?: TimeBlock; onDone: () => voi
           )}
         </Input.Wrapper>
 
+        <ConfirmedAppointmentsAlert count={clashes} />
+
         <Textarea
           label="Motivo"
           description="Nota interna, non visibile alle famiglie"
@@ -177,4 +165,17 @@ function TimeBlockForm({ block, onDone }: { block?: TimeBlock; onDone: () => voi
       </Stack>
     </form>
   );
+}
+
+interface OpenTimeBlockModalProps {
+  block?: TimeBlock;
+}
+
+export default function openTimeBlockModal(props: OpenTimeBlockModalProps) {
+  modals.open({
+    title: props.block ? "Modifica orari bloccati" : "Blocca orari",
+    centered: true,
+    size: "lg",
+    children: <TimeBlockForm block={props.block} onDone={() => modals.closeAll()} />,
+  });
 }

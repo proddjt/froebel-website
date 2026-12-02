@@ -15,15 +15,12 @@ import {
 import { modals } from "@mantine/modals";
 import { CalendarX, Clock, Pencil, Trash2 } from "lucide-react";
 import dayjs from "dayjs";
-import { useState } from "react";
 
 import type { UnavailableDay } from "@/data/actions/admin/unavailability";
 import useMutationDeleteUnavailableDays from "@/data/mutations/admin/useMutationDeleteUnavailableDays";
 import { useQueryUnavailableDays } from "@/data/queries/admin/useQueryUnavailableDays";
-import ClosureModal, { type Closure } from "../unavailability/ClosureModal";
-import TimeBlockModal, { type TimeBlock } from "../unavailability/TimeBlockModal";
-
-type Editing = { kind: "closure"; closure?: Closure } | { kind: "times"; block?: TimeBlock } | null;
+import openClosureModal, { type Closure } from "../unavailability/ClosureModal";
+import openTimeBlockModal, { type TimeBlock } from "../unavailability/TimeBlockModal";
 
 const formatDay = (date: string, format = "ddd D MMM YYYY") =>
   dayjs(date).locale("it").format(format);
@@ -58,8 +55,7 @@ function groupDays(days: UnavailableDay[]) {
 
 export default function UnavailabilityConfig() {
   const { data: days, isLoading } = useQueryUnavailableDays();
-  const remove = useMutationDeleteUnavailableDays();
-  const [editing, setEditing] = useState<Editing>(null);
+  const { mutate: remove, isPending: isRemoving } = useMutationDeleteUnavailableDays();
 
   const { closures, blocks } = groupDays(days ?? []);
 
@@ -72,7 +68,7 @@ export default function UnavailabilityConfig() {
       labels: { confirm: "Elimina", cancel: "Annulla" },
       confirmProps: { color: "red" },
       centered: true,
-      onConfirm: () => remove.mutate(ids),
+      onConfirm: () => remove(ids),
     });
 
   const closureLabel = (c: Closure) =>
@@ -86,14 +82,14 @@ export default function UnavailabilityConfig() {
         <Button
           variant="light"
           leftSection={<CalendarX size={16} aria-hidden />}
-          onClick={() => setEditing({ kind: "closure" })}
+          onClick={() => openClosureModal({})}
         >
           Aggiungi chiusura
         </Button>
         <Button
           variant="light"
           leftSection={<Clock size={16} aria-hidden />}
-          onClick={() => setEditing({ kind: "times" })}
+          onClick={() => openTimeBlockModal({})}
         >
           Blocca orari
         </Button>
@@ -127,9 +123,9 @@ export default function UnavailabilityConfig() {
                       </Group>
                       <RowActions
                         label={closureLabel(c)}
-                        onEdit={() => setEditing({ kind: "closure", closure: c })}
+                        onEdit={() => openClosureModal({ closure: c })}
                         onDelete={() => confirmDelete(c.ids, "questa chiusura")}
-                        disabled={remove.isPending}
+                        disabled={isRemoving}
                       />
                     </Group>
                   </Card>
@@ -175,9 +171,9 @@ export default function UnavailabilityConfig() {
                     </Stack>
                     <RowActions
                       label={formatDay(b.date, "dddd D MMMM YYYY")}
-                      onEdit={() => setEditing({ kind: "times", block: b })}
+                      onEdit={() => openTimeBlockModal({ block: b })}
                       onDelete={() => confirmDelete([b.id], "gli orari bloccati di questo giorno")}
-                      disabled={remove.isPending}
+                      disabled={isRemoving}
                     />
                   </Group>
                 </Card>
@@ -188,17 +184,6 @@ export default function UnavailabilityConfig() {
           </Stack>
         </>
       )}
-
-      <ClosureModal
-        opened={editing?.kind === "closure"}
-        closure={editing?.kind === "closure" ? editing.closure : undefined}
-        onClose={() => setEditing(null)}
-      />
-      <TimeBlockModal
-        opened={editing?.kind === "times"}
-        block={editing?.kind === "times" ? editing.block : undefined}
-        onClose={() => setEditing(null)}
-      />
     </Stack>
   );
 }

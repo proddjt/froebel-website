@@ -1,40 +1,19 @@
 "use client";
 
-import { Button, Group, Modal, Stack, Text } from "@mantine/core";
+import { Button, Group, Stack, Text } from "@mantine/core";
 import { DatePickerInput } from "@mantine/dates";
 import { useForm } from "@mantine/form";
 import { CalendarRange } from "lucide-react";
 import dayjs from "dayjs";
 
 import useMutationSaveClosure from "@/data/mutations/admin/useMutationSaveClosure";
+import { useQueryConfirmedAppointmentSlots } from "@/data/queries/admin/useQueryConfirmedAppointmentSlots";
+import ConfirmedAppointmentsAlert from "./ConfirmedAppointmentsAlert";
+import { modals } from "@mantine/modals";
 
-/** Consecutive whole-day closed days, shown and edited as one closure. */
 export type Closure = { ids: number[]; from: string; to: string };
 
-type Props = {
-  opened: boolean;
-  /** The closure being edited; undefined to create a new one. */
-  closure?: Closure;
-  onClose: () => void;
-};
-
 type FormValues = { range: [string | null, string | null] };
-
-export default function ClosureModal({ opened, closure, onClose }: Props) {
-  return (
-    <Modal
-      opened={opened}
-      onClose={onClose}
-      title={closure ? "Modifica chiusura" : "Nuova chiusura"}
-      centered
-    >
-      {/* Mounted only while open, so the form starts from `closure` every time. */}
-      {opened && (
-        <ClosureForm key={closure?.ids.join() ?? "new"} closure={closure} onDone={onClose} />
-      )}
-    </Modal>
-  );
-}
 
 function ClosureForm({ closure, onDone }: { closure?: Closure; onDone: () => void }) {
   const save = useMutationSaveClosure();
@@ -49,6 +28,7 @@ function ClosureForm({ closure, onDone }: { closure?: Closure; onDone: () => voi
 
   const [from, to] = form.values.range;
   const days = from && to ? dayjs(to).diff(from, "day") + 1 : 0;
+  const { data: appointments } = useQueryConfirmedAppointmentSlots(from, to);
 
   const handleSubmit = ({ range: [from, to] }: FormValues) => {
     if (!from || !to) return;
@@ -79,6 +59,8 @@ function ClosureForm({ closure, onDone }: { closure?: Closure; onDone: () => voi
           <Text size="sm">{days === 1 ? "1 giorno" : `${days} giorni`} di chiusura</Text>
         )}
 
+        <ConfirmedAppointmentsAlert count={appointments?.length ?? 0} />
+
         <Group justify="flex-end">
           <Button variant="default" onClick={onDone} disabled={save.isPending}>
             Annulla
@@ -90,4 +72,17 @@ function ClosureForm({ closure, onDone }: { closure?: Closure; onDone: () => voi
       </Stack>
     </form>
   );
+}
+
+interface OpenClosureModalProps {
+  closure?: Closure;
+}
+
+export default function openClosureModal(props: OpenClosureModalProps) {
+  modals.open({
+    title: props.closure ? "Modifica chiusura" : "Nuova chiusura",
+    centered: true,
+    size: "lg",
+    children: <ClosureForm closure={props.closure} onDone={() => modals.closeAll()} />,
+  });
 }
