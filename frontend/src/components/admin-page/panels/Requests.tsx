@@ -200,7 +200,6 @@ function RequestCard({ request, accepting, denying, onAccept, onDeny }: RequestC
               withArrow
             >
               <HoverCard.Target>
-                {/* A button, so the card also opens on keyboard focus and on tap. */}
                 <Badge
                   component="button"
                   type="button"
@@ -218,7 +217,6 @@ function RequestCard({ request, accepting, denying, onAccept, onDeny }: RequestC
                   </VisuallyHidden>
                 </Badge>
               </HoverCard.Target>
-              {/* The dropdown mounts only while open, so the query runs on hover. */}
               <HoverCard.Dropdown>
                 <ConfirmedOnDate date={date} time={time} />
               </HoverCard.Dropdown>
@@ -272,9 +270,15 @@ function RequestCard({ request, accepting, denying, onAccept, onDeny }: RequestC
           </Text>
         </Stack>
 
-        {/* Full width under the details on narrow screens. */}
-        <Group gap="xs" wrap="nowrap" grow w={{ base: "100%", xs: "auto" }}>
-          {/* Shade 9: the default red/green text is below AA contrast. */}
+        {/* No grow max-width: above xs the group sizes to its content, and a
+            percentage cap on the buttons would clip their labels. */}
+        <Group
+          gap="xs"
+          wrap="nowrap"
+          grow
+          preventGrowOverflow={false}
+          w={{ base: "100%", xs: "auto" }}
+        >
           <Button
             color="red.9"
             variant="outline"
