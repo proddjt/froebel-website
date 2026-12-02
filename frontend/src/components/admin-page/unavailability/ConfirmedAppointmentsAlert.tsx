@@ -3,7 +3,14 @@
 import { Alert } from "@mantine/core";
 import { TriangleAlert } from "lucide-react";
 
-export default function ConfirmedAppointmentsAlert({ count }: { count: number }) {
+/** Warns about `count` confirmed appointments; `children` replaces the default "in questo periodo" text. */
+export default function ConfirmedAppointmentsAlert({
+  count,
+  children,
+}: {
+  count: number;
+  children?: React.ReactNode;
+}) {
   if (!count) return null;
 
   return (
@@ -13,9 +20,10 @@ export default function ConfirmedAppointmentsAlert({ count }: { count: number })
       title="Appuntamenti già confermati"
       icon={<TriangleAlert size={18} aria-hidden />}
     >
-      {count === 1
-        ? "C'è 1 appuntamento confermato in questo periodo."
-        : `Ci sono ${count} appuntamenti confermati in questo periodo.`}
+      {children ??
+        (count === 1
+          ? "C'è 1 appuntamento confermato in questo periodo."
+          : `Ci sono ${count} appuntamenti confermati in questo periodo.`)}
     </Alert>
   );
 }

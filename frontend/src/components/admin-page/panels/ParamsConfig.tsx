@@ -21,7 +21,10 @@ import { Clock, Info } from "lucide-react";
 import type { ConfigParamsValues } from "@/data/actions/admin/params";
 import useMutationSaveConfigParams from "@/data/mutations/admin/useMutationSaveConfigParams";
 import { useQueryConfigParams } from "@/data/queries/admin/useQueryConfigParams";
+import { useQueryUpcomingConfirmedAppointmentSlots } from "@/data/queries/admin/useQueryConfirmedAppointmentSlots";
+import { isOutsideConfig } from "@/lib/booking/slots";
 import type { ConfigParams } from "@/types/supabase/database.generated";
+import ConfirmedAppointmentsAlert from "../unavailability/ConfirmedAppointmentsAlert";
 
 const WORK_DAYS = [
   { value: "monday", label: "Lunedì" },
@@ -150,6 +153,14 @@ function ParamsForm({ params }: { params: ConfigParams | null }) {
     },
   });
 
+  // Upcoming confirmed appointments the edited configuration would exclude and
+  // the saved one doesn't (appointments already outside it aren't counted again).
+  const { data: appointments } = useQueryUpcomingConfirmedAppointmentSlots();
+  const edited = toParams(form.values);
+  const excluded = (appointments ?? []).filter(
+    (a) => isOutsideConfig(a, edited) && !(params && isOutsideConfig(a, params)),
+  ).length;
+
   const handleSubmit = (values: FormValues) => {
     save.mutate(
       { id: params?.id ?? null, values: toParams(values) },
@@ -261,6 +272,12 @@ function ParamsForm({ params }: { params: ConfigParams | null }) {
           key={form.key("appointment_minutes_duration")}
           {...form.getInputProps("appointment_minutes_duration")}
         />
+
+        <ConfirmedAppointmentsAlert count={excluded}>
+          {excluded === 1
+            ? "La nuova configurazione esclude 1 appuntamento già confermato."
+            : `La nuova configurazione esclude ${excluded} appuntamenti già confermati.`}
+        </ConfirmedAppointmentsAlert>
 
         <Group justify="flex-end">
           <Button

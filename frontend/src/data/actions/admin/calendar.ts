@@ -36,17 +36,22 @@ export const getConfirmedAppointmentDates = async (from: string, to: string) => 
   return { data: [...new Set(data.map((row) => row.date))], error: null };
 };
 
-/** Date and time of every confirmed appointment from `from` to `to` (YYYY-MM-DD, inclusive). */
-export const getConfirmedAppointmentSlots = async (from: string, to: string) => {
+/**
+ * Date and time of every confirmed appointment from `from` (YYYY-MM-DD) on, up to
+ * `to` (inclusive) if given.
+ */
+export const getConfirmedAppointmentSlots = async (from: string, to?: string) => {
   const supabase = await createServerClient();
 
-  const { data, error } = await supabase
+  let query = supabase
     .schema("froebel_booking")
     .from("appointments")
     .select("date, time")
     .eq("status", "CONFIRMED")
-    .gte("date", from)
-    .lte("date", to);
+    .gte("date", from);
+  if (to) query = query.lte("date", to);
+
+  const { data, error } = await query;
 
   if (error) return { data: null, error: `Errore dal database: ${error.message}` };
 
