@@ -2,18 +2,20 @@ import { Box, Flex, Image, Stack, Text, Title } from "@mantine/core";
 import IconDocument from "./IconDocument";
 import ShowDownloadButtons from "./ShowDownloadButtons";
 
-const PREVIEW_PLACEHOLDER =
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Documento_Espa%C3%B1ol.jpg/250px-Documento_Espa%C3%B1ol.jpg?utm_source=it.wikipedia.org&utm_campaign=index&utm_content=thumbnail";
-
-export default function SingleDocument({
-  document,
-  documentType,
-  size,
-}: {
+type DocumentFile = {
   document?: string;
   documentType?: string;
   size: string;
-}) {
+};
+
+type SingleDocumentProps = {
+  document: DocumentFile;
+};
+
+const PREVIEW_PLACEHOLDER =
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Documento_Espa%C3%B1ol.jpg/250px-Documento_Espa%C3%B1ol.jpg?utm_source=it.wikipedia.org&utm_campaign=index&utm_content=thumbnail";
+
+export default function SingleDocument({ document }: SingleDocumentProps) {
   return (
     <Box
       bd="1px solid var(--mantine-color-default-border)"
@@ -35,13 +37,13 @@ export default function SingleDocument({
           />
           <Stack gap={0} miw={0}>
             <Title order={4} fw={"bold"} fz={{ base: 15, md: 18 }} lineClamp={1}>
-              {document}
+              {document.document}
             </Title>
             <Flex gap={3}>
-              <IconDocument type={documentType as string} />
+              <IconDocument type={document.documentType ?? ""} />
 
               <Text fz={"xs"} c={"dimmed"}>
-                {documentType} - {size}
+                {document.documentType} - {document.size}
               </Text>
             </Flex>
           </Stack>

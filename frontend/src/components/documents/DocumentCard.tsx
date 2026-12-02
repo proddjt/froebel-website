@@ -1,9 +1,9 @@
 "use client";
 import { Box, Divider, Flex, Grid, Stack, Text, Title } from "@mantine/core";
 import { LucideIcon } from "lucide-react";
-import { useState } from "react";
 import ShowMoreButton from "./ShowMoreButton";
 import SingleDocument from "./SingleDocument";
+import { useDisclosure } from "@mantine/hooks";
 
 export type DocumentCardProps = {
   sectionTitle: string;
@@ -28,7 +28,7 @@ export default function DocumentCard({
   Icon,
   sectionDescription,
 }: DocumentCardProps) {
-  const [open, setOpen] = useState<boolean>(false);
+  const [open, setOpen] = useDisclosure(false);
   const hasMore = files.length > MAX_VISIBLE;
   const visibleFiles = open ? files : files.slice(0, MAX_VISIBLE);
   return (
