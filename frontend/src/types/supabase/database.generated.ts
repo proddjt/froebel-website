@@ -89,6 +89,8 @@ export type Database = {
            * Format: Time of day as `HH:MM` (24-hour clock).
            */
           time: TimeOfDay | null;
+          /** Optional notes about the appointment. Personal data, staff only. */
+          notes: string | null;
         };
         ComputedFields: never;
         Insert: {
@@ -127,6 +129,8 @@ export type Database = {
            * Format: Time of day as `HH:MM` (24-hour clock).
            */
           time?: TimeOfDay | null;
+          /** Optional notes about the appointment. Personal data, staff only. */
+          notes?: string | null;
         };
         Update: {
           /**
@@ -164,6 +168,8 @@ export type Database = {
            * Format: Time of day as `HH:MM` (24-hour clock).
            */
           time?: TimeOfDay | null;
+          /** Optional notes about the appointment. Personal data, staff only. */
+          notes?: string | null;
         };
         Relationships: [];
       };

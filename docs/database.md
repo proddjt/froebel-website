@@ -72,6 +72,7 @@ A booking request from a parent.
 | `parent_phone`     | `text`                 | no   |             | Personal data                                      |
 | `date`             | `text`                 | no   |             | Stored as text: use `YYYY-MM-DD` everywhere        |
 | `time`             | `text`                 | yes  |             | Stored as text: use `HH:MM`. NULL = whole day (\*) |
+| `notes`            | `text`                 | yes  |             | Optional notes. Personal data, staff only          |
 
 (\*) An appointment without a time shows as a whole-day block in `unavailable_slots`.
 
@@ -210,6 +211,12 @@ Never change one project by hand in the dashboard without doing the same to the 
 ## 9. Changelog
 
 Newest first. One entry per change, applied to both projects unless stated.
+
+### 2026-12-02: `appointments_notes`
+
+SQL: [`docs/sql/20261202_appointments_notes.sql`](sql/20261202_appointments_notes.sql). Supabase migration `appointments_notes` (dev version `20261202094551`; production applied 2026-12-02 through the SQL Editor, so it has no entry in its migration history).
+
+- New nullable column `appointments.notes text`: optional notes on an appointment. Covered by the existing table-level grants: visitors can set it when creating a request, only staff read it.
 
 ### 2026-12-01: `config_params_rls`
 

@@ -241,6 +241,7 @@ Newest first.
 
 - The "Nuova chiusura" / "Blocca orari" modals show how many `CONFIRMED` appointments fall in the selected days or times (`unavailability/ConfirmedAppointmentsAlert.tsx`). An appointment with no time counts against any blocked time of its day. Data from `getConfirmedAppointmentSlots()` (`data/actions/admin/calendar.ts`) via `useQueryConfirmedAppointmentSlots`, under the `confirmed-appointments` query key. Saving is not blocked.
 - The "Configurazione parametri" form shows how many upcoming `CONFIRMED` appointments the edited configuration would exclude and the saved one doesn't: on a day of the week no longer bookable, or starting before the day starts, at/after it ends, or during lunch (`isOutsideConfig()` in `lib/booking/slots.ts`; appointment length is not checked). Data from `useQueryUpcomingConfirmedAppointmentSlots`. Saving is not blocked.
+- Appointment notes (`appointments.notes`, [database.md](database.md) changelog 2026-12-02): pending requests and confirmed appointments show an info icon next to the parent's name when there are notes (`components/admin-page/AppointmentNotes.tsx`). It opens on mouse hover; click/tap/Enter keeps it open until clicked again, Escape or a click outside.
 - `TimeBlockModal` now opens through `modals.open` (`openTimeBlockModal()`), like `ClosureModal`.
 
 ### 2026-12-01: staff area, mobile and accessibility pass

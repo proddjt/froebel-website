@@ -2,6 +2,7 @@ import { Anchor, Badge, Card, Group, Stack, Text } from "@mantine/core";
 import { Baby, CircleCheck, Clock, Mail, Phone } from "lucide-react";
 
 import type { Appointment } from "@/types/supabase/database.generated";
+import AppointmentNotes from "./AppointmentNotes";
 
 type Props = {
   appointment: Appointment;
@@ -9,7 +10,9 @@ type Props = {
 };
 
 export default function AppointmentCard({ appointment, done = false }: Props) {
-  const { time, parent_firstname, parent_lastname, parent_email, parent_phone, age } = appointment;
+  const { time, parent_firstname, parent_lastname, parent_email, parent_phone, age, notes } =
+    appointment;
+  const name = `${parent_firstname} ${parent_lastname}`;
 
   return (
     // Done = grey background + "Concluso" badge. No opacity: it would push the
@@ -17,9 +20,12 @@ export default function AppointmentCard({ appointment, done = false }: Props) {
     <Card withBorder padding="sm" radius="md" bg={done ? "gray.0" : undefined}>
       <Group justify="space-between" wrap="nowrap" align="flex-start" gap="sm">
         <Stack gap={4} miw={0} flex={1}>
-          <Text fw={700} truncate>
-            {parent_firstname} {parent_lastname}
-          </Text>
+          <Group gap={4} wrap="nowrap" miw={0}>
+            <Text fw={700} truncate>
+              {name}
+            </Text>
+            <AppointmentNotes notes={notes} name={name} />
+          </Group>
 
           <Group gap={6} wrap="nowrap" c="dimmed">
             <Baby size={16} aria-hidden />

@@ -22,6 +22,7 @@ import { useState } from "react";
 import useMutationSetAppointmentStatus from "@/data/mutations/admin/useMutationSetAppointmentStatus";
 import { useQueryPendingAppointments } from "@/data/queries/admin/useQueryPendingAppointments";
 import type { Appointment } from "@/types/supabase/database.generated";
+import AppointmentNotes from "../AppointmentNotes";
 import ConfirmedOnDate from "../requests/ConfirmedOnDate";
 import FilterBox, { type DateOrder } from "../requests/Filterbox";
 
@@ -181,6 +182,7 @@ function RequestCard({ request, accepting, denying, onAccept, onDeny }: RequestC
     parent_email,
     parent_phone,
     age,
+    notes,
   } = request;
   const name = `${parent_firstname} ${parent_lastname}`;
   const isPast = dayjs(date).endOf("day").isBefore(dayjs());
@@ -242,9 +244,12 @@ function RequestCard({ request, accepting, denying, onAccept, onDeny }: RequestC
             )}
           </Group>
 
-          <Text fw={700} truncate>
-            {name}
-          </Text>
+          <Group gap={4} wrap="nowrap" miw={0}>
+            <Text fw={700} truncate>
+              {name}
+            </Text>
+            <AppointmentNotes notes={notes} name={name} />
+          </Group>
 
           <Group gap={6} wrap="nowrap" c="dimmed">
             <Baby size={16} aria-hidden />
