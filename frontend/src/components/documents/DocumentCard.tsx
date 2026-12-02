@@ -58,12 +58,7 @@ export default function DocumentCard({
           <Grid.Col span={{ base: 12, md: "auto" }}>
             <Stack gap={10}>
               {visibleFiles.map((file) => (
-                <SingleDocument
-                  key={file.id}
-                  document={file.document}
-                  documentType={file.documentType}
-                  size={file.size}
-                />
+                <SingleDocument key={file.id} document={file} />
               ))}
             </Stack>
             {hasMore ? <ShowMoreButton open={open} setOpen={setOpen} files={files} /> : null}
