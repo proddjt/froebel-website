@@ -1,4 +1,4 @@
-import { ActionIcon, Box, Flex, Image, Stack, Text, Title } from "@mantine/core";
+import { ActionIcon, Box, Flex, Image, Stack, Text, Title, Tooltip } from "@mantine/core";
 import { site } from "@/config/site";
 import { FacebookIcon } from "../icons/FacebookIcon";
 import { InstagramIcon } from "../icons/InstagramIcon";
@@ -32,33 +32,37 @@ export default function Footer() {
             </Flex>
             <Text fw={"lighter"}>{site.openingHours}</Text>
             <Flex gap="sm">
-              <ActionIcon
-                component="a"
-                href={site.social.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook Istituto Froebel"
-                size="lg"
-                radius="xl"
-                style={{ background: "#1877F2", color: "#fff" }}
-              >
-                <FacebookIcon size={20} />
-              </ActionIcon>
-              <ActionIcon
-                component="a"
-                href={site.social.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram Istituto Froebel"
-                size="lg"
-                radius="xl"
-                style={{
-                  background: "rgb(231, 1, 122)",
-                  color: "#fff",
-                }}
-              >
-                <InstagramIcon size={20} />
-              </ActionIcon>
+              <Tooltip label="Istituto Froebel Multilingue">
+                <ActionIcon
+                  component="a"
+                  href={site.social.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook Istituto Froebel"
+                  size="lg"
+                  radius="xl"
+                  style={{ background: "#1877F2", color: "#fff" }}
+                >
+                  <FacebookIcon size={20} />
+                </ActionIcon>
+              </Tooltip>
+              <Tooltip label="@istituto.froebel">
+                <ActionIcon
+                  component="a"
+                  href={site.social.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram Istituto Froebel"
+                  size="lg"
+                  radius="xl"
+                  style={{
+                    background: "rgb(231, 1, 122)",
+                    color: "#fff",
+                  }}
+                >
+                  <InstagramIcon size={20} />
+                </ActionIcon>
+              </Tooltip>
             </Flex>
           </Stack>
         </Flex>
