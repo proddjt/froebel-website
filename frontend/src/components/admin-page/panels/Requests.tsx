@@ -24,6 +24,7 @@ import { useQueryPendingAppointments } from "@/data/queries/admin/useQueryPendin
 import type { Appointment } from "@/types/supabase/database.generated";
 import AppointmentNotes from "../AppointmentNotes";
 import ConfirmedOnDate from "../requests/ConfirmedOnDate";
+import openDenyRequestModal from "../requests/DenyRequestModal";
 import FilterBox, { type DateOrder } from "../requests/Filterbox";
 
 /** Lowercase, without accents: "Nicolò" matches "nicolo". */
@@ -89,17 +90,10 @@ export default function Requests() {
   }
 
   const confirmDeny = (request: Appointment) =>
-    modals.openConfirmModal({
-      title: "Rifiutare la richiesta?",
-      children: (
-        <Text size="sm">
-          La richiesta di {request.parent_firstname} {request.parent_lastname} verrà rifiutata e
-          l&apos;orario tornerà prenotabile.
-        </Text>
-      ),
-      labels: { confirm: "Rifiuta", cancel: "Annulla" },
-      confirmProps: { color: "red" },
-      centered: true,
+    openDenyRequestModal({
+      request,
+      // TODO: the reason is required but not used yet (placeholder until the
+      // feature that consumes it exists); it is neither sent nor saved.
       onConfirm: () => setStatus.mutate({ id: request.id, status: "DENIED" }),
     });
 
