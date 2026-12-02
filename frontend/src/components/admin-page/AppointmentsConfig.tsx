@@ -1,7 +1,8 @@
 "use client";
 
 import { Accordion, Stack, Text } from "@mantine/core";
-import { BookBookmark, CalendarOff, Wrench } from "lucide-react";
+import { BookBookmark, CalendarOff, CalendarX2, Wrench } from "lucide-react";
+import DeniedRequests from "./panels/DeniedRequests";
 import ParamsConfig from "./panels/ParamsConfig";
 import Requests from "./panels/Requests";
 import UnavailabilityConfig from "./panels/UnavailabilityConfig";
@@ -12,6 +13,12 @@ const PANELS = [
     title: "Richieste appuntamenti",
     panel: <Requests />,
     value: "requests",
+  },
+  {
+    icon: <CalendarX2 color="var(--mantine-primary-color-filled)" aria-hidden />,
+    title: "Richieste rifiutate",
+    panel: <DeniedRequests />,
+    value: "denied_requests",
   },
   {
     icon: <CalendarOff color="var(--mantine-primary-color-filled)" aria-hidden />,

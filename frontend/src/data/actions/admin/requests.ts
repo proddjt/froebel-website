@@ -20,6 +20,23 @@ export const getPendingAppointments = async () => {
   return { data, error: null };
 };
 
+/** Requests staff turned down, most recent appointment first. Read-only list. */
+export const getDeniedAppointments = async () => {
+  const supabase = await createServerClient();
+
+  const { data, error } = await supabase
+    .schema("froebel_booking")
+    .from("appointments")
+    .select("*")
+    .eq("status", "DENIED")
+    .order("date", { ascending: false })
+    .order("time", { ascending: false, nullsFirst: false });
+
+  if (error) return { data: null, error: `Errore dal database: ${error.message}` };
+
+  return { data, error: null };
+};
+
 /**
  * Accepts or denies a pending request. Only `PENDING` rows are changed, so a
  * request already handled (e.g. in another tab) isn't overwritten.

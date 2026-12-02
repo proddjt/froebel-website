@@ -1,6 +1,7 @@
 import { useMutation as useTanstackMutation, useQueryClient } from "@tanstack/react-query";
 
 import { setAppointmentStatus } from "@/data/actions/admin/requests";
+import { DENIED_APPOINTMENTS_QUERY_KEY } from "@/data/queries/admin/useQueryDeniedAppointments";
 import { PENDING_APPOINTMENTS_QUERY_KEY } from "@/data/queries/admin/useQueryPendingAppointments";
 import { showConfirm } from "@/lib/mantine/notifications";
 import { useMutation } from "@/lib/tanstack/useMutation";
@@ -31,6 +32,8 @@ export default function useMutationSetAppointmentStatus() {
       if (status === "CONFIRMED") {
         queryClient.invalidateQueries({ queryKey: ["confirmed-appointments"] });
         queryClient.invalidateQueries({ queryKey: ["confirmed-appointment-dates"] });
+      } else {
+        queryClient.invalidateQueries({ queryKey: DENIED_APPOINTMENTS_QUERY_KEY });
       }
     },
   });
