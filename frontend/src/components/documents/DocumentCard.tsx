@@ -33,11 +33,11 @@ export default function DocumentCard({
   const visibleFiles = open ? files : files.slice(0, MAX_VISIBLE);
   return (
     <>
-      <Box bd="1px solid rgba(1, 1, 1, 0.1)" bdrs={"lg"} p={10}>
+      <Box bd="1px solid var(--mantine-color-default-border)" bdrs={"lg"} p={10}>
         <Grid>
           <Grid.Col span={{ base: 12, md: 3 }} p={10}>
             <Stack justify={"center"} align={"center"}>
-              <Box bg="cyan.7" p={15} bdrs={"xl"}>
+              <Box bg="var(--mantine-primary-color-filled)" p={15} bdrs={"xl"}>
                 <Flex justify={"center"} align={"center"}>
                   <Icon size={30} color={"white"} />
                 </Flex>

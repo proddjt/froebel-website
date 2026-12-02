@@ -11,7 +11,6 @@ export const site = {
   legalName: "Froebel Società Cooperativa Sociale",
   url: "https://www.istitutofroebelmultilingue.it",
   locale: "it_IT",
-  iva: "08959541213",
 
   description:
     "Istituto Paritario Froebel Multilingue a Crispano (NA): asilo nido, scuola dell'infanzia e scuola primaria paritaria, con percorso bilingue e didattica 4.0.",

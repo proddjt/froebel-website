@@ -2,7 +2,8 @@
 
 import { Stack } from "@mantine/core";
 import { Award, FileCheck, Laptop } from "lucide-react";
-import DocumentSection, { DocumentCardProps } from "../documents/DocumentCard";
+import { DocumentCardProps } from "../documents/DocumentCard";
+import DocumentCard from "../documents/DocumentCard";
 
 export default function PonSection() {
   const documentSections: DocumentCardProps[] = [
@@ -83,7 +84,7 @@ export default function PonSection() {
   return (
     <Stack gap={30}>
       {documentSections.map((section) => (
-        <DocumentSection key={section.sectionTitle} {...section} />
+        <DocumentCard key={section.sectionTitle} {...section} />
       ))}
     </Stack>
   );

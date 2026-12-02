@@ -30,7 +30,7 @@ export default function SingleDocument({
             h={72}
             fit="cover"
             radius="sm"
-            bd="1px solid rgba(1,1,1,0.1)"
+            bd="1px solid var(--mantine-color-default-border)"
             style={{ flexShrink: 0 }}
           />
           <Stack gap={0} miw={0}>
