@@ -1,0 +1,23 @@
+/* Mobile: one compact row of links, so they take little vertical space. */
+@media (width < $mantine-breakpoint-md) {
+  .root {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 10px;
+  }
+
+  .label {
+    font-size: var(--mantine-font-size-sm);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .section[data-position="left"] {
+    margin-inline-end: 8px;
+  }
+}
+
+.root {
+  border-radius: var(--mantine-radius-md);
+}

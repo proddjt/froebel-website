@@ -118,6 +118,8 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Gli accessi si gestiscono in Supabase (Authentication → Users). L'email deve coincidere con quella dell'utente Supabase.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */

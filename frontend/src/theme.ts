@@ -4,10 +4,13 @@ import {
   Button,
   Card,
   Container,
+  Modal,
+  Notification,
   Paper,
   ThemeIcon,
   createTheme,
   rem,
+  type CSSVariablesResolver,
   type MantineColorsTuple,
 } from "@mantine/core";
 
@@ -81,6 +84,11 @@ export const theme = createTheme({
     Paper: Paper.extend({ defaultProps: { radius: "lg" } }),
     ThemeIcon: ThemeIcon.extend({ defaultProps: { radius: "md" } }),
     Anchor: Anchor.extend({ defaultProps: { underline: "hover" } }),
+    // Mantine's close buttons (✕) have no accessible name: screen readers just say "button".
+    Modal: Modal.extend({ defaultProps: { closeButtonProps: { "aria-label": "Chiudi" } } }),
+    Notification: Notification.extend({
+      defaultProps: { closeButtonProps: { "aria-label": "Chiudi notifica" } },
+    }),
   },
 
   /* School-specific tokens, available as theme.other.* */
@@ -98,3 +106,14 @@ export const theme = createTheme({
 });
 
 export type SectionKey = "kindergarten" | "middleSchool" | "events" | "notices";
+
+/**
+ * CSS variable overrides, passed to MantineProvider.
+ * Mantine's `dimmed` text is gray.6 (#868e96, 3.3:1 on white): below WCAG AA
+ * for normal text. gray.7 (#495057, 8.6:1) still reads as secondary text.
+ */
+export const cssVariablesResolver: CSSVariablesResolver = () => ({
+  variables: {},
+  light: { "--mantine-color-dimmed": "var(--mantine-color-gray-7)" },
+  dark: {},
+});

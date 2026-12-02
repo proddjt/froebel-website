@@ -32,6 +32,21 @@ export function databaseURL(): string {
   return url;
 }
 
+/**
+ * Project URL and publishable key for supabase-js clients created outside
+ * src/lib/supabase/{client,server}.ts (proxy.ts, Payload's auth strategy).
+ */
+export function supabaseAuthConfig(): { url: string; key: string } {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key) {
+    throw new Error(
+      "Missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (see .env.example).",
+    );
+  }
+  return { url, key };
+}
+
 const supabaseURL = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/+$/, "");
 const bucket = process.env.SUPABASE_STORAGE_BUCKET || "media";
 const accessKeyId = process.env.SUPABASE_S3_ACCESS_KEY_ID ?? "";
