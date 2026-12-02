@@ -28,7 +28,7 @@ export default function DocumentCard({
   Icon,
   sectionDescription,
 }: DocumentCardProps) {
-  const [open, setOpen] = useDisclosure(false);
+  const [open, { toggle }] = useDisclosure(false);
   const hasMore = files.length > MAX_VISIBLE;
   const visibleFiles = open ? files : files.slice(0, MAX_VISIBLE);
   return (
@@ -61,7 +61,7 @@ export default function DocumentCard({
                 <SingleDocument key={file.id} document={file} />
               ))}
             </Stack>
-            {hasMore ? <ShowMoreButton open={open} setOpen={setOpen} files={files} /> : null}
+            {hasMore ? <ShowMoreButton open={open} toggle={toggle} files={files} /> : null}
           </Grid.Col>
         </Grid>
       </Box>
