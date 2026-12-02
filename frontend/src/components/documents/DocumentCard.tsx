@@ -5,7 +5,7 @@ import { useState } from "react";
 import ShowMoreButton from "./ShowMoreButton";
 import SingleDocument from "./SingleDocument";
 
-export type DocumentSectionProps = {
+export type DocumentCardProps = {
   sectionTitle: string;
   Icon: LucideIcon;
   files: DocumentFile[];
@@ -22,12 +22,12 @@ export type DocumentFile = {
 
 export const MAX_VISIBLE = 3;
 
-export default function DocumentSection({
+export default function DocumentCard({
   sectionTitle,
   files,
   Icon,
   sectionDescription,
-}: DocumentSectionProps) {
+}: DocumentCardProps) {
   const [open, setOpen] = useState<boolean>(false);
   const hasMore = files.length > MAX_VISIBLE;
   const visibleFiles = open ? files : files.slice(0, MAX_VISIBLE);
@@ -47,7 +47,7 @@ export default function DocumentSection({
               </Title>
             </Stack>
             <Flex justify={"center"} my={10}>
-              <Box bd={"2px solid cyan.7"} bdrs={"lg"} w={"25%"}></Box>
+              <Divider bd={"2px solid var(--mantine-primary-color-7)"} bdrs={"lg"} w={"25%"} />
             </Flex>
 
             <Text ta={"center"}>{sectionDescription}</Text>

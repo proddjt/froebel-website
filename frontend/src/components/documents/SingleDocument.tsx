@@ -15,7 +15,12 @@ export default function SingleDocument({
   size: string;
 }) {
   return (
-    <Box bd="1px solid gray.3" bdrs={"lg"} p={8} bg="gray.0">
+    <Box
+      bd="1px solid var(--mantine-color-default-border)"
+      bdrs={"lg"}
+      p={8}
+      bg="var(--mantine-color-default-hover)"
+    >
       <Flex justify={"space-between"} align={"center"} gap={10}>
         <Flex align={"center"} gap={10} miw={0}>
           <Image

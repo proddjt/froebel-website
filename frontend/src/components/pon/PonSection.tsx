@@ -2,7 +2,7 @@
 
 import { Stack } from "@mantine/core";
 import { Award, FileCheck, Laptop } from "lucide-react";
-import DocumentSection, { DocumentSectionProps } from "../documents/DocumentSection";
+import DocumentSection, { DocumentSectionProps } from "../documents/DocumentCard";
 
 export default function PonSection() {
   const documentSections: DocumentSectionProps[] = [

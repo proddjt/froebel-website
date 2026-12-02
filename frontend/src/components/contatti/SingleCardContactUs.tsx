@@ -12,11 +12,18 @@ type SingleCardContactUsProps = {
 };
 const ICON_SIZE = 18;
 const ContactRow = ({ Icon, children }: { Icon: LucideIcon; children: React.ReactNode }) => (
-  <Flex w="100%" mih={40} px={10} gap={10} align="center" bg="rgba(11, 114, 133, 0.08)" bdrs="md">
+  <Flex
+    mih={40}
+    px={10}
+    gap={10}
+    align="center"
+    bg="color-mix(in srgb, var(--mantine-primary-color-filled) 8%, transparent)"
+    bdrs="md"
+  >
     <Icon
       size={ICON_SIZE}
       strokeWidth={1.5}
-      color="var(--mantine-color-cyan-7)"
+      color="var(--mantine-primary-color-7)"
       style={{ flexShrink: 0 }}
     />
     <Box flex={1} ta="center" fz="sm">
@@ -37,13 +44,18 @@ export default function SingleCardContactUs({
 }: SingleCardContactUsProps) {
   return (
     <Stack align="center" gap="sm" h="100%">
-      <Box bg="rgba(11, 114, 133, 0.1)" bdrs="xl" p={10} lh={0}>
-        <Icon size={32} strokeWidth={1.5} color="var(--mantine-color-cyan-7)" />
+      <Box
+        bg="color-mix(in srgb, var(--mantine-primary-color-filled) 8%, transparent)"
+        bdrs="xl"
+        p={10}
+        lh={0}
+      >
+        <Icon size={32} strokeWidth={1.5} color="var(--mantine-primary-color-7)" />
       </Box>
-      <Title ta="center" order={2} c="cyan.7" fz={{ base: 28, md: 24 }}>
+      <Title ta="center" order={2} c="var(--mantine-primary-color-7)" fz={{ base: 28, md: 24 }}>
         {title.toUpperCase()}
       </Title>
-      <Divider size="md" color="cyan.7" w="25%" />
+      <Divider size="md" color="var(--mantine-primary-color-7)" w="25%" />
       <Text ta="center" mih={48}>
         {subTitle}
         {info && (

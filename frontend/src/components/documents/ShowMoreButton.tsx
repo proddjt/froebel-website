@@ -1,5 +1,5 @@
 import { Button, Text } from "@mantine/core";
-import { DocumentFile, MAX_VISIBLE } from "./DocumentSection";
+import { DocumentFile, MAX_VISIBLE } from "./DocumentCard";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { SetStateAction } from "react";
 

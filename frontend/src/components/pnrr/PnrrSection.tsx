@@ -1,6 +1,6 @@
 "use client";
 import { CircleQuestionMark, FolderOpen, NotepadText } from "lucide-react";
-import DocumentSection, { DocumentSectionProps } from "../documents/DocumentSection";
+import DocumentSection, { DocumentSectionProps } from "../documents/DocumentCard";
 import { Stack } from "@mantine/core";
 
 export default function PnrrSection() {
