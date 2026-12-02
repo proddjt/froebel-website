@@ -270,8 +270,6 @@ function RequestCard({ request, accepting, denying, onAccept, onDeny }: RequestC
           </Text>
         </Stack>
 
-        {/* No grow max-width: above xs the group sizes to its content, and a
-            percentage cap on the buttons would clip their labels. */}
         <Group
           gap="xs"
           wrap="nowrap"
@@ -291,7 +289,6 @@ function RequestCard({ request, accepting, denying, onAccept, onDeny }: RequestC
             Rifiuta
           </Button>
           <Button
-            // Filled: autoContrast puts dark text on it (light green on green fails AA).
             color="green"
             variant="filled"
             leftSection={<Check size={16} aria-hidden />}
