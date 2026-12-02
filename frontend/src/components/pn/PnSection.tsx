@@ -2,10 +2,10 @@
 
 import { Stack } from "@mantine/core";
 import { BookOpen, ClipboardList, GraduationCap } from "lucide-react";
-import DocumentSection, { DocumentSectionProps } from "../documents/DocumentCard";
+import DocumentSection, { DocumentCardProps } from "../documents/DocumentCard";
 
 export default function PnSection() {
-  const documentSections: DocumentSectionProps[] = [
+  const documentSections: DocumentCardProps[] = [
     {
       sectionTitle: "Competenze e formazione",
       sectionDescription:

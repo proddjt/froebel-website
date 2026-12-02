@@ -2,10 +2,10 @@
 
 import { Stack } from "@mantine/core";
 import { Award, FileCheck, Laptop } from "lucide-react";
-import DocumentSection, { DocumentSectionProps } from "../documents/DocumentCard";
+import DocumentSection, { DocumentCardProps } from "../documents/DocumentCard";
 
 export default function PonSection() {
-  const documentSections: DocumentSectionProps[] = [
+  const documentSections: DocumentCardProps[] = [
     {
       sectionTitle: "Bandi e avvisi",
       sectionDescription:
