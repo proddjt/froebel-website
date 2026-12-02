@@ -2,11 +2,16 @@ import { Grid } from "@mantine/core";
 import { BookOpenText, Headset, Info, Landmark } from "lucide-react";
 import SingleCardContactUs from "./SingleCardContactUs";
 
-export default function Contactus() {
+export default function ContactUs() {
   return (
     <>
       <Grid>
-        <Grid.Col span={3} bd="1px solid rgba(1,1,1,0.1)" bdrs={"lg"} p={10}>
+        <Grid.Col
+          span={{ base: 12, md: 6, lg: 3 }}
+          bd="1px solid rgba(1,1,1,0.1)"
+          bdrs={"lg"}
+          p={10}
+        >
           <SingleCardContactUs
             Icon={Landmark}
             title="Amministrazione"
@@ -16,17 +21,27 @@ export default function Contactus() {
             telephone="+39 3383869916"
           />
         </Grid.Col>
-        <Grid.Col span={3} bd="1px solid rgba(1,1,1,0.1)" bdrs={"lg"} p={10}>
+        <Grid.Col
+          span={{ base: 12, md: 6, lg: 3 }}
+          bd="1px solid rgba(1,1,1,0.1)"
+          bdrs={"lg"}
+          p={10}
+        >
           <SingleCardContactUs
             Icon={Headset}
             title="Segreteria"
             subTitle="Contatta la segreteria"
+            info="dal lun al ven dalle 8.30 alle 16.30"
             email="segreteria@istitutofroebel.it"
             telephone="+39 0818316118"
-            // Da aggiungere la stringa 'dal lun al ven dalle 8.30 alle 16.30'
           />
         </Grid.Col>
-        <Grid.Col span={3} bd="1px solid rgba(1,1,1,0.1)" bdrs={"lg"} p={10}>
+        <Grid.Col
+          span={{ base: 12, md: 6, lg: 3 }}
+          bd="1px solid rgba(1,1,1,0.1)"
+          bdrs={"lg"}
+          p={10}
+        >
           <SingleCardContactUs
             Icon={BookOpenText}
             title="Didattica"
@@ -34,7 +49,12 @@ export default function Contactus() {
             email="didattica@istitutofroebel.it"
           />
         </Grid.Col>
-        <Grid.Col span={3} bd="1px solid rgba(1,1,1,0.1)" bdrs={"lg"} p={10}>
+        <Grid.Col
+          span={{ base: 12, md: 6, lg: 3 }}
+          bd="1px solid rgba(1,1,1,0.1)"
+          bdrs={"lg"}
+          p={10}
+        >
           <SingleCardContactUs
             Icon={Info}
             title="Informazioni"

@@ -1,5 +1,5 @@
-import { Box, Flex, Stack, Text, Title } from "@mantine/core";
-import { LucideIcon } from "lucide-react";
+import { Anchor, Box, Divider, Flex, Stack, Text, Title } from "@mantine/core";
+import { LucideIcon, Mail, MailBadge, Phone } from "lucide-react";
 
 type SingleCardContactUsProps = {
   Icon: LucideIcon;
@@ -8,7 +8,24 @@ type SingleCardContactUsProps = {
   email: string;
   pec?: string;
   telephone?: string;
+  info?: string;
 };
+const ICON_SIZE = 18;
+const ContactRow = ({ Icon, children }: { Icon: LucideIcon; children: React.ReactNode }) => (
+  <Flex w="100%" mih={40} px={10} gap={10} align="center" bg="rgba(11, 114, 133, 0.08)" bdrs="md">
+    <Icon
+      size={ICON_SIZE}
+      strokeWidth={1.5}
+      color="var(--mantine-color-cyan-7)"
+      style={{ flexShrink: 0 }}
+    />
+    <Box flex={1} ta="center" fz="sm">
+      {children}
+    </Box>
+    <Box w={ICON_SIZE} style={{ flexShrink: 0 }} />
+  </Flex>
+);
+
 export default function SingleCardContactUs({
   Icon,
   title,
@@ -16,28 +33,47 @@ export default function SingleCardContactUs({
   email,
   pec,
   telephone,
+  info,
 }: SingleCardContactUsProps) {
   return (
-    <Stack>
-      <Flex justify={"center"}>
-        <Box bdrs={"xl"}>
-          <Icon size={40} />
-        </Box>
-      </Flex>
-      <Title ta={"center"} order={2} c={"cyan.7"}>
-        {title.toLocaleUpperCase()}
+    <Stack align="center" gap="sm" h="100%">
+      <Box bg="rgba(11, 114, 133, 0.1)" bdrs="xl" p={10} lh={0}>
+        <Icon size={32} strokeWidth={1.5} color="var(--mantine-color-cyan-7)" />
+      </Box>
+      <Title ta="center" order={2} c="cyan.7" fz={{ base: 28, md: 24 }}>
+        {title.toUpperCase()}
       </Title>
-      <Flex justify={"center"}>
-        <Box bd={"2px solid cyan.7"} bdrs={"xl"} w={"25%"}></Box>
-      </Flex>
-      <Text ta={"center"} size="md">
+      <Divider size="md" color="cyan.7" w="25%" />
+      <Text ta="center" mih={48}>
         {subTitle}
+        {info && (
+          <Text ta={"center"} fw={"lighter"}>
+            {info}
+          </Text>
+        )}
       </Text>
-      <Text ta={"center"} mb={3}>
-        {email}
-      </Text>
-      <Text ta={"center"}>{pec}</Text>
-      <Text ta={"center"}>{telephone}</Text>
+
+      <Stack gap={8} w="100%" mb="auto">
+        <ContactRow Icon={Mail}>
+          <Anchor inherit href={`mailto:${email}`} fz={"h6"}>
+            {email}
+          </Anchor>
+        </ContactRow>
+        {pec && (
+          <ContactRow Icon={MailBadge}>
+            <Anchor inherit href={`mailto:${pec}`} fz={"h6"}>
+              {pec}
+            </Anchor>
+          </ContactRow>
+        )}
+        {telephone && (
+          <ContactRow Icon={Phone}>
+            <Anchor inherit href={`tel:${telephone.replace(/\s+/g, "")}`}>
+              {telephone}
+            </Anchor>
+          </ContactRow>
+        )}
+      </Stack>
     </Stack>
   );
 }

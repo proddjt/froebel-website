@@ -1,7 +1,3 @@
 export default function Page() {
-  return (
-    <>
-      <h1>HOME</h1>
-    </>
-  );
+  return <>Home</>;
 }
