@@ -1,0 +1,29 @@
+/* Mantine's weekend red (red.6) is 3.3:1 on white: below AA. red.9 is 5.5:1. */
+.day[data-weekend]:not([data-selected], [data-outside]) {
+  color: var(--mantine-color-red-9);
+}
+
+/*
+ * Side by side (from sm): the appointment list takes the height of the date
+ * picker and scrolls inside it. Stacked (mobile): the list just grows.
+ */
+.listWrapper {
+  flex: 1;
+  position: relative;
+  min-height: 80px;
+}
+
+.list {
+  position: absolute;
+  inset: 0;
+}
+
+@media (width < $mantine-breakpoint-sm) {
+  .listWrapper {
+    min-height: 0;
+  }
+
+  .list {
+    position: static;
+  }
+}

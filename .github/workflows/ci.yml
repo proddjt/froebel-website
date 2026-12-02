@@ -37,6 +37,9 @@ jobs:
       - name: Generate Next.js route types
         run: npx next typegen
 
+      - name: Supabase types up to date (supabase.yml)
+        run: npm run types:supabase -- --check
+
       - name: TypeScript
         run: npm run types:check
 

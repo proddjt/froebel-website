@@ -1,3 +1,5 @@
+import "../globals.css";
+
 import "@fontsource-variable/nunito";
 
 import "@mantine/core/styles.css";
@@ -7,7 +9,7 @@ import "@mantine/notifications/styles.css";
 
 import type { Metadata } from "next";
 import { mantineHtmlProps } from "@mantine/core";
-import { Providers } from "@/components/Providers";
+import { Providers } from "@/components/layout/Providers";
 
 import { site } from "@/config/site";
 

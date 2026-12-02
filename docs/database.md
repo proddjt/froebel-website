@@ -72,6 +72,7 @@ A booking request from a parent.
 | `parent_phone`     | `text`                 | no   |             | Personal data                                      |
 | `date`             | `text`                 | no   |             | Stored as text: use `YYYY-MM-DD` everywhere        |
 | `time`             | `text`                 | yes  |             | Stored as text: use `HH:MM`. NULL = whole day (\*) |
+| `notes`            | `text`                 | yes  |             | Optional notes. Personal data, staff only          |
 
 (\*) An appointment without a time shows as a whole-day block in `unavailable_slots`.
 
@@ -101,6 +102,23 @@ Specific blocked times within a blocked day.
 
 Rows with `date_id` NULL are ignored by `unavailable_slots`.
 
+### Table `config_params`
+
+Booking settings used to build the public date picker. Meant to hold a single row (not enforced).
+
+| Column                         | Type              | Null | Default   | Notes                                  |
+| ------------------------------ | ----------------- | ---- | --------- | -------------------------------------- |
+| `id`                           | `bigint` identity | no   | generated | Primary key                            |
+| `created_at`                   | `timestamptz`     | no   | `now()`   |                                        |
+| `day_start_time`               | `text`            | no   |           | `HH:MM`, first bookable time           |
+| `day_end_time`                 | `text`            | no   |           | `HH:MM`, end of the working day        |
+| `lunch_start_time`             | `text`            | yes  |           | `HH:MM`, NULL = no lunch break         |
+| `lunch_end_time`               | `text`            | yes  |           | `HH:MM`                                |
+| `available_work_days`          | `text[]`          | no   |           | Days of the week bookings are accepted |
+| `appointment_minutes_duration` | `integer`         | no   |           | Length of one appointment, in minutes  |
+
+Readable by visitors: never put personal or staff-only data here.
+
 ### View `unavailable_slots` (public availability)
 
 Columns: `date text`, `time text` (NULL = whole day unavailable). The union, without duplicates, of:
@@ -120,20 +138,25 @@ Roles: `anon` = website visitor (publishable key), `authenticated` = any logged-
 | `froebel_booking.appointments`                  | insert, `PENDING` only | select, insert, update, delete | all            |
 | `froebel_booking.unavailable_appointment_days`  | none                   | select, insert, update, delete | all            |
 | `froebel_booking.unavailable_appointment_times` | none                   | select, insert, update, delete | all            |
+| `froebel_booking.config_params`                 | select                 | select, insert, update, delete | all            |
 | `froebel_booking.unavailable_slots` (view)      | select                 | select                         | all            |
 | All tables in `public` (Payload)                | none                   | none                           | all            |
 
-Enforced by both table grants and RLS policies (RLS enabled on all three `froebel_booking` tables):
+Enforced by both table grants and RLS policies (RLS enabled on every `froebel_booking` table):
 
-| Table                           | Policy                        | Command | Roles           | Rule                 |
-| ------------------------------- | ----------------------------- | ------- | --------------- | -------------------- |
-| `appointments`                  | `appointments_insert_public`  | INSERT  | `anon`          | `status = 'PENDING'` |
-| `appointments`                  | `appointments_insert_staff`   | INSERT  | `authenticated` | always               |
-| `appointments`                  | `appointments_select_staff`   | SELECT  | `authenticated` | always               |
-| `appointments`                  | `appointments_update_staff`   | UPDATE  | `authenticated` | always               |
-| `appointments`                  | `appointments_delete_staff`   | DELETE  | `authenticated` | always               |
-| `unavailable_appointment_days`  | `unavailable_days_all_staff`  | ALL     | `authenticated` | always               |
-| `unavailable_appointment_times` | `unavailable_times_all_staff` | ALL     | `authenticated` | always               |
+| Table                           | Policy                        | Command | Roles                   | Rule                 |
+| ------------------------------- | ----------------------------- | ------- | ----------------------- | -------------------- |
+| `appointments`                  | `appointments_insert_public`  | INSERT  | `anon`                  | `status = 'PENDING'` |
+| `appointments`                  | `appointments_insert_staff`   | INSERT  | `authenticated`         | always               |
+| `appointments`                  | `appointments_select_staff`   | SELECT  | `authenticated`         | always               |
+| `appointments`                  | `appointments_update_staff`   | UPDATE  | `authenticated`         | always               |
+| `appointments`                  | `appointments_delete_staff`   | DELETE  | `authenticated`         | always               |
+| `unavailable_appointment_days`  | `unavailable_days_all_staff`  | ALL     | `authenticated`         | always               |
+| `unavailable_appointment_times` | `unavailable_times_all_staff` | ALL     | `authenticated`         | always               |
+| `config_params`                 | `config_params_select_public` | SELECT  | `anon`, `authenticated` | always               |
+| `config_params`                 | `config_params_insert_staff`  | INSERT  | `authenticated`         | always               |
+| `config_params`                 | `config_params_update_staff`  | UPDATE  | `authenticated`         | always               |
+| `config_params`                 | `config_params_delete_staff`  | DELETE  | `authenticated`         | always               |
 
 Default privileges (objects created later by `postgres`): in both `public` and `froebel_booking`, new tables/sequences get **no** access for `anon`/`authenticated` and full access for `service_role`; new functions in `public` aren't executable by `anon`/`authenticated`. So **every new `froebel_booking` table needs explicit grants + `enable row level security` + policies** in its migration.
 
@@ -142,6 +165,9 @@ Usage in code:
 ```ts
 // visitors: availability
 supabase.schema("froebel_booking").from("unavailable_slots").select("date, time");
+
+// visitors: booking settings for the date picker
+supabase.schema("froebel_booking").from("config_params").select("*").limit(1).maybeSingle();
 
 // visitors: booking request. Don't chain .select(): anon can't read rows back,
 // so supabase-js would report a successful insert as an error.
@@ -152,12 +178,12 @@ supabase.schema("froebel_booking").from("appointments").insert({ ... });
 
 These live in the Supabase dashboard and can't be read or set through SQL migrations. Keep both projects the same and update this table when you change them.
 
-| Setting                                     | Intended value                            | Status                                                             |
-| ------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------ |
-| Data API → Exposed schemas                  | `froebel_booking` only (not `public`)     | Set on dev 2026-11-29 (not readable via SQL); **check production** |
-| Authentication → Allow new users to sign up | **Off** (staff accounts created manually) | **Check on both**                                                  |
-| Storage bucket `media`                      | Exists, public                            | Verified on both (2026-11-29)                                      |
-| Storage → S3 access keys                    | One pair per environment                  | Production keys must not be in local files                         |
+| Setting                                     | Intended value                            | Status                                                                                |
+| ------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------- |
+| Data API → Exposed schemas                  | `froebel_booking` only (not `public`)     | Set on dev 2026-11-29 (not readable via SQL); **check production**                    |
+| Authentication → Allow new users to sign up | **Off** (staff accounts created manually) | **Check on both.** Critical: every Supabase Auth user can log into Payload (`/admin`) |
+| Storage bucket `media`                      | Exists, public                            | Verified on both (2026-11-29)                                                         |
+| Storage → S3 access keys                    | One pair per environment                  | Production keys must not be in local files                                            |
 
 ## 7. How to change the database
 
@@ -170,6 +196,7 @@ These live in the Supabase dashboard and can't be read or set through SQL migrat
 3. Test it from the app against dev.
 4. Apply the **same file** to **froebel-payload**.
 5. Update sections 4–6 of this file and add a changelog entry below, in the same PR.
+6. If tables, views, columns or enums changed, update `frontend/src/types/supabase/supabase.yml` and run `npm run types:supabase` (see [frontend.md § 8](frontend.md#8-generated-files-dont-edit)).
 
 Never change one project by hand in the dashboard without doing the same to the other and recording it here.
 
@@ -177,13 +204,31 @@ Never change one project by hand in the dashboard without doing the same to the 
 
 - **No double-booking protection in the database.** A visitor can insert an appointment for a slot already in `unavailable_slots`; only the app's own check stops it. Candidate fix: a check in `appointments_insert_public`, or a trigger.
 - `date` / `time` are `text`, not `date` / `time`: formats aren't enforced, and sorting/comparison depends on everyone using `YYYY-MM-DD` / `HH:MM`.
-- Staff auth: `authenticated` means a **Supabase Auth** user. Payload admin users (`public.users`) are a separate system; if staff should manage bookings from Payload's admin panel, this needs extra wiring (server-side with `service_role`).
+- Staff auth: Supabase Auth is the only login (`/froebel-admin/login`). Payload users (`public.users`) are linked to Supabase Auth users **by email** and created automatically on first visit to `/admin` (see `frontend/src/lib/supabase/payload-strategy.ts`, [frontend.md § 4](frontend.md#4-routes)). Changing a staff member's email in Supabase means changing it in Payload too. Payload's `hash`/`salt` columns are kept but no longer used. No roles yet: any Supabase Auth user is staff.
 - `unavailable_appointment_times.date_id` is nullable, but rows without a day have no meaning yet (ignored by the view).
 - Payload's admin has no email adapter yet (password-reset emails only go to the server log).
 
 ## 9. Changelog
 
 Newest first. One entry per change, applied to both projects unless stated.
+
+### 2026-12-02: `appointments_notes`
+
+SQL: [`docs/sql/20261202_appointments_notes.sql`](sql/20261202_appointments_notes.sql). Supabase migration `appointments_notes` (dev version `20261202094551`; production applied 2026-12-02 through the SQL Editor, so it has no entry in its migration history).
+
+- New nullable column `appointments.notes text`: optional notes on an appointment. Covered by the existing table-level grants: visitors can set it when creating a request, only staff read it.
+
+### 2026-12-01: `config_params_rls`
+
+SQL: [`docs/sql/20261201_config_params_rls.sql`](sql/20261201_config_params_rls.sql). Supabase migration `config_params_rls` (dev version `20261201140706`, production `20261201140832`).
+
+- Table `config_params` (created by hand on dev; created by this SQL on production): booking settings for the date picker.
+- Enabled RLS with explicit grants: visitors (`anon`) read only; staff (`authenticated`) read, insert, update, delete.
+
+### 2026-11-30: Payload login through Supabase Auth (no schema change)
+
+- No SQL, no Payload migration: `Users` keeps its auth columns (`disableLocalStrategy.enableFields`).
+- Payload admin access now comes from the Supabase Auth session; `public.users` rows are matched by email and created on first login. Staff accounts are managed in Supabase → Authentication → Users (both projects). Each existing Payload admin needs a Supabase Auth user with the same email.
 
 ### 2026-11-29: `froebel_booking_baseline`
 
