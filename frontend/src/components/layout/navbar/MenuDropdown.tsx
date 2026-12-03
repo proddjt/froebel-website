@@ -10,6 +10,7 @@ type MenuDropdownProps = {
 type DropdownItem = {
   itemLabel: string;
   IconItem: LucideIcon;
+  href: string;
 };
 
 export default function MenuDropdown({ dropdownTitle, dropdownItems }: MenuDropdownProps) {
@@ -38,7 +39,7 @@ export default function MenuDropdown({ dropdownTitle, dropdownItems }: MenuDropd
           <Menu.Item
             key={i}
             component={NextLink}
-            href={`/didattica/${item.itemLabel.toLocaleLowerCase()}`}
+            href={`/didattica/${item.href}`}
             leftSection={<item.IconItem strokeWidth={1.75} size={20} aria-hidden />}
             fz="md"
             fw={600}
