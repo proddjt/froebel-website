@@ -3,15 +3,19 @@ import { site } from "@/config/site";
 import { FacebookIcon } from "../icons/FacebookIcon";
 import { InstagramIcon } from "../icons/InstagramIcon";
 import logo from "../../../../public/assets/logo-clean.png";
+import NextImage from "next/image";
 
 export default function Footer() {
   return (
-    <Box bg="var(--mantine-color-cyan-0)" p={15}>
+    <Box bg="var(--mantine-primary-color-light)" p={15}>
       <Flex justify="center" align="center">
         <Image
-          src={logo.src}
-          alt="Logo Istituto Froebel"
-          h={{ base: 80, md: 130 }}
+          component={NextImage}
+          src={logo}
+          alt=""
+          sizes="180px"
+          loading="eager"
+          h={{ base: 52, md: 72 }}
           w="auto"
           fit="contain"
         />
@@ -23,7 +27,7 @@ export default function Footer() {
           <Text fw={"lighter"} c={"dimmed"} ta={"center"} size="sm" w={"75%"}>
             {site.description}
           </Text>
-          <Flex gap={3} c={"cyan.7"}>
+          <Flex gap={3} c={"var(--mantine-primary-color-filled)"}>
             <Text fz={"sm"}>{site.address.street}</Text>
             <Text fz={"sm"}>{site.address.city}</Text>
             <Text fz={"sm"}>({site.address.province})</Text>
@@ -42,7 +46,8 @@ export default function Footer() {
                 aria-label="Facebook Istituto Froebel"
                 size="lg"
                 radius="xl"
-                style={{ background: "#1877F2", color: "#fff" }}
+                bg="var(--mantine-color-blue-7)"
+                c="var(--mantine-color-white)"
               >
                 <FacebookIcon size={20} />
               </ActionIcon>
@@ -56,10 +61,8 @@ export default function Footer() {
                 aria-label="Instagram Istituto Froebel"
                 size="lg"
                 radius="xl"
-                style={{
-                  background: "rgb(231, 1, 122)",
-                  color: "#fff",
-                }}
+                variant="gradient"
+                gradient={{ from: "pink.6", to: "grape.6", deg: 45 }}
               >
                 <InstagramIcon size={20} />
               </ActionIcon>

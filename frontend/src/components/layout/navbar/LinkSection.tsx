@@ -1,4 +1,4 @@
-import { Anchor, Box, Flex, Title } from "@mantine/core";
+import { Box, Flex } from "@mantine/core";
 import MenuDropdown from "./MenuDropdown";
 import {
   Award,
@@ -12,22 +12,13 @@ import {
   School,
   Target,
 } from "lucide-react";
-import NextLink from "next/link";
+import NavLink from "./NavLink";
 
 export default function LinkSection() {
   return (
     <Box visibleFrom="md">
       <Flex gap="lg" align="center" justify="center" wrap="nowrap">
-        <Anchor
-          component={NextLink}
-          href="/home"
-          style={{ whiteSpace: "nowrap" }}
-          aria-label="home"
-        >
-          <Title order={5} fw="bold" fz={17} style={{ whiteSpace: "nowrap" }}>
-            HOME
-          </Title>
-        </Anchor>
+        <NavLink label="HOME" link="/home" />
 
         <MenuDropdown
           dropdownTitle="DIDATTICA"
@@ -66,12 +57,7 @@ export default function LinkSection() {
             { itemLabel: "STRUTTURA", IconItem: Building2, href: "struttura" },
           ]}
         />
-
-        <Anchor component={NextLink} href="/home" style={{ whiteSpace: "nowrap" }}>
-          <Title order={5} fw="bold" fz={17} style={{ whiteSpace: "nowrap" }}>
-            LAVORA CON NOI
-          </Title>
-        </Anchor>
+        <NavLink label="LAVORA CON NOI" link="/lavora-con-noi" />
       </Flex>
     </Box>
   );

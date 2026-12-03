@@ -1,29 +1,29 @@
-import { Anchor, Avatar, Box, Group, Text } from "@mantine/core";
+import { Anchor, Image } from "@mantine/core";
+import logo from "@/../public/assets/logo-clean.png";
+import { site } from "@/config/site";
 import NextLink from "next/link";
-import { school } from "@/demo/content";
-import logo from "@/../public/assets/logo.jpg";
+import NextImage from "next/image";
 
 export default function SchoolSection() {
   return (
-    // On mobile only the logo is shown: the link needs a name of its own.
     <Anchor
       component={NextLink}
       href="/home"
       underline="never"
       c="inherit"
-      aria-label={`${school.name}: vai al sito`}
+      aria-label={`${site.name}: vai alla home`}
       w="fit-content"
     >
-      <Group gap="sm" wrap="nowrap">
-        <Avatar src={logo.src} alt="" size="lg" visibleFrom="md" />
-        <Avatar src={logo.src} alt="" size="md" hiddenFrom="md" />
-        <Box style={{ lineHeight: 1.1 }} visibleFrom="md">
-          <Text fw={800}>{school.name}</Text>
-          <Text size="xs" c="dimmed">
-            {school.tagline}
-          </Text>
-        </Box>
-      </Group>
+      <Image
+        component={NextImage}
+        src={logo}
+        alt=""
+        sizes="180px"
+        loading="eager"
+        h={{ base: 52, md: 72 }}
+        w="auto"
+        fit="contain"
+      />
     </Anchor>
   );
 }

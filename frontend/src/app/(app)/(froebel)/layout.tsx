@@ -4,9 +4,11 @@ import Navbar from "@/components/layout/navbar/Navbar";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
-    <Stack flex={1} justify="space-between" h="100vh">
+    <Stack flex={1} justify="space-between" mih="100vh">
       <Navbar />
-      <Stack flex={1}>{children}</Stack>
+      <Stack flex={1} mih={"100vh"}>
+        {children}
+      </Stack>
       <Footer />
     </Stack>
   );
