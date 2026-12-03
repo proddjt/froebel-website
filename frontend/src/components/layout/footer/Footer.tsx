@@ -8,34 +8,48 @@ import NextImage from "next/image";
 export default function Footer() {
   return (
     <Box bg="var(--mantine-primary-color-light)" p={15}>
-      <Flex justify="center" align="center">
+      <Flex
+        justify="center"
+        align="center"
+        direction={{ base: "column", md: "row" }}
+        gap={{ base: 10, md: 40 }}
+      >
         <Image
           component={NextImage}
           src={logo}
           alt=""
           sizes="180px"
           loading="eager"
-          h={{ base: 52, md: 72 }}
+          h={{ base: 100, md: 160 }}
           w="auto"
           fit="contain"
         />
 
         <Stack align="center">
-          <Title order={3} fw="bold" size={"lg"} ta={"center"} c={"var(--mantine-primary-color-7)"}>
-            {site.legalName} - P.IVA {site.iva}
+          <Title order={6} fw="bold" size={"sm"} ta={"center"} c={"var(--mantine-primary-color-7)"}>
+            {site.legalName}
           </Title>
-          <Text fw={"lighter"} c={"dimmed"} ta={"center"} size="sm" w={"75%"}>
-            {site.description}
-          </Text>
-          <Flex gap={3} c={"var(--mantine-primary-color-filled)"}>
-            <Text fz={"sm"}>{site.address.street}</Text>
-            <Text fz={"sm"}>{site.address.city}</Text>
-            <Text fz={"sm"}>({site.address.province})</Text>
-            <Text fz={"sm"}>{site.address.postalCode}</Text>
-          </Flex>
-          <Text fw={"lighter"} fz={"sm"}>
-            {site.openingHours}
-          </Text>
+          <Title order={6} fw="bold" size={"sm"} ta={"center"} c={"var(--mantine-primary-color-7)"}>
+            P.IVA {site.iva}
+          </Title>
+          <Stack gap={0} align="center">
+            <Flex gap={1} c={"var(--mantine-primary-color-filled)"}>
+              <Text size="sm" fz={"sm"}>
+                {site.address.street}
+              </Text>
+              <Text size="sm" fz={"sm"}>
+                {site.address.city}
+              </Text>
+            </Flex>
+            <Flex c={"var(--mantine-primary-color-7)"}>
+              <Text size="sm" fz={"sm"}>
+                ({site.address.province})
+              </Text>
+              <Text size="sm" fz={"sm"}>
+                {site.address.postalCode}
+              </Text>
+            </Flex>
+          </Stack>
           <Flex gap="sm">
             <Tooltip label="Istituto Froebel Multilingue">
               <ActionIcon
