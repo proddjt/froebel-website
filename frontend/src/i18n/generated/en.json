@@ -1,7 +1,20 @@
 {
   "common": { "languages": { "it": "Italian", "en": "English", "es": "Spanish" } },
   "pages": {
-    "home": { "title": "Home" },
+    "home": {
+      "title": "Home",
+      "hero": {
+        "title": "ISTITUTO FROEBEL",
+        "multi": "MULTILINGUE",
+        "growing": "Crescere felici, dal nido alla quinta elementare",
+        "phrase": "Un istituto multilingue dove bambini e ragazzi imparano con entusiasmo ogni giorno",
+        "showMore": "Scopri i percorsi",
+        "nursery": "Asilo nido 0-3",
+        "kindergarten": "Infanzia 3-6",
+        "primary": "Primaria 6-11",
+        "book": "Prenota un appuntamento"
+      }
+    },
     "lavora_con_noi": { "title": "Lavora con noi" },
     "struttura": { "title": "Struttura" },
     "dove_siamo": { "title": "Dove siamo" },
