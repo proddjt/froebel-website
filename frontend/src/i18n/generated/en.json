@@ -1,0 +1,21 @@
+{
+  "common": { "languages": { "it": "Italian", "en": "English", "es": "Spanish" } },
+  "pages": {
+    "home": { "title": "Home" },
+    "lavora_con_noi": { "title": "Lavora con noi" },
+    "struttura": { "title": "Struttura" },
+    "dove_siamo": { "title": "Dove siamo" },
+    "didattica": {
+      "infanzia": { "title": "Infanzia" },
+      "nido": { "title": "Nido" },
+      "primaria": { "title": "Primaria" }
+    },
+    "contatti": { "title": "Contatti" },
+    "extra": {
+      "gite": { "title": "Gite" },
+      "pn": { "title": "PN" },
+      "pnrr": { "title": "PNRR" },
+      "pon": { "title": "PON" }
+    }
+  }
+}
