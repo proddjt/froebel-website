@@ -120,15 +120,32 @@ Open <http://localhost:3000>. Edits hot-reload automatically.
 
 ## 7. Checks to run before pushing
 
-These mirror the CI pipeline, so if they pass locally CI should pass too:
+One command runs every CI check, keeps going when one fails, and prints a ✔/✘ summary at the end. If it passes locally, CI should pass too:
 
 ```bash
-npx next typegen      # generate route types (LayoutProps<"/">, etc.)
-npm run types:check   # TypeScript, no emit
-npm run lint          # ESLint (includes Prettier formatting for JS/TS)
-npm run format:check  # Prettier check for every file (CSS, JSON, Markdown too)
-npm run build         # production build
+npm run check                    # all checks, production build included
+npm run check -- --skip-build    # same, without the slow build
 ```
+
+The same checks one by one (the order CI runs them in):
+
+```bash
+npx next typegen                       # generate route types (LayoutProps<"/">, etc.)
+npm run types:supabase -- --check      # Supabase types match src/types/supabase/supabase.yml
+npm run build:translations -- --check  # translation JSON matches src/i18n/translations/*.yml
+npm run check:translations             # no unused translation keys
+npm run types:check                    # TypeScript, no emit
+npm run lint                           # ESLint (includes Prettier formatting for JS/TS)
+npm run format:check                   # Prettier check for every file (CSS, JSON, Markdown too)
+npm run build                          # production build
+```
+
+`npm run lint` also enforces two project rules:
+
+- **No unnecessary braces:** `prop={"x"}` → `prop="x"`, `<b>{"x"}</b>` → `<b>x</b>`. `npm run lint:fix` fixes them.
+- **No untranslated text on the public site:** text like `<Text>Testo</Text>` must come from a translation (`t("…")`).
+
+If a translation key is only built at runtime, mark it as used with `// i18n-use-comment t("the.key")`. The details are in [`docs/frontend.md`](../docs/frontend.md) (sections 8 and 9).
 
 To try the production build locally:
 
