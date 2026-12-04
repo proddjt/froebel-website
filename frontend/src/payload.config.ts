@@ -14,6 +14,7 @@ import { databaseURL, supabaseStorage } from "./lib/supabase-env";
 
 import { DEFAULT_LOCALE, LOCALES } from "./i18n/config";
 import { Contatti } from "./collections/Contatti";
+import { Generale } from "./collections/Generale";
 
 const LOCALE_LABELS = { it: "Italiano", en: "English", es: "Español" } as const;
 
@@ -38,6 +39,8 @@ export default buildConfig({
   },
 
   collections: [Users, Media, Contatti],
+  globals: [Generale],
+
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
   sharp,
@@ -88,7 +91,7 @@ export default buildConfig({
 
   localization: {
     locales: LOCALES.map((code) => ({ code, label: LOCALE_LABELS[code] })),
-    defaultLocale: DEFAULT_LOCALE, // "it"
-    fallback: true, // empty translation → show the Italian one
+    defaultLocale: DEFAULT_LOCALE,
+    fallback: true,
   },
 });
