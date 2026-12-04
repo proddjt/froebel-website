@@ -23,6 +23,13 @@
   },
   "components": {
     "download_button": { "show": "Mostra", "download": "Scarica" },
-    "image": { "preview_of": "Anteprima di {name}" }
+    "image": { "preview_of": "Anteprima di {name}" },
+    "footer": {
+      "info": { "vat": "P.IVA" },
+      "social_buttons": {
+        "ariaFacebook": "Apri Facebook Istituto Froebel",
+        "ariaInstagram": "Apri Instagram Istituto Froebel"
+      }
+    }
   }
 }
