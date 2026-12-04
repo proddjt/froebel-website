@@ -27,6 +27,7 @@ pages:
       title: Primaria
   contatti:
     title: Contatti
+    error: Impossibile caricare i contatti. Riprova più tardi.
   extra:
     gite:
       title: Gite

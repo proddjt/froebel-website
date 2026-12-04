@@ -10,7 +10,10 @@
       "nido": { "title": "Nido" },
       "primaria": { "title": "Primaria" }
     },
-    "contatti": { "title": "Contatti" },
+    "contatti": {
+      "title": "Contatti",
+      "error": "Impossibile caricare i contatti. Riprova più tardi."
+    },
     "extra": {
       "gite": { "title": "Gite" },
       "pn": { "title": "PN" },
