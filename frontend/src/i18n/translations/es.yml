@@ -1,0 +1,11 @@
+# Spanish translations. Keys of it.yml (the reference locale); missing ones show the Italian text.
+
+common:
+  languages:
+    it: Italiano
+    en: Inglés
+    es: Español
+
+pages:
+  home:
+    title: Inicio

@@ -3,9 +3,36 @@ import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 import prettierRecommended from "eslint-plugin-prettier/recommended";
 
+import i18n from "./eslint/i18n-plugin.mjs";
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    rules: {
+      // No braces around plain strings: prop={"x"} → prop="x", <b>{"x"}</b> → <b>x</b>.
+      // Auto-fixable with `npm run lint:fix`.
+      "react/jsx-curly-brace-presence": [
+        "error",
+        { props: "never", children: "never", propElementValues: "always" },
+      ],
+    },
+  },
+  {
+    // Public site: every visible text must come from i18n (docs/frontend.md § 6).
+    // The staff area and the dev-only demo are Italian only and are left out.
+    files: ["src/**/*.{jsx,tsx}"],
+    ignores: [
+      "src/app/(app)/(admin)/**",
+      "src/components/admin-page/**",
+      "src/components/layout/navbar/**",
+      "src/app/(payload)/**",
+      "src/app/mantine/**",
+      "src/components/mantine/**",
+    ],
+    plugins: { i18n },
+    rules: { "i18n/no-untranslated-text": "error" },
+  },
   // Must stay last: turns off ESLint rules that conflict with Prettier and
   // reports any formatting difference as an error (rule "prettier/prettier").
   prettierRecommended,
