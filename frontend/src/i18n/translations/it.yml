@@ -37,6 +37,7 @@ pages:
       title: Primaria
   contatti:
     title: Contatti
+    error: Impossibile caricare i contatti. Riprova più tardi.
   extra:
     gite:
       title: Gite
@@ -53,3 +54,9 @@ components:
     download: Scarica
   image:
     preview_of: Anteprima di {name}
+  footer:
+    info:
+      vat: P.IVA
+    social_buttons:
+      ariaFacebook: Apri Facebook Istituto Froebel
+      ariaInstagram: Apri Instagram Istituto Froebel

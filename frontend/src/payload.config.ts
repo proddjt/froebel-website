@@ -12,6 +12,11 @@ import { Media } from "./collections/Media";
 import { Users } from "./collections/Users";
 import { databaseURL, supabaseStorage } from "./lib/supabase-env";
 
+import { DEFAULT_LOCALE, LOCALES } from "./i18n/config";
+import { Contatti } from "./collections/Contatti";
+
+const LOCALE_LABELS = { it: "Italiano", en: "English", es: "Español" } as const;
+
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 
@@ -32,7 +37,7 @@ export default buildConfig({
     supportedLanguages: { it, en },
   },
 
-  collections: [Users, Media],
+  collections: [Users, Media, Contatti],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
   sharp,
@@ -80,4 +85,10 @@ export default buildConfig({
       },
     }),
   ],
+
+  localization: {
+    locales: LOCALES.map((code) => ({ code, label: LOCALE_LABELS[code] })),
+    defaultLocale: DEFAULT_LOCALE, // "it"
+    fallback: true, // empty translation → show the Italian one
+  },
 });
