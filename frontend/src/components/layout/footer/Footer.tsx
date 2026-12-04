@@ -36,15 +36,15 @@ export default function Footer() {
             {t("components.footer.info.vat")} {site.iva}
           </Title>
           <Stack gap={0} align="center">
-            <Flex gap={1} c="var(--mantine-primary-color-filled)">
+            <Flex gap={2} c="var(--mantine-primary-color-filled)">
               <Text size="sm" fz="sm">
                 {site.address.street}
               </Text>
+            </Flex>
+            <Flex c="var(--mantine-primary-color-7)" gap={3}>
               <Text size="sm" fz="sm">
                 {site.address.city}
               </Text>
-            </Flex>
-            <Flex c="var(--mantine-primary-color-7)">
               <Text size="sm" fz="sm">
                 ({site.address.province})
               </Text>
