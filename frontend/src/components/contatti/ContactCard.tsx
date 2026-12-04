@@ -1,23 +1,24 @@
 import { Anchor, Box, Divider, Stack, Text, Title } from "@mantine/core";
-import { LucideIcon, Mail, MailBadge, Phone } from "lucide-react";
+import { Mail, MailBadge, Phone } from "lucide-react";
+
+import { CmsIcon } from "@/components/layout/CmsIcon";
+import type { Contatti } from "@/payload-types";
 import ContactRow from "./ContactRow";
 
-export type Contact = {
-  Icon: LucideIcon;
-  title: string;
-  subTitle: string;
-  email: string;
-  pec?: string;
-  telephone?: string;
-  info?: string;
-};
-
 type ContactCardProps = {
-  contact: Contact;
+  contact: Contatti;
 };
 
-export default function ContactCard({ contact }: ContactCardProps) {
-  const Icon = contact.Icon;
+export default function ContactCard({ contact: doc }: ContactCardProps) {
+  const contact = {
+    icon: doc["Icona contatto"],
+    title: doc["Nome contatto"],
+    subTitle: doc["Sottotitolo contatto"],
+    info: doc["Informazioni aggiuntive contatto"],
+    email: doc["Email contatto"],
+    pec: doc["Pec contatto"],
+    telephone: doc["Telefono contatto"],
+  };
 
   return (
     <Stack align="center" gap="sm" h="100%">
@@ -27,7 +28,12 @@ export default function ContactCard({ contact }: ContactCardProps) {
         p={10}
         lh={0}
       >
-        <Icon size={32} strokeWidth={1.5} color="var(--mantine-primary-color-7)" />
+        <CmsIcon
+          name={contact.icon}
+          size={32}
+          strokeWidth={1.5}
+          color="var(--mantine-primary-color-7)"
+        />
       </Box>
       <Title ta="center" order={2} c="var(--mantine-primary-color-7)" fz={{ base: 28, md: 24 }}>
         {contact.title.toUpperCase()}
