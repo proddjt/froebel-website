@@ -28,7 +28,7 @@ async function LocalizedContent({ children }: { children: React.ReactNode }) {
     <I18nProvider locale={locale} messages={messages}>
       <Stack flex={1} justify="space-between" mih="100vh" gap={0}>
         <Navbar />
-        <Stack flex={1} gap={0} mih={{ base: "100vh", md: undefined }}>
+        <Stack flex={1} gap={0}>
           {children}
         </Stack>
         <Footer />
