@@ -45,6 +45,8 @@ export const site = {
 
   social: {
     facebook: "https://www.facebook.com/I.Froebel/",
+    facebookHandle: "Istituto Froebel Multilingue",
     instagram: "https://www.instagram.com/istituto.froebel/",
+    instagramHandle: "@istituto.froebel",
   },
 } as const;

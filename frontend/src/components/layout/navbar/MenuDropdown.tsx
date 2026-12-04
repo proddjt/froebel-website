@@ -27,7 +27,7 @@ export default function MenuDropdown({ dropdownTitle, dropdownItems }: MenuDropd
       <Menu.Target>
         <Anchor type="button" style={{ whiteSpace: "nowrap" }}>
           <Title order={5} fw="bold" fz={17} style={{ whiteSpace: "nowrap" }}>
-            <Flex justify={"center"} align={"center"}>
+            <Flex justify="center" align="center">
               {dropdownTitle} <ChevronDown strokeWidth={1.5} size={18} aria-hidden />
             </Flex>
           </Title>

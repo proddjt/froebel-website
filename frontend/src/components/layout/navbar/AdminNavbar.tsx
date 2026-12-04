@@ -20,9 +20,7 @@ export default function AdminNavbar({ email }: { email?: string }) {
     >
       <Box
         h={4}
-        bg={
-          "linear-gradient(90deg, var(--mantine-primary-color-filled), var(--mantine-color-yellow-5), var(--mantine-color-pink-5))"
-        }
+        bg="linear-gradient(90deg, var(--mantine-primary-color-filled), var(--mantine-color-yellow-5), var(--mantine-color-pink-5))"
       />
       <Container size="xl" py={{ base: "xs", md: "sm" }}>
         <SimpleGrid cols={{ base: 2, md: 3 }} spacing="0">

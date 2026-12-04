@@ -20,9 +20,7 @@ export default function Navbar() {
     >
       <Box
         h={4}
-        bg={
-          "linear-gradient(90deg, var(--mantine-primary-color-filled), var(--mantine-color-yellow-5), var(--mantine-color-pink-5))"
-        }
+        bg="linear-gradient(90deg, var(--mantine-primary-color-filled), var(--mantine-color-yellow-5), var(--mantine-color-pink-5))"
       />
       <Container size="xl" py={{ base: "sm", md: "md" }}>
         <SimpleGrid cols={3} style={{ alignItems: "center" }}>
