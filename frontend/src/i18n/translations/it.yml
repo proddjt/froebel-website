@@ -12,6 +12,16 @@ common:
 pages:
   home:
     title: Home
+    hero:
+      title: ISTITUTO FROEBEL
+      multi: MULTILINGUE
+      growing: Crescere felici, dal nido alla quinta elementare
+      phrase: Un istituto paritario dove bambini e ragazzi imparano con entusiasmo ogni giorno
+      showMore: Scopri i percorsi
+      nursery: Asilo nido 0-3
+      kindergarten: Infanzia 3-6
+      primary: Primaria 6-11
+      book: Prenota un appuntamento
   lavora_con_noi:
     title: Lavora con noi
   struttura:
