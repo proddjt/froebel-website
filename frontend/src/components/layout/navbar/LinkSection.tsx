@@ -1,24 +1,30 @@
 import { Box, Flex } from "@mantine/core";
 import MenuDropdown from "./MenuDropdown";
-import {
-  Award,
-  Baby,
-  Backpack,
-  Building2,
-  Bus,
-  GraduationCap,
-  MapPin,
-  MessagesSquare,
-  School,
-  Target,
-} from "lucide-react";
 import NavLink from "./NavLink";
+import { routes } from "@/data/routes";
 
 export default function LinkSection() {
   return (
     <Box visibleFrom="md">
       <Flex gap="lg" align="center" justify="center" wrap="nowrap">
-        <NavLink label="HOME" link="/home" />
+        {routes.map((route) => {
+          if (route.children) {
+            return (
+              <MenuDropdown
+                key={route.label}
+                dropdownTitle={route.label}
+                dropdownItems={route.children.map((child) => ({
+                  itemLabel: child.label,
+                  IconItem: child.Icon!,
+                  href: child.href!,
+                }))}
+              />
+            );
+          } else {
+            return <NavLink key={route.label} label={route.label} link={route.href!} />;
+          }
+        })}
+        {/* <NavLink label="HOME" link="/home" />
 
         <MenuDropdown
           dropdownTitle="DIDATTICA"
@@ -57,7 +63,7 @@ export default function LinkSection() {
             { itemLabel: "STRUTTURA", IconItem: Building2, href: "struttura" },
           ]}
         />
-        <NavLink label="LAVORA CON NOI" link="/lavora-con-noi" />
+        <NavLink label="LAVORA CON NOI" link="/lavora-con-noi" /> */}
       </Flex>
     </Box>
   );

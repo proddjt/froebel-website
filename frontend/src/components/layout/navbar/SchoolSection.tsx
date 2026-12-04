@@ -1,17 +1,16 @@
 import { Anchor, Image } from "@mantine/core";
 import logo from "@/../public/assets/logo-clean.png";
-import { site } from "@/config/site";
 import NextLink from "next/link";
 import NextImage from "next/image";
 
-export default function SchoolSection() {
+export default function SchoolSection({ name }: { name?: string }) {
   return (
     <Anchor
       component={NextLink}
       href="/home"
       underline="never"
       c="inherit"
-      aria-label={`${site.name}: vai alla home`}
+      aria-label={`${name || "Scuola"}: vai alla home`}
       w="fit-content"
     >
       <Image

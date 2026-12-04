@@ -39,7 +39,7 @@ export default function MenuDropdown({ dropdownTitle, dropdownItems }: MenuDropd
           <Menu.Item
             key={i}
             component={NextLink}
-            href={`/didattica/${item.href}`}
+            href={item.href}
             leftSection={<item.IconItem strokeWidth={1.75} size={20} aria-hidden />}
             fz="md"
             fw={600}
