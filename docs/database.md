@@ -32,14 +32,15 @@ Both run Postgres 17. Connection details and where to find each credential: `fro
 
 Managed by Payload (`frontend/src/payload.config.ts`, collections in `frontend/src/collections/`). Reached by the app through the Postgres pooler (`DATABASE_URL`), as role `postgres`. Not exposed through the Data API.
 
-| Table                                                       | What it is                                |
-| ----------------------------------------------------------- | ----------------------------------------- |
-| `users`, `users_sessions`                                   | Admin panel accounts (`Users` collection) |
-| `media`                                                     | Uploaded files (`Media` collection)       |
-| `payload_preferences`, `payload_preferences_rels`           | Admin UI preferences                      |
-| `payload_locked_documents`, `payload_locked_documents_rels` | Edit locks in the admin panel             |
-| `payload_kv`                                                | Payload key-value store                   |
-| `payload_migrations`                                        | Which Payload migrations ran (see below)  |
+| Table                                                                                        | What it is                                                     |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| `users`, `users_sessions`                                                                    | Admin panel accounts (`Users` collection)                      |
+| `media`                                                                                      | Uploaded files (`Media` collection)                            |
+| `general_info`, `general_info_locales`, `general_info_levels`, `general_info_levels_locales` | School facts, one row (`Generale` global, slug `general-info`) |
+| `payload_preferences`, `payload_preferences_rels`                                            | Admin UI preferences                                           |
+| `payload_locked_documents`, `payload_locked_documents_rels`                                  | Edit locks in the admin panel                                  |
+| `payload_kv`                                                                                 | Payload key-value store                                        |
+| `payload_migrations`                                                                         | Which Payload migrations ran (see below)                       |
 
 Payload migration state:
 
@@ -211,6 +212,14 @@ Never change one project by hand in the dashboard without doing the same to the 
 ## 9. Changelog
 
 Newest first. One entry per change, applied to both projects unless stated.
+
+### 2026-12-04: Payload global `general-info`
+
+Payload migration `20261204_152123_general_info` (production: on the next Production deploy; dev: `npm run dev` push).
+
+- New global `general-info` ("Info generali", tables `general_info*`): name, full and legal name (group `identity`), description (max 160 characters, enforced by Payload, not by the column), school levels, address, opening hours, school codes, social links. Publicly readable. Replaces `frontend/src/config/site.ts`.
+- `contatti._order` (the collection is now `orderable`).
+- Replaces the unreleased migration `20261204_150523`, which had a `name_url` column and a misspelled `opnening_hours`.
 
 ### 2026-12-02: `appointments_notes`
 

@@ -370,12 +370,17 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  */
 export interface GeneralInfo {
   id: number;
-  name: {
+  identity: {
+    /**
+     * Titolo del sito nei risultati di Google e nelle schede del browser.
+     */
     name: string;
     fullName: string;
     legalName: string;
-    url: string;
   };
+  /**
+   * Testo mostrato sotto il titolo nei risultati di Google e nelle anteprime social. Massimo 160 caratteri: oltre, Google lo taglia.
+   */
   description: string;
   levels: {
     level: string;
@@ -389,7 +394,7 @@ export interface GeneralInfo {
     region: string;
     country: string;
   };
-  opneningHours: string;
+  openingHours: string;
   schoolCodes: {
     infanzia: string;
     primaria: string;
@@ -406,13 +411,12 @@ export interface GeneralInfo {
  * via the `definition` "general-info_select".
  */
 export interface GeneralInfoSelect<T extends boolean = true> {
-  name?:
+  identity?:
     | T
     | {
         name?: T;
         fullName?: T;
         legalName?: T;
-        url?: T;
       };
   description?: T;
   levels?:
@@ -431,7 +435,7 @@ export interface GeneralInfoSelect<T extends boolean = true> {
         region?: T;
         country?: T;
       };
-  opneningHours?: T;
+  openingHours?: T;
   schoolCodes?:
     | T
     | {

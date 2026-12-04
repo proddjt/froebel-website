@@ -30,7 +30,7 @@ Runtime: Node **≥ 26.13.1**, **npm only** (`package-lock.json`, CI runs `npm c
 
 1. **The public site is in Italian first, translated into English and Spanish.** Routes and metadata are Italian; page copy goes through the i18n system (section 6, "Translations"), with Italian as the reference language. The staff area is Italian only and doesn't use i18n. English placeholder text exists only in the dev-only demo (section 4).
 2. **Mantine first.** Build UI from Mantine components and theme tokens (`src/theme.ts`); don't add another UI/CSS framework (no Tailwind, no styled-components). Custom styling goes in CSS modules (`*.module.css`) next to the component.
-3. **Site facts live in one place:** `src/config/site.ts` (name, address, phones, emails, school codes, social links, hours). Never hard-code them in components.
+3. **Site facts live in one place:** the Payload global `general-info` (name, address, school codes, social links, hours), read with `getGeneralInfo()` from `src/data/general-info.ts`; phones and emails are the `contatti` collection. Never hard-code them in components.
 4. **Content editable by the school goes in Payload**, not in code (section 6). Code holds layout and structure only.
 5. **Generated files are not edited by hand** (section 8).
 6. **Accessibility matters** (this is a school site, with a public accessibility statement): keep the theme's AA contrast, give images meaningful `alt` (decorative → `alt=""`), use real headings in order, keep `focusRing: "auto"`.
@@ -43,7 +43,7 @@ frontend/
 ├── src/
 │   ├── app/
 │   │   ├── (froebel)/            # Public site (root layout, lang="it")
-│   │   │   ├── layout.tsx        # <html>, fonts, Mantine CSS, Providers, metadata from site.ts
+│   │   │   ├── layout.tsx        # <html>, fonts, Mantine CSS, Providers, metadata from the `general-info` global
 │   │   │   ├── home/  contatti/  dove-siamo/  struttura/  lavora-con-noi/
 │   │   │   ├── didattica/{nido,infanzia,primaria}/
 │   │   │   └── extra/{gite,pn,pnrr,pon}/
@@ -54,7 +54,6 @@ frontend/
 │   │   ├── Providers.tsx         # MantineProvider + DatesProvider(it) + Notifications + ModalsProvider
 │   │   └── mantine/              # Demo components: SiteHeader, SiteFooter, Landing, NewsCard, PhotoCarousel, Kitchensink
 │   ├── collections/              # Payload collections (Users, Media)
-│   ├── config/site.ts            # School information (single source of truth)
 │   ├── demo/content.ts           # Placeholder data for the demo pages
 │   ├── lib/supabase-env.ts       # Reads DB / Storage env vars for Payload; supabaseAuthConfig()
 │   ├── lib/supabase/client.ts    # createClient(): supabase-js for Client Components
@@ -148,7 +147,7 @@ Dates: `DatesProvider` locale is `it`. Format dates for visitors in Italian (`it
 
 | Kind of data                            | Where it lives                                                                                                    | How the frontend gets it                                                                   |
 | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| School facts (address, phones, codes…)  | `src/config/site.ts`                                                                                              | `import { site } from "@/config/site"`                                                     |
+| School facts (address, codes, hours…)   | Payload global `general-info` (/admin → Anagrafica → Info generali)                                               | `getGeneralInfo()` from `@/data/general-info` (cached, refreshed when saved in /admin)     |
 | Editable content (pages, news, images…) | Payload, schema `public` ([database.md § 3](database.md#3-schema-public-payload-cms))                             | Payload Local API in Server Components: `getPayload({ config })` from `@payload-config`    |
 | Uploaded files                          | Supabase Storage bucket `media` (public)                                                                          | `media.url` from Payload; `next/image` is allowed for the Supabase host (`next.config.ts`) |
 | Booking availability / requests         | Supabase, schema `froebel_booking` ([database.md § 4–5](database.md#4-schema-froebel_booking-appointment-system)) | supabase-js with the publishable key: `@/lib/supabase/client` or `@/lib/supabase/server`   |
@@ -201,14 +200,15 @@ There is no language selector yet: build it with `useLocale()`; `t("common.langu
 
 All documented in `frontend/.env.example`; copy to `frontend/.env` (dev Supabase project only, never production values locally).
 
-| Variable                                                                           | Used by                                                    | Exposed to browser |
-| ---------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------ |
-| `PAYLOAD_SECRET`                                                                   | Payload                                                    | no                 |
-| `DATABASE_URL`, `DATABASE_PASSWORD`                                                | Payload (`lib/supabase-env.ts`)                            | no                 |
-| `NEXT_PUBLIC_SUPABASE_URL`                                                         | Storage URLs, `next/image` host                            | yes                |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`                                             | supabase-js clients (`lib/supabase/`)                      | yes                |
-| `SUPABASE_STORAGE_BUCKET`                                                          | Payload storage (default `media`)                          | no                 |
-| `SUPABASE_S3_REGION`, `SUPABASE_S3_ACCESS_KEY_ID`, `SUPABASE_S3_SECRET_ACCESS_KEY` | Payload storage (empty locally → uploads go to local disk) | no                 |
+| Variable                                                                           | Used by                                                             | Exposed to browser |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------ |
+| `PAYLOAD_SECRET`                                                                   | Payload                                                             | no                 |
+| `DATABASE_URL`, `DATABASE_PASSWORD`                                                | Payload (`lib/supabase-env.ts`)                                     | no                 |
+| `NEXT_PUBLIC_SUPABASE_URL`                                                         | Storage URLs, `next/image` host                                     | yes                |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`                                             | supabase-js clients (`lib/supabase/`)                               | yes                |
+| `SUPABASE_STORAGE_BUCKET`                                                          | Payload storage (default `media`)                                   | no                 |
+| `SUPABASE_S3_REGION`, `SUPABASE_S3_ACCESS_KEY_ID`, `SUPABASE_S3_SECRET_ACCESS_KEY` | Payload storage (empty locally → uploads go to local disk)          | no                 |
+| `SITE_URL` (optional)                                                              | `lib/site-url.ts`: site URL for metadata, overrides the Vercel URLs | no                 |
 
 A new variable must be added to `.env.example` (with an explanation and where to find it), to Vercel for both Preview and Production, and to this table.
 
@@ -289,6 +289,13 @@ CI: `.github/workflows/ci.yml`, job "Typecheck & build", runs on pushes to non-`
 ## 11. Changelog
 
 Newest first.
+
+### 2026-12-04: school facts from the Payload `general-info` global
+
+- Removed `src/config/site.ts`. The root layout's `generateMetadata` now reads the `general-info` global (default locale) through `getGeneralInfo()` (`src/data/general-info.ts`, `use cache`, tag `general-info`); the global's `afterChange` hook calls `revalidateTag`, so edits in /admin show up without a deploy. If the CMS can't be reached or the global is empty, the site renders without site-wide metadata (the build doesn't fail) and retries after a minute.
+- The site's own URL (`metadataBase`, JSON-LD `url`) is not content: it comes from `siteURL()` in `src/lib/site-url.ts` (`SITE_URL`, else Vercel's production domain / deployment URL, else localhost). Everything except Vercel Production deploys is `noindex`.
+- The public layout renders schema.org `School` structured data for Google (`components/seo/SchoolJsonLd.tsx`) from the same global.
+- Added `getPayloadGlobal()` to `src/data/actions/payload.ts`, the global counterpart of `getPayloadData()`.
 
 ### 2026-12-04: i18n for the public site
 

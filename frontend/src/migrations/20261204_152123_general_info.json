@@ -1377,26 +1377,20 @@
           "primaryKey": true,
           "notNull": true
         },
-        "name_name": {
-          "name": "name_name",
+        "identity_name": {
+          "name": "identity_name",
           "type": "varchar",
           "primaryKey": false,
           "notNull": true
         },
-        "name_full_name": {
-          "name": "name_full_name",
+        "identity_full_name": {
+          "name": "identity_full_name",
           "type": "varchar",
           "primaryKey": false,
           "notNull": true
         },
-        "name_legal_name": {
-          "name": "name_legal_name",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "name_url": {
-          "name": "name_url",
+        "identity_legal_name": {
+          "name": "identity_legal_name",
           "type": "varchar",
           "primaryKey": false,
           "notNull": true
@@ -1492,8 +1486,8 @@
       "name": "general_info_locales",
       "schema": "",
       "columns": {
-        "opnening_hours": {
-          "name": "opnening_hours",
+        "opening_hours": {
+          "name": "opening_hours",
           "type": "varchar",
           "primaryKey": false,
           "notNull": true
@@ -1599,6 +1593,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "811a3846-4ede-419d-a30d-22126d19646e",
+  "id": "e9bf9462-dc86-479a-8226-32f3556c988c",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

@@ -11,24 +11,40 @@ import type { Metadata } from "next";
 import { mantineHtmlProps } from "@mantine/core";
 import { Providers } from "@/components/layout/Providers";
 
-import { site } from "@/config/site";
+import { getGeneralInfo } from "@/data/general-info";
+import { DEFAULT_LOCALE, LOCALE_TAGS } from "@/i18n/config";
+import { isProductionDeploy, siteURL } from "@/lib/site-url";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: {
-    default: site.name,
-    template: `%s | ${site.name}`,
-  },
-  description: site.description,
-  applicationName: site.name,
-  openGraph: {
-    type: "website",
-    locale: site.locale,
-    siteName: site.fullName,
-    title: site.name,
-    description: site.description,
-  },
-};
+/** Site-wide metadata from the Payload `general-info` global, in the default locale. */
+export async function generateMetadata(): Promise<Metadata> {
+  const base: Metadata = {
+    metadataBase: new URL(siteURL()),
+    // Preview deployments and local runs must not be indexed.
+    robots: isProductionDeploy() ? undefined : { index: false, follow: false },
+  };
+
+  const { data, error } = await getGeneralInfo(DEFAULT_LOCALE);
+  // Global not reachable or not filled in yet in /admin: no site-wide metadata rather than a crash.
+  if (error !== null || !data.identity?.name) {
+    if (error !== null) console.error(error);
+    return base;
+  }
+
+  const { name, fullName } = data.identity;
+  return {
+    ...base,
+    title: { default: name, template: `%s | ${name}` },
+    description: data.description,
+    applicationName: name,
+    openGraph: {
+      type: "website",
+      locale: LOCALE_TAGS[DEFAULT_LOCALE].replace("-", "_"),
+      siteName: fullName,
+      title: name,
+      description: data.description,
+    },
+  };
+}
 
 export default function FroebelLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -17,10 +17,9 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   
   CREATE TABLE "general_info" (
   	"id" serial PRIMARY KEY NOT NULL,
-  	"name_name" varchar NOT NULL,
-  	"name_full_name" varchar NOT NULL,
-  	"name_legal_name" varchar NOT NULL,
-  	"name_url" varchar NOT NULL,
+  	"identity_name" varchar NOT NULL,
+  	"identity_full_name" varchar NOT NULL,
+  	"identity_legal_name" varchar NOT NULL,
   	"description" varchar NOT NULL,
   	"address_street" varchar NOT NULL,
   	"address_postal_code" varchar NOT NULL,
@@ -37,7 +36,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   );
   
   CREATE TABLE "general_info_locales" (
-  	"opnening_hours" varchar NOT NULL,
+  	"opening_hours" varchar NOT NULL,
   	"id" serial PRIMARY KEY NOT NULL,
   	"_locale" "_locales" NOT NULL,
   	"_parent_id" integer NOT NULL

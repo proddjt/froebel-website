@@ -1,15 +1,19 @@
 import { Suspense } from "react";
 
+import { SchoolJsonLd } from "@/components/seo/SchoolJsonLd";
 import { I18nProvider } from "@/i18n/client";
 import { getLocale, getMessages } from "@/i18n/server";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
-    // The locale comes from the request (cookie / Accept-Language), so it must be read
-    // inside <Suspense> for the route shell to be prerendered (cacheComponents).
-    <Suspense fallback={null}>
-      <LocalizedContent>{children}</LocalizedContent>
-    </Suspense>
+    <>
+      <SchoolJsonLd />
+      {/* The locale comes from the request (cookie / Accept-Language), so it must be read
+          inside <Suspense> for the route shell to be prerendered (cacheComponents). */}
+      <Suspense fallback={null}>
+        <LocalizedContent>{children}</LocalizedContent>
+      </Suspense>
+    </>
   );
 }
 
