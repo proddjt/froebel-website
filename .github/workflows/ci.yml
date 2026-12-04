@@ -40,6 +40,12 @@ jobs:
       - name: Supabase types up to date (supabase.yml)
         run: npm run types:supabase -- --check
 
+      - name: Translations up to date (src/i18n/translations/*.yml)
+        run: npm run build:translations -- --check
+
+      - name: No unused translation keys
+        run: npm run check:translations
+
       - name: TypeScript
         run: npm run types:check
 
