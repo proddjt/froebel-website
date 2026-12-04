@@ -4,10 +4,11 @@
     "home": {
       "title": "Home",
       "hero": {
-        "title": "ISTITUTO FROEBEL",
+        "title": "ISTITUTO PARITARIO",
         "multi": "MULTILINGUE",
         "growing": "Crescere felici, dal nido alla quinta elementare",
-        "phrase": "Un istituto multilingue dove bambini e ragazzi imparano con entusiasmo ogni giorno",
+        "institute": "Un istituto",
+        "phrase": "dove bambini e ragazzi imparano con entusiasmo ogni giorno",
         "showMore": "Scopri i percorsi",
         "nursery": "Asilo nido 0-3",
         "kindergarten": "Infanzia 3-6",
