@@ -1,0 +1,92 @@
+"use client";
+import { ActionIcon, Box, Flex, Image, Stack, Text, Title, Tooltip } from "@mantine/core";
+import { site } from "@/config/site";
+import { FacebookIcon } from "../icons/FacebookIcon";
+import { InstagramIcon } from "../icons/InstagramIcon";
+import logo from "../../../../public/assets/logo-clean.png";
+import NextImage from "next/image";
+import { useTranslations } from "@/i18n/client";
+
+export default function Footer() {
+  const t = useTranslations();
+  return (
+    <Box bg="var(--mantine-primary-color-light)" py={30}>
+      <Flex
+        justify="center"
+        align="center"
+        direction={{ base: "column", md: "row" }}
+        gap={{ base: 10, md: 40 }}
+      >
+        <Image
+          component={NextImage}
+          src={logo}
+          alt=""
+          sizes="180px"
+          loading="eager"
+          h={{ base: 80, md: 140 }}
+          w="auto"
+          fit="contain"
+        />
+
+        <Stack align="center">
+          <Title order={6} fw="bold" size="sm" ta="center" c="var(--mantine-primary-color-7)">
+            {site.legalName}
+          </Title>
+          <Title order={6} fw="bold" size="sm" ta="center" c="var(--mantine-primary-color-7)">
+            {t("components.footer.info.vat")} {site.iva}
+          </Title>
+          <Stack gap={0} align="center">
+            <Flex gap={2} c="var(--mantine-primary-color-filled)">
+              <Text size="sm" fz="sm">
+                {site.address.street}
+              </Text>
+            </Flex>
+            <Flex c="var(--mantine-primary-color-7)" gap={3}>
+              <Text size="sm" fz="sm">
+                {site.address.city}
+              </Text>
+              <Text size="sm" fz="sm">
+                ({site.address.province})
+              </Text>
+              <Text size="sm" fz="sm">
+                {site.address.postalCode}
+              </Text>
+            </Flex>
+          </Stack>
+          <Flex gap="sm">
+            <Tooltip label={site.social.facebookHandle}>
+              <ActionIcon
+                component="a"
+                href={site.social.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t("components.footer.social_buttons.ariaFacebook")}
+                size="lg"
+                radius="xl"
+                bg="var(--mantine-color-blue-7)"
+                c="var(--mantine-color-white)"
+              >
+                <FacebookIcon size={20} />
+              </ActionIcon>
+            </Tooltip>
+            <Tooltip label={site.social.instagramHandle}>
+              <ActionIcon
+                component="a"
+                href={site.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t("components.footer.social_buttons.ariaInstagram")}
+                size="lg"
+                radius="xl"
+                variant="gradient"
+                gradient={{ from: "pink.6", to: "grape.6", deg: 45 }}
+              >
+                <InstagramIcon size={20} />
+              </ActionIcon>
+            </Tooltip>
+          </Flex>
+        </Stack>
+      </Flex>
+    </Box>
+  );
+}

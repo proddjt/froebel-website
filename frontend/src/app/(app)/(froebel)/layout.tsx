@@ -1,5 +1,8 @@
 import { Suspense } from "react";
+import { Stack } from "@mantine/core";
 
+import Footer from "@/components/layout/footer/Footer";
+import Navbar from "@/components/layout/navbar/Navbar";
 import { SchoolJsonLd } from "@/components/seo/SchoolJsonLd";
 import { I18nProvider } from "@/i18n/client";
 import { getLocale, getMessages } from "@/i18n/server";
@@ -27,7 +30,13 @@ async function LocalizedContent({ children }: { children: React.ReactNode }) {
 
   return (
     <I18nProvider locale={locale} messages={messages}>
-      {children}
+      <Stack flex={1} justify="space-between" mih="100vh" gap={0}>
+        <Navbar />
+        <Stack flex={1} mih={{ base: "100vh", md: undefined }} gap={0}>
+          {children}
+        </Stack>
+        <Footer />
+      </Stack>
     </I18nProvider>
   );
 }

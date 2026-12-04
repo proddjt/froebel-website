@@ -377,6 +377,7 @@ export interface GeneralInfo {
     name: string;
     fullName: string;
     legalName: string;
+    piva: string;
   };
   /**
    * Testo mostrato sotto il titolo nei risultati di Google e nelle anteprime social. Massimo 160 caratteri: oltre, Google lo taglia.
@@ -401,7 +402,9 @@ export interface GeneralInfo {
   };
   social: {
     facebook?: string | null;
+    facebookHandle?: string | null;
     instagram?: string | null;
+    instagramHandle?: string | null;
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -417,6 +420,7 @@ export interface GeneralInfoSelect<T extends boolean = true> {
         name?: T;
         fullName?: T;
         legalName?: T;
+        piva?: T;
       };
   description?: T;
   levels?:
@@ -446,7 +450,9 @@ export interface GeneralInfoSelect<T extends boolean = true> {
     | T
     | {
         facebook?: T;
+        facebookHandle?: T;
         instagram?: T;
+        instagramHandle?: T;
       };
   updatedAt?: T;
   createdAt?: T;

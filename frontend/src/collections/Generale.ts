@@ -42,6 +42,7 @@ export const Generale: GlobalConfig = {
         },
         { name: "fullName", label: "Nome completo", type: "text", required: true },
         { name: "legalName", label: "Ragione sociale", type: "text", required: true },
+        { name: "piva", label: "Partita IVA", type: "text", required: true },
       ],
     },
 
@@ -113,7 +114,9 @@ export const Generale: GlobalConfig = {
       required: true,
       fields: [
         { name: "facebook", label: "Facebook", type: "text" },
+        { name: "facebookHandle", label: "Nome utente Facebook", type: "text" },
         { name: "instagram", label: "Instagram", type: "text" },
+        { name: "instagramHandle", label: "Nome utente Instagram", type: "text" },
       ],
     },
   ],
