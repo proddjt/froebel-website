@@ -11,14 +11,14 @@ type HeroSinglePillProps = {
 export default function HeroSinglePill({ Icon, label, background, href }: HeroSinglePillProps) {
   return (
     <Anchor underline="never" href={href}>
-      <Box bg={background} bdrs="lg" p={10}>
-        <Stack justify="center" align="center" gap={5}>
+      <Box bg={background} bdrs="lg" p={10} h="100%">
+        <Stack justify="center" align="center" gap={5} h="100%">
           <Box bg="white" p={3} bdrs="xl">
             <Flex justify="center" align="center" bdrs="xl" p={5} bg={background}>
-              <Icon color="white" size={20} />
+              <Icon color="white" size={25} />
             </Flex>
           </Box>
-          <Text fz="sm" c="white">
+          <Text fz="sm" c="white" ta="center">
             {label}
           </Text>
         </Stack>

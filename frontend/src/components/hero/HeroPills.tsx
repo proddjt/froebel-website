@@ -7,7 +7,7 @@ import HeroSinglePill from "./HeroSinglePill";
 export default function HeroPills() {
   const t = useTranslations();
   return (
-    <SimpleGrid cols={3}>
+    <SimpleGrid cols={3} mx={{ base: "auto", md: 0 }}>
       <HeroSinglePill
         background="var(--mantine-color-orange-2)"
         Icon={Baby}
