@@ -1,0 +1,45 @@
+# Italian translations: the reference locale.
+# en.yml and es.yml may lack keys (the site shows the Italian text) but not have extra ones.
+# Edit the .yml files, then run `npm run build:translations` (see docs/frontend.md § 8).
+# Placeholders: `{name}`, filled by t("key", { name: "…" }).
+
+common:
+  languages:
+    it: Italiano
+    en: Inglese
+    es: Spagnolo
+
+pages:
+  home:
+    title: Home
+  lavora_con_noi:
+    title: Lavora con noi
+  struttura:
+    title: Struttura
+  dove_siamo:
+    title: Dove siamo
+  didattica:
+    infanzia:
+      title: Infanzia
+    nido:
+      title: Nido
+    primaria:
+      title: Primaria
+  contatti:
+    title: Contatti
+  extra:
+    gite:
+      title: Gite
+    pn:
+      title: PN
+    pnrr:
+      title: PNRR
+    pon:
+      title: PON
+
+components:
+  download_button:
+    show: Mostra
+    download: Scarica
+  image:
+    preview_of: Anteprima di {name}

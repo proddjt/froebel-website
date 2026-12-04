@@ -12,8 +12,8 @@ export default function ShowMoreButton({
   open: boolean;
 }) {
   return (
-    <Button w={"100%"} mt={10} onClick={toggle}>
-      <Text ta={"center"} c={"white"}>
+    <Button w="100%" mt={10} onClick={toggle}>
+      <Text ta="center" c="white">
         {open ? "Mostra meno" : `Mostra altro (${files.length - MAX_VISIBLE})`}
       </Text>
       {open ? <ChevronUp color="white" /> : <ChevronDown color="white" />}
