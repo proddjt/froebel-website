@@ -16,7 +16,7 @@
       }
     },
     "lavora_con_noi": { "title": "Lavora con noi" },
-    "struttura": { "title": "Struttura" },
+    "struttura": { "title": "LA NOSTRA STRUTTURA SCOLASTICA" },
     "dove_siamo": { "title": "Dove siamo" },
     "didattica": {
       "infanzia": { "title": "Infanzia" },
@@ -51,7 +51,7 @@
         "surname_label": "Cognome",
         "surname_placeholder": "Rossi"
       },
-      "email": { "email_label": "Email", "email_placeholder": "your@email.com" },
+      "email": { "email_label": "Email", "email_placeholder": "tua@email.com" },
       "file": { "file_label": "Curriculum Vitae", "file_description": "Formato PDF (max 5 MB)" },
       "textarea": {
         "textarea_label": "Parlaci di te",
