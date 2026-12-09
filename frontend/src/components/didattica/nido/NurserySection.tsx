@@ -7,6 +7,7 @@ import nursery2 from "../../../../public/assets/nursery_photos/nursery2.jpg";
 import nursery3 from "../../../../public/assets/nursery_photos/nursery3.jpg";
 import { Container } from "@mantine/core";
 import AppDescription from "@/components/layout/AppDescription";
+import DidatticaExtras from "../DidatticaExtras";
 
 export default function NurserySection() {
   const t = useTranslations();
@@ -21,7 +22,8 @@ export default function NurserySection() {
             { src: nursery1, alt: "" },
           ]}
         />
-        <AppDescription description={t("pages.didattica.nido.description")} />
+        <AppDescription description={t("pages.didattica.nido.description")} color="orange" />
+        <DidatticaExtras ageRange={t("pages.didattica.nido.age")} color="orange" />
       </Container>
     </>
   );

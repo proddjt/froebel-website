@@ -1,6 +1,7 @@
 "use client";
 import AppCarousel from "@/components/layout/AppCarousel";
 import AppDescription from "@/components/layout/AppDescription";
+import DidatticaExtras from "../DidatticaExtras";
 import AppHeader from "@/components/layout/AppHeader";
 import { Container } from "@mantine/core";
 import kindergarten1 from "../../../../public/assets/kindergarten_photos/kindergarten1.jpg";
@@ -21,7 +22,8 @@ export default function KindergartenSection() {
             { src: kindergarten1, alt: "" },
           ]}
         />
-        <AppDescription description={t("pages.didattica.infanzia.description")} />
+        <AppDescription description={t("pages.didattica.infanzia.description")} color="red" />
+        <DidatticaExtras ageRange={t("pages.didattica.infanzia.age")} color="red" />
       </Container>
     </>
   );

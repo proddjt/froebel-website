@@ -7,6 +7,7 @@ export default function AppHeader({ title }: { title: string }) {
       pos="relative"
       bg="linear-gradient(105deg, var(--mantine-color-orange-0) 0%, var(--mantine-color-body) 48%, var(--mantine-color-cyan-0) 100%)"
       style={{
+        flexShrink: 0,
         overflow: "hidden",
         borderBottom: "1px solid var(--mantine-color-gray-2)",
       }}

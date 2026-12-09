@@ -1,6 +1,7 @@
 "use client";
 import AppCarousel from "@/components/layout/AppCarousel";
 import AppDescription from "@/components/layout/AppDescription";
+import DidatticaExtras from "../DidatticaExtras";
 import AppHeader from "@/components/layout/AppHeader";
 import { Container } from "@mantine/core";
 import primary1 from "../../../../public/assets/primary_photos/primary1.jpg";
@@ -21,7 +22,8 @@ export default function PrimarySection() {
             { src: primary1, alt: "" },
           ]}
         />
-        <AppDescription description={t("pages.didattica.primaria.description")} />
+        <AppDescription description={t("pages.didattica.primaria.description")} color="grape" />
+        <DidatticaExtras ageRange={t("pages.didattica.primaria.age")} color="grape" />
       </Container>
     </>
   );
