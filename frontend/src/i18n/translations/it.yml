@@ -24,7 +24,8 @@ pages:
       book: Prenota un appuntamento
   lavora_con_noi:
     title: Lavora con noi
-
+  ptof:
+    title: Ptof
   struttura:
     title: La nostra struttura scolastica
     description:
