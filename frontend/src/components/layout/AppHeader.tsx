@@ -1,9 +1,7 @@
 "use client";
 import { Box, Container, Stack, Title } from "@mantine/core";
-import { useTranslations } from "@/i18n/client";
 
-export default function StructureHeader() {
-  const t = useTranslations();
+export default function AppHeader({ title }: { title: string }) {
   return (
     <Box
       pos="relative"
@@ -15,8 +13,8 @@ export default function StructureHeader() {
     >
       <Container size="xl" py={{ base: "xl", md: 48 }} pos="relative" style={{ zIndex: 1 }}>
         <Stack gap="sm" align="center">
-          <Title order={2} ta="center" c="var(--mantine-color-cyan-9)">
-            {t("pages.struttura.title")}
+          <Title fz={{ base: "h4", md: "h2" }} ta="center" c="var(--mantine-color-cyan-9)">
+            {title}
           </Title>
           <Box
             w={88}
