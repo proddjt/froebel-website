@@ -1,6 +1,6 @@
-import { getTranslations } from "@/i18n/server";
+import HeroSection from "@/components/hero/HeroSection";
 
 export default async function Page() {
-  const t = await getTranslations();
-  return <>{t("pages.home.title")}</>;
+  // i18n-use-comment t("pages.home.title")
+  return <HeroSection />;
 }

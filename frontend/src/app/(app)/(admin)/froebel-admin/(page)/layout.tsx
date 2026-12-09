@@ -2,6 +2,8 @@ import { Suspense } from "react";
 
 import AdminNavbar from "@/components/layout/navbar/AdminNavbar";
 import { getUser } from "@/data/actions/admin/auth";
+import { DEFAULT_LOCALE } from "@/i18n/config";
+import { getGeneralInfo } from "@/data/general-info";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -19,5 +21,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
 async function UserNavbar() {
   const claims = await getUser();
-  return <AdminNavbar email={claims?.email} />;
+  const { data, error } = await getGeneralInfo(DEFAULT_LOCALE);
+
+  if (error !== null || !data) {
+    console.error(error);
+  }
+
+  return <AdminNavbar email={claims?.email} name={data?.identity.legalName} />;
 }

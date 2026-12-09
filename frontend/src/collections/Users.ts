@@ -13,6 +13,7 @@ export const Users: CollectionConfig = {
     useAsTitle: "email",
     description:
       "Gli accessi si gestiscono in Supabase (Authentication → Users). L'email deve coincidere con quella dell'utente Supabase.",
+    group: "Configurazione generale",
   },
   auth: {
     // No Payload passwords: Payload's own login, reset and first-user screens
