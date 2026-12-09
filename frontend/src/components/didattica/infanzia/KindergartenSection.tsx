@@ -1,4 +1,3 @@
-"use client";
 import AppCarousel from "@/components/layout/AppCarousel";
 import AppDescription from "@/components/layout/AppDescription";
 import DidatticaExtras from "../DidatticaExtras";
@@ -7,10 +6,10 @@ import { Container } from "@mantine/core";
 import kindergarten1 from "../../../../public/assets/kindergarten_photos/kindergarten1.jpg";
 import kindergarten2 from "../../../../public/assets/kindergarten_photos/kindergarten2.jpg";
 import kindergarten3 from "../../../../public/assets/kindergarten_photos/kindergarten3.jpg";
-import { useTranslations } from "@/i18n/client";
+import { getTranslations } from "@/i18n/server";
 
-export default function KindergartenSection() {
-  const t = useTranslations();
+export default async function KindergartenSection() {
+  const t = await getTranslations();
   return (
     <>
       <AppHeader title={t("pages.didattica.infanzia.title")} />

@@ -1,9 +1,8 @@
 "use client";
 import { site } from "@/config/site";
 import { useTranslations } from "@/i18n/client";
-import { Button, Flex, Paper, SimpleGrid, Stack, Text, ThemeIcon, Title } from "@mantine/core";
+import { Flex, Paper, SimpleGrid, Stack, Text, ThemeIcon } from "@mantine/core";
 import { CalendarHeart, Clock, Globe } from "lucide-react";
-import NextLink from "next/link";
 
 type DidatticaExtrasProps = {
   ageRange: string;
