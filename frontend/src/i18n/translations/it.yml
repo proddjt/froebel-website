@@ -26,7 +26,7 @@ pages:
     title: Lavora con noi
 
   struttura:
-    title: LA NOSTRA STRUTTURA SCOLASTICA
+    title: La nostra struttura scolastica
     description:
       La nostra scuola offre ambienti moderni, sicuri e accoglienti, pensati per favorire la
       crescita, lo studio e il benessere di ogni studente. Aule attrezzate, laboratori, spazi comuni
@@ -37,10 +37,13 @@ pages:
   didattica:
     infanzia:
       title: Infanzia
+      description: Un luogo di scoperta, relazione e crescita, dove ogni bambino è protagonista del proprio percorso. Attraverso esperienze, gioco e attività creative, promuoviamo l'autonomia, la socializzazione e lo sviluppo delle potenzialità di ciascuno
     nido:
       title: Nido
+      description: Un ambiente sereno e accogliente in cui i più piccoli possono muovere i primi passi nella scoperta del mondo. Attraverso il gioco, le relazioni e le prime esperienze, accompagniamo ogni bambino nella sua crescita, rispettando i suoi tempi e le sue individualità.
     primaria:
       title: Primaria
+      description: Un percorso educativo che unisce conoscenze, competenze e valori. Accompagniamo ogni alunno nella scoperta delle proprie capacità, stimolando curiosità, autonomia, creatività e desiderio di imparare, in un ambiente attento alle esigenze di ciascuno.
   contatti:
     title: Contatti
     error: Impossibile caricare i contatti. Riprova più tardi.

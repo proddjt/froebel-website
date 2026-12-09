@@ -1,0 +1,28 @@
+"use client";
+import AppCarousel from "@/components/layout/AppCarousel";
+import AppDescription from "@/components/layout/AppDescription";
+import AppHeader from "@/components/layout/AppHeader";
+import { Container } from "@mantine/core";
+import primary1 from "../../../../public/assets/primary_photos/primary1.jpg";
+import primary2 from "../../../../public/assets/primary_photos/primary2.jpg";
+import primary3 from "../../../../public/assets/primary_photos/primary3.jpg";
+import { useTranslations } from "@/i18n/client";
+
+export default function PrimarySection() {
+  const t = useTranslations();
+  return (
+    <>
+      <AppHeader title={t("pages.didattica.primaria.title")} />
+      <Container size="xl" py={{ base: "md", md: "xl" }}>
+        <AppCarousel
+          images={[
+            { src: primary3, alt: "" },
+            { src: primary2, alt: "" },
+            { src: primary1, alt: "" },
+          ]}
+        />
+        <AppDescription description={t("pages.didattica.primaria.description")} />
+      </Container>
+    </>
+  );
+}

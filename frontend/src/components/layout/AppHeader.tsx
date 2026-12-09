@@ -14,7 +14,7 @@ export default function AppHeader({ title }: { title: string }) {
       <Container size="xl" py={{ base: "xl", md: 30 }} pos="relative" style={{ zIndex: 1 }}>
         <Stack gap="sm" align="center">
           <Title fz={{ base: "h4", md: "h2" }} ta="center" c="var(--mantine-color-cyan-9)">
-            {title}
+            {title.toLocaleUpperCase()}
           </Title>
           <Box
             w={88}
