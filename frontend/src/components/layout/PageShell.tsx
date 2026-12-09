@@ -12,7 +12,7 @@ export default async function PageShell({
   return (
     <>
       <AppHeader title={title} />
-      <Container size="xl" py={{ base: "md", md: "xl" }}>
+      <Container size="xl" w="100%" py={{ base: "md", md: "xl" }}>
         {children}
       </Container>
     </>

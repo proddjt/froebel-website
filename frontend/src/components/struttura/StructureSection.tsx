@@ -12,7 +12,7 @@ export default function StructureSection() {
   return (
     <>
       <AppHeader title={t("pages.struttura.title")} />
-      <Container size="xl" py={{ base: "md", md: "xl" }}>
+      <Container size="xl" w="100%" py={{ base: "md", md: "xl" }}>
         <AppCarousel
           images={[
             { src: school, alt: "" },
