@@ -1,5 +1,9 @@
 {
-  "common": { "languages": { "it": "Italian", "en": "English", "es": "Spanish" } },
+  "common": {
+    "languages": { "it": "Italian", "en": "English", "es": "Spanish" },
+    "show_more": "Mostra altri ({count})",
+    "show_less": "Mostra meno"
+  },
   "pages": {
     "home": {
       "title": "Home",
@@ -13,7 +17,9 @@
         "kindergarten": "Infanzia 3-6",
         "primary": "Primaria 6-11",
         "book": "Prenota un appuntamento"
-      }
+      },
+      "calendar": { "subtitle": "Calendario", "title": "Prossimi eventi" },
+      "documents": { "subtitle": "Documenti", "title": "Moduli e circolari" }
     },
     "lavora_con_noi": { "title": "Lavora con noi" },
     "struttura": {
