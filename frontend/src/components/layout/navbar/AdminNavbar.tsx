@@ -5,7 +5,7 @@ import SchoolSection from "./SchoolSection";
 import UserSection from "./UserSection";
 import EmptySlot from "./EmtpySlot";
 
-export default function AdminNavbar({ email }: { email?: string }) {
+export default function AdminNavbar({ email, name }: { email?: string; name?: string }) {
   return (
     <Box
       component="header"
@@ -24,7 +24,7 @@ export default function AdminNavbar({ email }: { email?: string }) {
       />
       <Container size="xl" py={{ base: "xs", md: "sm" }}>
         <SimpleGrid cols={{ base: 2, md: 3 }} spacing="0">
-          <SchoolSection />
+          <SchoolSection name={name} />
 
           <EmptySlot visibleFrom="md" />
 

@@ -89,8 +89,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('it' | 'en' | 'es') | ('it' | 'en' | 'es')[];
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'general-info': GeneralInfo;
+  };
+  globalsSelect: {
+    'general-info': GeneralInfoSelect<false> | GeneralInfoSelect<true>;
+  };
   locale: 'it' | 'en' | 'es';
   widgets: {
     collections: CollectionsWidget;
@@ -173,13 +177,14 @@ export interface Media {
  */
 export interface Contatti {
   id: number;
-  'Nome contatto': string;
-  'Sottotitolo contatto'?: string | null;
-  'Informazioni aggiuntive contatto'?: string | null;
-  'Icona contatto': string;
-  'Email contatto': string;
-  'Pec contatto'?: string | null;
-  'Telefono contatto'?: string | null;
+  _order?: string | null;
+  name: string;
+  subtitle?: string | null;
+  additionalInfo?: string | null;
+  icon: string;
+  email: string;
+  pec?: string | null;
+  phone?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -308,13 +313,14 @@ export interface MediaSelect<T extends boolean = true> {
  * via the `definition` "contatti_select".
  */
 export interface ContattiSelect<T extends boolean = true> {
-  'Nome contatto'?: T;
-  'Sottotitolo contatto'?: T;
-  'Informazioni aggiuntive contatto'?: T;
-  'Icona contatto'?: T;
-  'Email contatto'?: T;
-  'Pec contatto'?: T;
-  'Telefono contatto'?: T;
+  _order?: T;
+  name?: T;
+  subtitle?: T;
+  additionalInfo?: T;
+  icon?: T;
+  email?: T;
+  pec?: T;
+  phone?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -357,6 +363,100 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "general-info".
+ */
+export interface GeneralInfo {
+  id: number;
+  identity: {
+    /**
+     * Titolo del sito nei risultati di Google e nelle schede del browser.
+     */
+    name: string;
+    fullName: string;
+    legalName: string;
+    piva: string;
+  };
+  /**
+   * Testo mostrato sotto il titolo nei risultati di Google e nelle anteprime social. Massimo 160 caratteri: oltre, Google lo taglia.
+   */
+  description: string;
+  levels: {
+    level: string;
+    id?: string | null;
+  }[];
+  address: {
+    street: string;
+    postalCode: string;
+    city: string;
+    province: string;
+    region: string;
+    country: string;
+  };
+  openingHours: string;
+  schoolCodes: {
+    infanzia: string;
+    primaria: string;
+  };
+  social: {
+    facebook?: string | null;
+    facebookHandle?: string | null;
+    instagram?: string | null;
+    instagramHandle?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "general-info_select".
+ */
+export interface GeneralInfoSelect<T extends boolean = true> {
+  identity?:
+    | T
+    | {
+        name?: T;
+        fullName?: T;
+        legalName?: T;
+        piva?: T;
+      };
+  description?: T;
+  levels?:
+    | T
+    | {
+        level?: T;
+        id?: T;
+      };
+  address?:
+    | T
+    | {
+        street?: T;
+        postalCode?: T;
+        city?: T;
+        province?: T;
+        region?: T;
+        country?: T;
+      };
+  openingHours?: T;
+  schoolCodes?:
+    | T
+    | {
+        infanzia?: T;
+        primaria?: T;
+      };
+  social?:
+    | T
+    | {
+        facebook?: T;
+        facebookHandle?: T;
+        instagram?: T;
+        instagramHandle?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
