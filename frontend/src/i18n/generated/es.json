@@ -26,9 +26,7 @@
         "age_label": "Fascia d'età",
         "bilingual_label": "Didattica",
         "bilingual_value": "Percorso multilingue",
-        "hours_label": "Orari",
-        "cta_title": "Vuoi venire a conoscere la nostra scuola?",
-        "cta_button": "Prenota una visita"
+        "hours_label": "Orari"
       },
       "infanzia": {
         "title": "Infanzia",
