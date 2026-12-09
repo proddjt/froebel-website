@@ -1,5 +1,7 @@
 "use client";
-import { site } from "@/config/site";
+// Questo è un Client Component (usa useTranslations), quindi NON può importare
+// getGeneralInfo: quella funzione legge Payload e funziona solo sul server.
+// I dati arrivano già pronti dall'esterno, tramite props.
 import { useTranslations } from "@/i18n/client";
 import { Flex, Paper, SimpleGrid, Stack, Text, ThemeIcon } from "@mantine/core";
 import { CalendarHeart, Clock, Globe } from "lucide-react";
@@ -7,9 +9,11 @@ import { CalendarHeart, Clock, Globe } from "lucide-react";
 type DidatticaExtrasProps = {
   ageRange: string;
   color: "orange" | "red" | "grape";
+  // Orari di apertura, letti dal global Payload `general-info` dalla Section (server)
+  hours: string;
 };
 
-export default function DidatticaExtras({ ageRange, color }: DidatticaExtrasProps) {
+export default function DidatticaExtras({ ageRange, color, hours }: DidatticaExtrasProps) {
   const t = useTranslations();
 
   const items = [
@@ -25,10 +29,12 @@ export default function DidatticaExtras({ ageRange, color }: DidatticaExtrasProp
     },
     {
       label: t("pages.didattica.common.hours_label"),
-      value: site.openingHours,
+      value: hours,
       Icon: Clock,
     },
-  ];
+    // Se gli orari non sono disponibili (es. CMS irraggiungibile) nascondiamo la card
+    // invece di mostrarne una vuota
+  ].filter((item) => item.value !== "");
 
   return (
     <Stack gap="lg" maw={860} mx="auto" mt="lg">
