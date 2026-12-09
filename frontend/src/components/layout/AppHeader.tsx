@@ -11,7 +11,7 @@ export default function AppHeader({ title }: { title: string }) {
         borderBottom: "1px solid var(--mantine-color-gray-2)",
       }}
     >
-      <Container size="xl" py={{ base: "xl", md: 48 }} pos="relative" style={{ zIndex: 1 }}>
+      <Container size="xl" py={{ base: "xl", md: 30 }} pos="relative" style={{ zIndex: 1 }}>
         <Stack gap="sm" align="center">
           <Title fz={{ base: "h4", md: "h2" }} ta="center" c="var(--mantine-color-cyan-9)">
             {title}
