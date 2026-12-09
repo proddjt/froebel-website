@@ -55,28 +55,6 @@
         "ariaFacebook": "Apri Facebook Istituto Froebel",
         "ariaInstagram": "Apri Instagram Istituto Froebel"
       }
-    },
-    "form_section": {
-      "user_info": {
-        "name_label": "Nome",
-        "name_placeholder": "Mario",
-        "surname_label": "Cognome",
-        "surname_placeholder": "Rossi"
-      },
-      "email": { "email_label": "Email", "email_placeholder": "tua@email.com" },
-      "file": { "file_label": "Curriculum Vitae", "file_description": "Formato PDF (max 5 MB)" },
-      "textarea": {
-        "textarea_label": "Parlaci di te",
-        "textarea_placeholder": "Raccontaci brevemente chi sei, la tua esperienza e perché vorresti entrare nel nostro team…"
-      },
-      "submit_button": "Invia",
-      "privacy_check": "Ho letto e accetto l'informativa sulla privacy e il trattamento dei dati personali.",
-      "validation": {
-        "invalid_name": "Il nome è obbligatorio",
-        "invalid_surname": "Il cognome è obbligatorio",
-        "invalid_email": "Email non valida",
-        "invalid_termsOfService": "Accettare i termini e condizioni è obbligatorio"
-      }
     }
   }
 }
