@@ -19,7 +19,7 @@ export default function SchoolSection({ name }: { name?: string }) {
         alt=""
         sizes="180px"
         loading="eager"
-        h={{ base: 52, md: 72 }}
+        h={{ base: 32, md: 48 }}
         w="auto"
         fit="contain"
       />

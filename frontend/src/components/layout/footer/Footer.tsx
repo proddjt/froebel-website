@@ -23,12 +23,12 @@ export default function Footer({ info }: { info: GeneralInfo }) {
           alt=""
           sizes="180px"
           loading="eager"
-          h={{ base: 80, md: 140 }}
+          h={{ base: 52, md: 68 }}
           w="auto"
           fit="contain"
         />
 
-        <Stack align="center">
+        <Stack align="center" gap={5}>
           <Title order={6} fw="bold" size="sm" ta="center" c="var(--mantine-primary-color-7)">
             {info.identity.legalName}
           </Title>
@@ -61,12 +61,12 @@ export default function Footer({ info }: { info: GeneralInfo }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t("components.footer.social_buttons.ariaFacebook")}
-                size="lg"
+                size="sm"
                 radius="xl"
                 bg="var(--mantine-color-blue-7)"
                 c="var(--mantine-color-white)"
               >
-                <FacebookIcon size={20} />
+                <FacebookIcon size={14} />
               </ActionIcon>
             </Tooltip>
             <Tooltip label={info.social.instagramHandle}>
@@ -76,12 +76,12 @@ export default function Footer({ info }: { info: GeneralInfo }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t("components.footer.social_buttons.ariaInstagram")}
-                size="lg"
+                size="sm"
                 radius="xl"
                 variant="gradient"
                 gradient={{ from: "pink.6", to: "grape.6", deg: 45 }}
               >
-                <InstagramIcon size={20} />
+                <InstagramIcon size={14} />
               </ActionIcon>
             </Tooltip>
           </Flex>
