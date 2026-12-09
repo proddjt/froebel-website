@@ -1,6 +1,5 @@
-import { getTranslations } from "@/i18n/server";
+import NurserySection from "@/components/didattica/nido/NurserySection";
 
 export default async function Page() {
-  const t = await getTranslations();
-  return <>{t("pages.didattica.nido.title")}</>;
+  return <NurserySection />;
 }
