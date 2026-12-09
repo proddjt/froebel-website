@@ -45,12 +45,10 @@ export default function PnrrSection() {
   ];
 
   return (
-    <>
-      <Stack gap={30}>
-        {documentSections.map((section) => (
-          <DocumentCard key={section.sectionTitle} {...section} />
-        ))}
-      </Stack>
-    </>
+    <Stack gap={30}>
+      {documentSections.map((section) => (
+        <DocumentCard key={section.sectionTitle} {...section} />
+      ))}
+    </Stack>
   );
 }
