@@ -1,14 +1,13 @@
 import AppCarousel from "@/components/layout/AppCarousel";
 import AppDescription from "@/components/layout/AppDescription";
 import DidatticaExtras from "../DidatticaExtras";
-import AppHeader from "@/components/layout/AppHeader";
-import { Container } from "@mantine/core";
 import primary1 from "../../../../public/assets/primary_photos/primary1.jpg";
 import primary2 from "../../../../public/assets/primary_photos/primary2.jpg";
 import primary3 from "../../../../public/assets/primary_photos/primary3.jpg";
 import { getGeneralInfo } from "@/data/general-info";
 import { DEFAULT_LOCALE } from "@/i18n/config";
 import { getTranslations } from "@/i18n/server";
+import PageShell from "@/components/layout/PageShell";
 
 export default async function PrimarySection() {
   const t = await getTranslations();
@@ -16,8 +15,7 @@ export default async function PrimarySection() {
 
   return (
     <>
-      <AppHeader title={t("pages.didattica.primaria.title")} />
-      <Container size="xl" py={{ base: "md", md: "xl" }}>
+      <PageShell title={t("pages.didattica.primaria.title")}>
         <AppCarousel
           images={[
             { src: primary3, alt: "" },
@@ -31,7 +29,7 @@ export default async function PrimarySection() {
           color="grape"
           hours={info?.openingHours ?? ""}
         />
-      </Container>
+      </PageShell>
     </>
   );
 }
