@@ -24,6 +24,27 @@ pages:
       book: Prenota un appuntamento
   lavora_con_noi:
     title: Lavora con noi
+    badge: Unisciti al team
+    heading: Costruisci con noi la scuola di domani
+    intro: Cerchiamo educatori, docenti e figure appassionate che condividano i nostri valori di cura, ascolto e didattica multilingue, dal nido alla primaria.
+    highlights:
+      multilingual:
+        title: Ambiente multilingue
+        description: Un percorso educativo aperto al mondo, con docenti madrelingua e attività quotidiane in più lingue.
+      team:
+        title: Team affiatato e umano
+        description: Un contesto sereno e collaborativo, attento al benessere di chi accompagna i bambini ogni giorno.
+      growth:
+        title: Crescita e formazione
+        description: Aggiornamento continuo, progetti didattici innovativi e spazio concreto per le tue idee.
+    process:
+      title: Come funziona la selezione
+      step_1_title: Invia il CV
+      step_1_desc: Compila il form qui accanto
+      step_2_title: Valutazione
+      step_2_desc: Leggiamo ogni profilo con cura
+      step_3_title: Colloquio
+      step_3_desc: Ti contattiamo per conoscerci
 
   struttura:
     title: La nostra struttura scolastica
@@ -78,6 +99,8 @@ components:
       ariaFacebook: Apri Facebook Istituto Froebel
       ariaInstagram: Apri Instagram Istituto Froebel
   form_section:
+    title: Invia la tua candidatura
+    subtitle: Compila i campi qui sotto e allega il tuo Curriculum Vitae.
     user_info:
       name_label: Nome
       name_placeholder: Mario
@@ -99,3 +122,4 @@ components:
       invalid_surname: Il cognome è obbligatorio
       invalid_email: Email non valida
       invalid_termsOfService: Accettare i termini e condizioni è obbligatorio
+      invalid_file: L'invio del Curriculum Vitae è obbligatorio

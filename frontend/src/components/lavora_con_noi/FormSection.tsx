@@ -1,7 +1,20 @@
 "use client";
 import { useTranslations } from "@/i18n/client";
-import { Box, Button, Checkbox, FileInput, Group, Stack, Textarea, TextInput } from "@mantine/core";
+import {
+  Button,
+  Checkbox,
+  FileInput,
+  Group,
+  Paper,
+  SimpleGrid,
+  Stack,
+  Text,
+  Textarea,
+  TextInput,
+  Title,
+} from "@mantine/core";
 import { useForm } from "@mantine/form";
+import { Send } from "lucide-react";
 
 export default function FormSection() {
   const t = useTranslations();
@@ -12,6 +25,7 @@ export default function FormSection() {
       surname: "",
       email: "",
       file: null,
+      notes: "",
       termsOfService: false,
     },
 
@@ -20,28 +34,40 @@ export default function FormSection() {
       surname: (value) => (!value ? t("components.form_section.validation.invalid_surname") : null),
       email: (value) =>
         /^\S+@\S+$/.test(value) ? null : t("components.form_section.validation.invalid_email"),
+      file: (value) => (!value ? t("components.form_section.validation.invalid_file") : null),
       termsOfService: (value) =>
         !value ? t("components.form_section.validation.invalid_termsOfService") : null,
     },
   });
   return (
-    <Box bd="1px solid var(--mantine-color-default-border)" p={15} bdrs="md">
+    <Paper withBorder shadow="sm" radius="lg" p={{ base: "lg", md: "xl" }}>
+      <Stack gap={4} mb="md">
+        <Title order={3} c="var(--mantine-color-cyan-9)">
+          {t("components.form_section.title")}
+        </Title>
+        <Text fz="sm" c="dimmed">
+          {t("components.form_section.subtitle")}
+        </Text>
+      </Stack>
+
       <form onSubmit={form.onSubmit((values) => console.log(values))}>
-        <Stack gap={5}>
-          <TextInput
-            withAsterisk
-            label={t("components.form_section.user_info.name_label")}
-            placeholder={t("components.form_section.user_info.name_placeholder")}
-            key={form.key("name")}
-            {...form.getInputProps("name")}
-          />
-          <TextInput
-            withAsterisk
-            label={t("components.form_section.user_info.surname_label")}
-            placeholder={t("components.form_section.user_info.surname_placeholder")}
-            key={form.key("surname")}
-            {...form.getInputProps("surname")}
-          />
+        <Stack gap="sm">
+          <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
+            <TextInput
+              withAsterisk
+              label={t("components.form_section.user_info.name_label")}
+              placeholder={t("components.form_section.user_info.name_placeholder")}
+              key={form.key("name")}
+              {...form.getInputProps("name")}
+            />
+            <TextInput
+              withAsterisk
+              label={t("components.form_section.user_info.surname_label")}
+              placeholder={t("components.form_section.user_info.surname_placeholder")}
+              key={form.key("surname")}
+              {...form.getInputProps("surname")}
+            />
+          </SimpleGrid>
           <TextInput
             withAsterisk
             label={t("components.form_section.email.email_label")}
@@ -54,27 +80,32 @@ export default function FormSection() {
             withAsterisk
             label={t("components.form_section.file.file_label")}
             description={t("components.form_section.file.file_description")}
+            key={form.key("file")}
+            {...form.getInputProps("file")}
           />
 
           <Textarea
-            withAsterisk
             rows={5}
             label={t("components.form_section.textarea.textarea_label")}
             placeholder={t("components.form_section.textarea.textarea_placeholder")}
+            key={form.key("notes")}
+            {...form.getInputProps("notes")}
           />
 
           <Checkbox
-            mt="md"
+            mt="xs"
             label={t("components.form_section.privacy_check")}
             key={form.key("termsOfService")}
             {...form.getInputProps("termsOfService", { type: "checkbox" })}
           />
 
-          <Group justify="flex-end" mt="md">
-            <Button type="submit">{t("components.form_section.submit_button")}</Button>
+          <Group justify="flex-end" mt="sm">
+            <Button type="submit" radius="md" rightSection={<Send size={16} aria-hidden />}>
+              {t("components.form_section.submit_button")}
+            </Button>
           </Group>
         </Stack>
       </form>
-    </Box>
+    </Paper>
   );
 }

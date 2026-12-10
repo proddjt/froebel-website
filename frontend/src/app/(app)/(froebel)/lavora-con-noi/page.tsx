@@ -1,6 +1,5 @@
-import { getTranslations } from "@/i18n/server";
+import WorkWithUsSection from "@/components/lavora_con_noi/WorkWithUsSection";
 
 export default async function Page() {
-  const t = await getTranslations();
-  return <>{t("pages.lavora_con_noi.title")}</>;
+  return <WorkWithUsSection />;
 }
