@@ -19,7 +19,8 @@
         "book": "Prenota un appuntamento"
       },
       "calendar": { "subtitle": "Calendario", "title": "Prossimi eventi" },
-      "documents": { "subtitle": "Documenti", "title": "Moduli e circolari" }
+      "documents": { "subtitle": "Documenti", "title": "Moduli e circolari" },
+      "social": { "title": "Seguici su Instagram" }
     },
     "lavora_con_noi": { "title": "Lavora con noi" },
     "struttura": {
