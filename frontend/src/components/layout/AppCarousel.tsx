@@ -31,7 +31,7 @@ export default function AppCarousel({
         }}
       >
         {images.map((image, i) => (
-          <Carousel.Slide key={i}>
+          <Carousel.Slide key={i} style={{ cursor: "pointer" }}>
             <Box pos="relative" h="100%" w="100%">
               <Image
                 fill
