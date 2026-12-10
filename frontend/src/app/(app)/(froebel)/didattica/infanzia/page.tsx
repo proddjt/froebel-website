@@ -1,6 +1,5 @@
-import { getTranslations } from "@/i18n/server";
+import KindergartenSection from "@/components/didattica/infanzia/KindergartenSection";
 
 export default async function Page() {
-  const t = await getTranslations();
-  return <>{t("pages.didattica.infanzia.title")}</>;
+  return <KindergartenSection />;
 }

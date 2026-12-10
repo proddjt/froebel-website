@@ -5,7 +5,7 @@ import EmptySlot from "./EmtpySlot";
 import SchoolSection from "./SchoolSection";
 // import BottomNavigation from "./BottomNavigation";
 
-export default function Navbar() {
+export default function Navbar({ name }: { name?: string }) {
   return (
     <Box
       component="header"
@@ -25,7 +25,7 @@ export default function Navbar() {
       <Container size="xl" py={{ base: "sm", md: "md" }}>
         <SimpleGrid cols={3} style={{ alignItems: "center" }}>
           {/* School brand / logo */}
-          <SchoolSection />
+          <SchoolSection name={name} />
           {/* Center slot (desktop) */}
           <LinkSection />
           {/* Left slot (empty) */}

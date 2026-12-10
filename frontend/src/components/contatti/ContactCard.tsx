@@ -11,13 +11,13 @@ type ContactCardProps = {
 
 export default function ContactCard({ contact: doc }: ContactCardProps) {
   const contact = {
-    icon: doc["Icona contatto"],
-    title: doc["Nome contatto"],
-    subTitle: doc["Sottotitolo contatto"],
-    info: doc["Informazioni aggiuntive contatto"],
-    email: doc["Email contatto"],
-    pec: doc["Pec contatto"],
-    telephone: doc["Telefono contatto"],
+    icon: doc["icon"],
+    title: doc["name"],
+    subTitle: doc["subtitle"],
+    info: doc["additionalInfo"],
+    email: doc["email"],
+    pec: doc["pec"],
+    telephone: doc["phone"],
   };
 
   return (

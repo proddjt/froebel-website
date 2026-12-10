@@ -1,6 +1,5 @@
-import { getTranslations } from "@/i18n/server";
+import PrimarySection from "@/components/didattica/primaria/PrimarySection";
 
 export default async function Page() {
-  const t = await getTranslations();
-  return <>{t("pages.didattica.primaria.title")}</>;
+  return <PrimarySection />;
 }

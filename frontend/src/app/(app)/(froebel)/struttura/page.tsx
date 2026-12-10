@@ -1,6 +1,5 @@
-import { getTranslations } from "@/i18n/server";
+import StructureSection from "@/components/struttura/StructureSection";
 
 export default async function Page() {
-  const t = await getTranslations();
-  return <>{t("pages.struttura.title")}</>;
+  return <StructureSection />;
 }
