@@ -1,5 +1,9 @@
 {
-  "common": { "languages": { "it": "Italiano", "en": "Inglés", "es": "Español" } },
+  "common": {
+    "languages": { "it": "Italiano", "en": "Inglés", "es": "Español" },
+    "show_more": "Mostra altri ({count})",
+    "show_less": "Mostra meno"
+  },
   "pages": {
     "home": {
       "title": "Inicio",
@@ -13,7 +17,18 @@
         "kindergarten": "Infanzia 3-6",
         "primary": "Primaria 6-11",
         "book": "Prenota un appuntamento"
-      }
+      },
+      "events": {
+        "subtitle": "Calendario",
+        "title": "Prossimi eventi",
+        "empty": "Non ci sono eventi disponibili..."
+      },
+      "documents": {
+        "subtitle": "Documenti",
+        "title": "Moduli e circolari",
+        "empty": "Non ci sono documenti pubblicati..."
+      },
+      "social": { "title": "Seguici su Instagram" }
     },
     "lavora_con_noi": { "title": "Lavora con noi" },
     "struttura": {
