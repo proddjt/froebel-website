@@ -49,7 +49,17 @@
       "error": "Impossibile caricare i contatti. Riprova più tardi."
     },
     "extra": {
-      "gite": { "title": "Gite" },
+      "gite": {
+        "title": "Gite",
+        "no_trips": {
+          "title": "Nessuna gita disponibile",
+          "description": "Al momento non ci sono uscite didattiche pubblicate. Torna a trovarci presto per scoprire le prossime attività!"
+        },
+        "no_images": {
+          "title": "Nessuna foto disponibile",
+          "description": "Le immagini di questa gita verranno aggiunte presto."
+        }
+      },
       "pn": { "title": "PN" },
       "pnrr": { "title": "PNRR" },
       "pon": { "title": "PON" }
