@@ -7,14 +7,10 @@ import { Navigation } from "lucide-react";
 const API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? "";
 const CENTER = { lat: 40.94959797306296, lng: 14.291799488262972 };
 const MARKER_POSITION = { lat: 40.94966656521701, lng: 14.291877443841749 };
+const DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${MARKER_POSITION.lat},${MARKER_POSITION.lng}`;
 
-type LocationSectionProps = {
-  directionsUrl?: string;
-};
-
-export default function LocationSection({ directionsUrl }: LocationSectionProps) {
+export default function LocationSection() {
   const t = useTranslations();
-  const fallbackUrl = `https://www.google.com/maps/dir/?api=1&destination=${MARKER_POSITION.lat},${MARKER_POSITION.lng}`;
 
   return (
     <Box pos="relative" w="100%" h="100%" style={{ flex: 1, minHeight: "inherit" }}>
@@ -32,7 +28,7 @@ export default function LocationSection({ directionsUrl }: LocationSectionProps)
 
       <Button
         component="a"
-        href={directionsUrl ?? fallbackUrl}
+        href={DIRECTIONS_URL}
         target="_blank"
         rel="noopener noreferrer"
         pos="absolute"

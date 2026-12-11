@@ -17,6 +17,7 @@ export default async function SchoolInfo({ info }: SchoolInfoProps) {
       <Stack gap="lg" h="100%" justify="center">
         <Stack align="center" gap="md">
           <Image component={NextImage} src={logo} alt="" h={90} w="auto" fit="contain" />
+          {/* QUA CI DEVE ANDARE APPDIVIDER INVECE DI BOX */}
           <Box
             w={42}
             h={3}
@@ -27,7 +28,7 @@ export default async function SchoolInfo({ info }: SchoolInfoProps) {
                 "linear-gradient(90deg, var(--mantine-primary-color-filled), var(--mantine-color-yellow-5), var(--mantine-color-pink-5))",
             }}
           />
-          <Title fz={{ base: "h5", md: "h3" }} c="var(--mantine-color-cyan-9)">
+          <Title fz={{ base: "h5", md: "h3" }} c="var(--mantine-primary-color-9)">
             {info.identity.fullName}
           </Title>
         </Stack>
@@ -36,14 +37,19 @@ export default async function SchoolInfo({ info }: SchoolInfoProps) {
 
         <Stack gap="md">
           <Group wrap="nowrap" align="flex-start" gap="md">
-            <ThemeIcon variant="light" color="cyan" size="xl" radius="md">
+            <ThemeIcon
+              variant="light"
+              color="var(--mantine-primary-color-filled)"
+              size="xl"
+              radius="md"
+            >
               <MapPin size={20} aria-hidden />
             </ThemeIcon>
             <Box>
               <Text fz="xs" fw={700} tt="uppercase" c="dimmed">
                 {t("pages.dove_siamo.address_label")}
               </Text>
-              <Text fw={600} c="var(--mantine-color-cyan-9)">
+              <Text fw={600} c="var(--mantine-primary-color-9)">
                 {info.address.street}
               </Text>
               <Text fz="sm" c="dimmed">
