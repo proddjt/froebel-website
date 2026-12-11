@@ -4,6 +4,7 @@ import { LucideIcon } from "lucide-react";
 import ShowMoreButton from "./ShowMoreButton";
 import SingleDocument from "./SingleDocument";
 import { useDisclosure } from "@mantine/hooks";
+import AppDivider from "../layout/AppDivider";
 
 export type DocumentCardProps = {
   sectionTitle: string;
@@ -42,14 +43,13 @@ export default function DocumentCard({
                   <Icon size={30} color="white" />
                 </Flex>
               </Box>
-              <Title order={2} ta="center" fw="bolder">
+              <Title order={2} ta="center" fw="bolder" c="var(--mantine-primary-color-filled)">
                 {sectionTitle}
               </Title>
             </Stack>
-            <Flex justify="center" my={10}>
-              <Divider bd="2px solid var(--mantine-primary-color-7)" bdrs="lg" w="25%" />
-            </Flex>
-
+            <Stack align="center" my={10}>
+              <AppDivider w={108} h={4} orientation={90} />
+            </Stack>
             <Text ta="center">{sectionDescription}</Text>
           </Grid.Col>
 
