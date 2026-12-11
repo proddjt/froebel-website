@@ -13,7 +13,12 @@ export default function WorkWithUsStep({ step }: WorkWithUsProgramProps) {
   return (
     <>
       <Group key={step.number} wrap="nowrap" align="flex-start" gap="xs">
-        <ThemeIcon size="sm" radius="xl" color="cyan" variant="filled">
+        <ThemeIcon
+          size="sm"
+          radius="xl"
+          color="var(--mantine-primary-color-filled)"
+          variant="filled"
+        >
           <Text fz="xs" fw={700}>
             {step.number}
           </Text>

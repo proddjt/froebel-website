@@ -42,7 +42,7 @@ export default function FormSection() {
   return (
     <Paper withBorder shadow="sm" radius="lg" p={{ base: "lg", md: "xl" }}>
       <Stack gap={4} mb="md">
-        <Title order={3} c="var(--mantine-color-cyan-9)">
+        <Title order={3} c="var(--mantine-primary-color-9)">
           {t("components.form_section.title")}
         </Title>
         <Text fz="sm" c="dimmed">
