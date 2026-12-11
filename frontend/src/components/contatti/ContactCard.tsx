@@ -28,7 +28,12 @@ export default function ContactCard({ contact: doc }: ContactCardProps) {
           <CmsIcon name={contact.icon} size={32} strokeWidth={1.6} />
         </ThemeIcon>
 
-        <Title ta="center" order={2} c="var(--mantine-color-cyan-9)" fz={{ base: 24, md: 22 }}>
+        <Title
+          ta="center"
+          order={2}
+          c="var(--mantine-primary-color-filled)"
+          fz={{ base: 24, md: 22 }}
+        >
           {contact.title.toLocaleUpperCase()}
         </Title>
 
