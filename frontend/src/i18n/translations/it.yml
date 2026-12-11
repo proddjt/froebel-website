@@ -24,12 +24,14 @@ pages:
       kindergarten: Infanzia 3-6
       primary: Primaria 6-11
       book: Prenota un appuntamento
-    calendar:
+    events:
       subtitle: Calendario
       title: Prossimi eventi
+      empty: Non ci sono eventi disponibili...
     documents:
       subtitle: Documenti
       title: Moduli e circolari
+      empty: Non ci sono documenti pubblicati...
     social:
       title: Seguici su Instagram
   lavora_con_noi:

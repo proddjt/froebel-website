@@ -2,7 +2,7 @@ import { Flex, Paper, Stack, Text, Title } from "@mantine/core";
 import { Download, FileText } from "lucide-react";
 import { SchoolDocument } from "./mock";
 
-export default function RightSection({ document }: { document: SchoolDocument }) {
+export default function SchoolDocumentCard({ document }: { document: SchoolDocument }) {
   return (
     <Paper p="md" radius="lg" withBorder shadow="xs" bg="var(--mantine-color-body)">
       <Flex align="center" gap="md">

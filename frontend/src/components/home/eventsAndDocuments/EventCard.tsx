@@ -1,7 +1,7 @@
 import { Flex, Paper, Stack, Text, Title } from "@mantine/core";
 import { Clock } from "lucide-react";
 import { Event } from "./mock";
-export default function LeftSection({ event }: { event: Event }) {
+export default function EventCard({ event }: { event: Event }) {
   return (
     <Paper p="md" radius="lg" withBorder shadow="xs" bg="var(--mantine-color-body)">
       <Flex align="center" gap="md">

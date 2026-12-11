@@ -18,8 +18,16 @@
         "primary": "Primaria 6-11",
         "book": "Prenota un appuntamento"
       },
-      "calendar": { "subtitle": "Calendario", "title": "Prossimi eventi" },
-      "documents": { "subtitle": "Documenti", "title": "Moduli e circolari" },
+      "events": {
+        "subtitle": "Calendario",
+        "title": "Prossimi eventi",
+        "empty": "Non ci sono eventi disponibili..."
+      },
+      "documents": {
+        "subtitle": "Documenti",
+        "title": "Moduli e circolari",
+        "empty": "Non ci sono documenti pubblicati..."
+      },
       "social": { "title": "Seguici su Instagram" }
     },
     "lavora_con_noi": { "title": "Lavora con noi" },

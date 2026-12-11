@@ -1,11 +1,13 @@
 import { Container, SimpleGrid, Stack, Text, Title } from "@mantine/core";
 import ExpandableList from "./ExpandableList";
-import LeftSection from "./LeftSection";
-import RightSection from "./RightSection";
 import { documents, events } from "./mock";
 import { getTranslations } from "@/i18n/server";
+import EventCard from "./EventCard";
+import SchoolDocumentCard from "./SchoolDocumentCard";
+import NoDocuments from "./NoDocuments";
+import NoEvents from "./NoEvents";
 
-export default async function UpcomingEvents() {
+export default async function EventsAndDocumentsSection() {
   const t = await getTranslations();
   return (
     <Container size="xl" w="100%" py={{ base: "xl", md: 48 }}>
@@ -24,16 +26,18 @@ export default async function UpcomingEvents() {
               tt="uppercase"
               c="var(--mantine-primary-color-filled)"
             >
-              {t("pages.home.calendar.subtitle")}
+              {t("pages.home.events.subtitle")}
             </Text>
-            <Title order={2} ta="start" c="var(--mantine-color-cyan-9)">
-              {t("pages.home.calendar.title")}
+            <Title order={2} ta="start" c="var(--mantine-primary-color-9)">
+              {t("pages.home.events.title")}
             </Title>
           </Stack>
           <ExpandableList>
-            {events.map((event, i) => (
-              <LeftSection event={event} key={i} />
-            ))}
+            {!events.length ? (
+              <NoEvents />
+            ) : (
+              events.map((event, i) => <EventCard event={event} key={i} />)
+            )}
           </ExpandableList>
         </Stack>
         <Stack gap="md">
@@ -47,14 +51,16 @@ export default async function UpcomingEvents() {
             >
               {t("pages.home.documents.subtitle")}
             </Text>
-            <Title order={2} ta="start" c="var(--mantine-color-cyan-9)">
+            <Title order={2} ta="start" c="var(--mantine-primary-color-9)">
               {t("pages.home.documents.title")}
             </Title>
           </Stack>
           <ExpandableList>
-            {documents.map((document, i) => (
-              <RightSection document={document} key={i} />
-            ))}
+            {!documents.length ? (
+              <NoDocuments />
+            ) : (
+              documents.map((document, i) => <SchoolDocumentCard document={document} key={i} />)
+            )}
           </ExpandableList>
         </Stack>
       </SimpleGrid>

@@ -1,6 +1,6 @@
 import HeroSection from "@/components/hero/HeroSection";
 import InstagramWidget from "@/components/home/instagram/InstagramWidget";
-import UpcomingEvents from "@/components/home/upcomingEvents/UpcomingEvents";
+import EventsAndDocumentsSection from "@/components/home/eventsAndDocuments/EventsAndDocumentsSection";
 import { SimpleGrid } from "@mantine/core";
 
 export default async function Page() {
@@ -9,7 +9,7 @@ export default async function Page() {
     <>
       <HeroSection />
       <SimpleGrid cols={2}>
-        <UpcomingEvents />
+        <EventsAndDocumentsSection />
         <InstagramWidget />
       </SimpleGrid>
     </>
