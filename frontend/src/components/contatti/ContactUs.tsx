@@ -1,5 +1,4 @@
 import { Grid, GridCol } from "@mantine/core";
-
 import type { Contatti } from "@/payload-types";
 import ContactCard from "./ContactCard";
 

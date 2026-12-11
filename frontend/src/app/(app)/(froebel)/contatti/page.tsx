@@ -1,16 +1,17 @@
-import { Stack, Text, Title } from "@mantine/core";
+import { Stack, Text } from "@mantine/core";
 import { Suspense } from "react";
 
 import ContactUs from "@/components/contatti/ContactUs";
 import { getContatti } from "@/data/actions/contatti";
 import { getTranslations } from "@/i18n/server";
+import AppHeader from "@/components/layout/AppHeader";
 
 export default async function Page() {
   const t = await getTranslations();
 
   return (
     <Stack>
-      <Title order={1}>{t("pages.contatti.title")}</Title>
+      <AppHeader title={t("pages.contatti.title")} />
       <Suspense fallback={null}>
         <Contacts />
       </Suspense>

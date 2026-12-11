@@ -1,5 +1,6 @@
 "use client";
 import { Box, Container, Stack, Title } from "@mantine/core";
+import AppDivider from "./AppDivider";
 
 export default function AppHeader({ title }: { title: string }) {
   return (
@@ -17,15 +18,7 @@ export default function AppHeader({ title }: { title: string }) {
           <Title fz={{ base: "h4", md: "h2" }} ta="center" c="var(--mantine-color-cyan-9)">
             {title.toLocaleUpperCase()}
           </Title>
-          <Box
-            w={88}
-            h={5}
-            bdrs="xl"
-            style={{
-              background:
-                "linear-gradient(90deg, var(--mantine-primary-color-filled), var(--mantine-color-yellow-5), var(--mantine-color-pink-5))",
-            }}
-          />
+          <AppDivider w={88} h={5} orientation={90} />
         </Stack>
       </Container>
     </Box>
