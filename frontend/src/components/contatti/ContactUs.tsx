@@ -1,21 +1,15 @@
-import { Grid, GridCol } from "@mantine/core";
+import { Box, SimpleGrid } from "@mantine/core";
 import type { Contatti } from "@/payload-types";
 import ContactCard from "./ContactCard";
 
 export default function ContactUs({ contacts }: { contacts: Contatti[] }) {
   return (
-    <Grid>
-      {contacts.map((contact) => (
-        <GridCol
-          key={contact.id}
-          span={{ base: 12, md: 6, lg: 3 }}
-          bd="1px solid var(--mantine-color-default-border)"
-          bdrs="lg"
-          p={10}
-        >
-          <ContactCard contact={contact} />
-        </GridCol>
-      ))}
-    </Grid>
+    <Box px={{ base: "md", md: "xl" }} py={{ base: "xl", md: 48 }}>
+      <SimpleGrid cols={{ base: 1, sm: 2, lg: 4 }} spacing="xl">
+        {contacts.map((contact) => (
+          <ContactCard key={contact.id} contact={contact} />
+        ))}
+      </SimpleGrid>
+    </Box>
   );
 }

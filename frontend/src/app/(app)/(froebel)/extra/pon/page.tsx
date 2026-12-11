@@ -1,6 +1,13 @@
+import AppHeader from "@/components/layout/AppHeader";
+import PonSection from "@/components/pon/PonSection";
 import { getTranslations } from "@/i18n/server";
 
 export default async function Page() {
   const t = await getTranslations();
-  return <>{t("pages.extra.pon.title")}</>;
+  return (
+    <>
+      <AppHeader title={t("pages.extra.pon.title")} />
+      <PonSection />
+    </>
+  );
 }
