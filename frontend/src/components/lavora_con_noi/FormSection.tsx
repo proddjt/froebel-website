@@ -3,7 +3,6 @@ import { useTranslations } from "@/i18n/client";
 import {
   Button,
   Checkbox,
-  FileInput,
   Group,
   Paper,
   SimpleGrid,
@@ -15,6 +14,7 @@ import {
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { Send } from "lucide-react";
+import FileDropzone from "./FileDropzone";
 
 export default function FormSection() {
   const t = useTranslations();
@@ -24,7 +24,7 @@ export default function FormSection() {
       name: "",
       surname: "",
       email: "",
-      file: null,
+      file: null as File | null,
       notes: "",
       termsOfService: false,
     },
@@ -76,14 +76,18 @@ export default function FormSection() {
             {...form.getInputProps("email")}
           />
 
-          <FileInput
+          {/* 11) Colleghiamo FileDropzone al form con key + getInputProps("file")
+                  e usiamo onReject per mostrare l'errore se l'utente carica un file non PDF o > 5 MB */}
+          <FileDropzone
             withAsterisk
             label={t("components.form_section.file.file_label")}
             description={t("components.form_section.file.file_description")}
             key={form.key("file")}
             {...form.getInputProps("file")}
+            onReject={() =>
+              form.setFieldError("file", t("components.form_section.validation.invalid_file_type"))
+            }
           />
-
           <Textarea
             rows={5}
             label={t("components.form_section.textarea.textarea_label")}

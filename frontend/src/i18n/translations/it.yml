@@ -112,6 +112,9 @@ components:
     file:
       file_label: Curriculum Vitae
       file_description: Formato PDF (max 5 MB)
+      dropzone_title: Trascina qui il tuo PDF o clicca per selezionarlo
+      dropzone_remove: Rimuovi file
+      dropzone_file_size: "{size} KB"
     textarea:
       textarea_label: Parlaci di te
       textarea_placeholder: Raccontaci brevemente chi sei, la tua esperienza e perché vorresti entrare nel nostro team…
@@ -123,3 +126,4 @@ components:
       invalid_email: Email non valida
       invalid_termsOfService: Accettare i termini e condizioni è obbligatorio
       invalid_file: L'invio del Curriculum Vitae è obbligatorio
+      invalid_file_type: Puoi caricare solo un file PDF (max 5 MB)
