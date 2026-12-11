@@ -11,6 +11,7 @@ export type CarouselImage = {
 type AppCarouselProps = {
   images: CarouselImage[];
   height?: string | number;
+  fit?: "cover" | "contain";
   initialSlide?: number;
   onSlideClick?: (index: number) => void;
 };
@@ -18,6 +19,7 @@ type AppCarouselProps = {
 export default function AppCarousel({
   images,
   height = "clamp(240px, 52vw, 560px)",
+  fit = "cover",
   initialSlide = 0,
   onSlideClick,
 }: AppCarouselProps) {
@@ -43,6 +45,13 @@ export default function AppCarousel({
         >
           <Box pos="relative" h="100%" w="100%">
             <Image
+              style={{
+                userSelect: "none",
+                WebkitUserSelect: "none",
+                WebkitTouchCallout: "none",
+              }}
+              draggable={false}
+              onContextMenu={(e) => e.preventDefault()}
               fill
               component={NextImage}
               src={image.src}
@@ -50,7 +59,7 @@ export default function AppCarousel({
               sizes="(max-width: 768px) 100vw, 85vw"
               w="100%"
               h="100%"
-              fit="cover"
+              fit={fit}
               bdrs="xl"
             />
           </Box>

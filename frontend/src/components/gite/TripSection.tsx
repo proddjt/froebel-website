@@ -1,11 +1,12 @@
 "use client";
-import { Modal, Paper, SimpleGrid, Stack } from "@mantine/core";
+import { Box, Modal, Paper, SimpleGrid, Stack } from "@mantine/core";
 import { useState } from "react";
 import AppCarousel from "../layout/AppCarousel";
 import { type Trip, trips } from "./mock";
 import NoImages from "./NoImages";
 import NoTrips from "./NoTrips";
 import TripInfo from "./TripInfo";
+import AppHeader from "../layout/AppHeader";
 
 type SelectedTrip = {
   trip: Trip;
@@ -49,21 +50,27 @@ export default function TripSection() {
         ))}
       </Stack>
 
-      <Modal
-        opened={!!selected}
-        onClose={() => setSelected(null)}
-        title={selected?.trip.title}
-        size="xl"
-        centered
-      >
-        {selected && (
-          <AppCarousel
-            height="clamp(280px, 60vh, 560px)"
-            images={selected.trip.images}
-            initialSlide={selected.slideIndex}
-          />
-        )}
-      </Modal>
+      <Modal.Root opened={!!selected} onClose={() => setSelected(null)} size="xl" centered>
+        <Modal.Overlay />
+        <Modal.Content radius="lg" style={{ overflow: "hidden" }}>
+          {selected && (
+            <>
+              <Box pos="relative">
+                <AppHeader title={selected.trip.title} />
+                <Modal.CloseButton pos="absolute" top={12} right={12} style={{ zIndex: 2 }} />
+              </Box>
+              <Modal.Body p="sm">
+                <AppCarousel
+                  height="clamp(220px, 65vw, 560px)"
+                  fit="contain"
+                  images={selected.trip.images}
+                  initialSlide={selected.slideIndex}
+                />
+              </Modal.Body>
+            </>
+          )}
+        </Modal.Content>
+      </Modal.Root>
     </>
   );
 }
