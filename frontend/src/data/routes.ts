@@ -2,6 +2,7 @@ import {
   Award,
   Baby,
   Backpack,
+  BookOpen,
   Building2,
   Bus,
   GraduationCap,
@@ -59,6 +60,7 @@ export const routes: Route[] = [
       { label: "CONTATTI", Icon: MessagesSquare, href: "/contatti" },
       { label: "DOVE SIAMO", Icon: MapPin, href: "/dove-siamo" },
       { label: "STRUTTURA", Icon: Building2, href: "/struttura" },
+      { label: "PTOF", Icon: BookOpen, href: "/ptof" },
     ],
   },
   {
