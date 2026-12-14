@@ -3,7 +3,7 @@ import { LucideIcon } from "lucide-react";
 
 type MissingInfoProps = {
   title: string;
-  description: string;
+  description?: string;
   Icon: LucideIcon;
 };
 
