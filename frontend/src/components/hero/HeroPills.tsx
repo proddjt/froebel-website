@@ -9,19 +9,19 @@ export default function HeroPills() {
   return (
     <SimpleGrid cols={3} mx={{ base: "auto", md: 0 }}>
       <HeroSinglePill
-        background="var(--mantine-color-orange-2)"
+        background="var(--mantine-color-orange-3)"
         Icon={Baby}
         label={t("pages.home.hero.nursery")}
         href="/didattica/nido"
       />
       <HeroSinglePill
-        background="var(--mantine-color-red-2)"
+        background="var(--mantine-color-red-3)"
         Icon={School}
         label={t("pages.home.hero.kindergarten")}
         href="/didattica/infanzia"
       />
       <HeroSinglePill
-        background="var(--mantine-color-grape-1)"
+        background="var(--mantine-color-grape-3)"
         Icon={Backpack}
         label={t("pages.home.hero.primary")}
         href="/didattica/primaria"
