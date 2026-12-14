@@ -4,8 +4,8 @@ import { documents, events } from "./mock";
 import { getTranslations } from "@/i18n/server";
 import EventCard from "./EventCard";
 import SchoolDocumentCard from "./SchoolDocumentCard";
-import NoDocuments from "./NoDocuments";
-import NoEvents from "./NoEvents";
+import EmptyListContent from "@/components/layout/EmptyListContent";
+import { CalendarX2, FileX } from "lucide-react";
 
 export default async function EventsAndDocumentsSection() {
   const t = await getTranslations();
@@ -34,7 +34,7 @@ export default async function EventsAndDocumentsSection() {
           </Stack>
           <ExpandableList>
             {!events.length ? (
-              <NoEvents />
+              <EmptyListContent title={t("pages.home.events.empty")} Icon={CalendarX2} />
             ) : (
               events.map((event, i) => <EventCard event={event} key={i} />)
             )}
@@ -57,7 +57,7 @@ export default async function EventsAndDocumentsSection() {
           </Stack>
           <ExpandableList>
             {!documents.length ? (
-              <NoDocuments />
+              <EmptyListContent title={t("pages.home.documents.empty")} Icon={FileX} />
             ) : (
               documents.map((document, i) => <SchoolDocumentCard document={document} key={i} />)
             )}
