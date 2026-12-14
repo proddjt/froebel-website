@@ -5,7 +5,7 @@ import ContactCard from "./ContactCard";
 export default function ContactUs({ contacts }: { contacts: Contatti[] }) {
   return (
     <Box px={{ base: "md", md: "xl" }} py={{ base: "xl", md: 48 }}>
-      <SimpleGrid cols={{ base: 1, sm: 2, lg: 4 }} spacing="xl">
+      <SimpleGrid cols={{ base: 1, sm: 2, md: 4 }}>
         {contacts.map((contact) => (
           <ContactCard key={contact.id} contact={contact} />
         ))}

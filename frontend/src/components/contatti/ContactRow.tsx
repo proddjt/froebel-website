@@ -1,8 +1,6 @@
 import { Box, Flex } from "@mantine/core";
 import { LucideIcon } from "lucide-react";
 
-const ICON_SIZE = 18;
-
 export default function ContactRow({
   Icon,
   children,
@@ -22,7 +20,7 @@ export default function ContactRow({
       style={{ border: "1px solid var(--mantine-color-cyan-1)" }}
     >
       <Icon
-        size={ICON_SIZE}
+        size={18}
         strokeWidth={1.75}
         color="var(--mantine-color-cyan-7)"
         style={{ flexShrink: 0 }}

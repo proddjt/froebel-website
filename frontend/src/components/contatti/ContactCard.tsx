@@ -22,7 +22,7 @@ export default function ContactCard({ contact: doc }: ContactCardProps) {
   };
 
   return (
-    <Paper withBorder shadow="sm" radius="lg" p={{ base: "lg", md: "xl" }} h="100%">
+    <Paper withBorder shadow="sm" radius="lg" p="lg" h="100%">
       <Stack align="center" gap="md" h="100%">
         <ThemeIcon variant="light" color="cyan" size={64} radius="xl">
           <CmsIcon name={contact.icon} size={32} strokeWidth={1.6} />
