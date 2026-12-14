@@ -1,29 +1,24 @@
 import { useTranslations } from "@/i18n/client";
-import { ActionIcon, Button, Flex } from "@mantine/core";
+import { ActionIcon, Tooltip } from "@mantine/core";
 import { Download, Eye } from "lucide-react";
 
 export default function ShowDownloadButtons() {
   const t = useTranslations();
+  const showLabel = t("components.download_button.show");
+  const downloadLabel = t("components.download_button.download");
+
   return (
     <>
-      <ActionIcon hiddenFrom="md" radius="xl" size="lg" variant="outline">
-        <Eye size={15} />
-      </ActionIcon>
-      <Button variant="outline" visibleFrom="md">
-        <Flex gap={3} justify="center" align="center">
+      <Tooltip label={showLabel} withArrow>
+        <ActionIcon variant="light" radius="xl" size="md" aria-label={showLabel}>
           <Eye size={15} />
-          {t("components.download_button.show")}
-        </Flex>
-      </Button>
-      <ActionIcon hiddenFrom="md" radius="xl" size="lg">
-        <Download size={15} />
-      </ActionIcon>
-      <Button visibleFrom="md">
-        <Flex gap={3} justify="center" align="center">
+        </ActionIcon>
+      </Tooltip>
+      <Tooltip label={downloadLabel} withArrow>
+        <ActionIcon radius="xl" size="md" aria-label={downloadLabel}>
           <Download size={15} />
-          {t("components.download_button.download")}
-        </Flex>
-      </Button>
+        </ActionIcon>
+      </Tooltip>
     </>
   );
 }

@@ -39,15 +39,13 @@ export default function ContactCard({ contact: doc }: ContactCardProps) {
 
         <AppDivider w={64} h={4} orientation={90} />
 
-        <Stack gap={4} align="center" mih={56}>
+        <Stack gap={0} align="center">
           <Text ta="center" fz="sm" c="dimmed">
             {contact.subTitle}
           </Text>
-          {contact.info && (
-            <Text ta="center" fz="xs" c="dimmed">
-              {contact.info}
-            </Text>
-          )}
+          <Text ta="center" fz="xs" c="dimmed">
+            {contact.info ?? "ㅤ"}
+          </Text>
         </Stack>
 
         <Stack gap="sm" w="100%" pt="sm" justify="start">
@@ -55,7 +53,7 @@ export default function ContactCard({ contact: doc }: ContactCardProps) {
             <Anchor
               inherit
               href={`mailto:${contact.email}`}
-              c="var(--mantine-color-cyan-9)"
+              c="var(--mantine-primary-color-9)"
               fw={500}
             >
               {contact.email}
@@ -67,7 +65,7 @@ export default function ContactCard({ contact: doc }: ContactCardProps) {
               <Anchor
                 inherit
                 href={`mailto:${contact.pec}`}
-                c="var(--mantine-color-cyan-9)"
+                c="var(--mantine-primary-color-9)"
                 fw={500}
               >
                 {contact.pec}
@@ -80,7 +78,7 @@ export default function ContactCard({ contact: doc }: ContactCardProps) {
               <Anchor
                 inherit
                 href={`tel:${contact.telephone.replace(/\s+/g, "")}`}
-                c="var(--mantine-color-cyan-9)"
+                c="var(--mantine-primary-color-9)"
                 fw={500}
               >
                 {contact.telephone}
