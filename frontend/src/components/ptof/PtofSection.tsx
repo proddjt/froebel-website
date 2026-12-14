@@ -1,16 +1,15 @@
-import { Box, Container, Image } from "@mantine/core";
+import { Box, Image } from "@mantine/core";
 import NextImage from "next/image";
 import placeholder from "../../../public/assets/ptof/ptofMock.png";
 import { getTranslations } from "@/i18n/server";
-import AppHeader from "../layout/AppHeader";
+import PageShell from "../layout/PageShell";
 
 export default async function PtofSection() {
   const t = await getTranslations();
 
   return (
     <>
-      <AppHeader title={t("pages.ptof.title").toLocaleUpperCase()} />
-      <Container size="xl" py="xl">
+      <PageShell title={t("pages.ptof.title").toLocaleUpperCase()}>
         <Box maw={600} mx="auto">
           <Image
             component={NextImage}
@@ -23,7 +22,7 @@ export default async function PtofSection() {
             style={{ boxShadow: "var(--mantine-shadow-md)" }}
           />
         </Box>
-      </Container>
+      </PageShell>
     </>
   );
 }
