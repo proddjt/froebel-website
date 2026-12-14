@@ -52,8 +52,8 @@ export default function TripSection() {
                 />
               ) : (
                 <MissingInfo
-                  title={t("pages.extra.gite.no_trips.title")}
-                  description={t("pages.extra.gite.no_trips.description")}
+                  title={t("pages.extra.gite.no_images.title")}
+                  description={t("pages.extra.gite.no_images.description")}
                   Icon={ImageOff}
                 />
               )}
