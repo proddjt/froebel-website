@@ -1,11 +1,13 @@
-"use client";
-import { useTranslations } from "@/i18n/client";
 import { Box, Paper, Stack, Text, ThemeIcon, Title } from "@mantine/core";
-import { Bus } from "lucide-react";
+import { LucideIcon } from "lucide-react";
 
-export default function NoTrips() {
-  const t = useTranslations();
+type MissingInfoProps = {
+  title: string;
+  description: string;
+  Icon: LucideIcon;
+};
 
+export default function MissingInfo({ title, description, Icon }: MissingInfoProps) {
   return (
     <Paper
       withBorder
@@ -16,14 +18,14 @@ export default function NoTrips() {
     >
       <Stack align="center" gap="sm">
         <ThemeIcon variant="light" size={64} radius="xl">
-          <Bus size={30} aria-hidden />
+          <Icon size={30} aria-hidden />
         </ThemeIcon>
         <Title order={3} ta="center" c="var(--mantine-primary-color-9)">
-          {t("pages.extra.gite.no_trips.title")}
+          {title}
         </Title>
         <Box w={48} h={4} bdrs="xl" bg="var(--mantine-primary-color-filled)" />
         <Text ta="center" c="dimmed" lh={1.6} maw={420}>
-          {t("pages.extra.gite.no_trips.description")}
+          {description}
         </Text>
       </Stack>
     </Paper>
