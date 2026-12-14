@@ -61,8 +61,7 @@ export default function TripSection() {
               </Box>
               <Modal.Body p="sm">
                 <AppCarousel
-                  height="clamp(220px, 65vw, 560px)"
-                  fit="contain"
+                  fit="cover"
                   images={selected.trip.images}
                   initialSlide={selected.slideIndex}
                 />
