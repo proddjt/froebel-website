@@ -7,7 +7,7 @@ type MissingInfoProps = {
   Icon: LucideIcon;
 };
 
-export default function MissingInfo({ title, description, Icon }: MissingInfoProps) {
+export default function EmptyListContent({ title, description, Icon }: MissingInfoProps) {
   return (
     <Paper
       withBorder

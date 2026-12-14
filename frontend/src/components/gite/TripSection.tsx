@@ -3,7 +3,7 @@ import { Box, Modal, Paper, SimpleGrid, Stack } from "@mantine/core";
 import { useState } from "react";
 import AppCarousel from "../layout/AppCarousel";
 import { type Trip, trips } from "./mock";
-import MissingInfo from "../layout/MissingInfo";
+import EmptyListContent from "../layout/EmptyListContent";
 import TripInfo from "./TripInfo";
 import AppHeader from "../layout/AppHeader";
 import { Bus, ImageOff } from "lucide-react";
@@ -19,7 +19,7 @@ export default function TripSection() {
   const t = useTranslations();
   if (!trips?.length)
     return (
-      <MissingInfo
+      <EmptyListContent
         title={t("pages.extra.gite.no_trips.title")}
         description={t("pages.extra.gite.no_trips.description")}
         Icon={Bus}
@@ -51,7 +51,7 @@ export default function TripSection() {
                   onSlideClick={(slideIndex) => setSelected({ trip, slideIndex })}
                 />
               ) : (
-                <MissingInfo
+                <EmptyListContent
                   title={t("pages.extra.gite.no_images.title")}
                   description={t("pages.extra.gite.no_images.description")}
                   Icon={ImageOff}
