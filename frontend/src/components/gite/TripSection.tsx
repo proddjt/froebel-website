@@ -3,7 +3,7 @@ import { Box, Modal, Paper, SimpleGrid, Stack } from "@mantine/core";
 import { useState } from "react";
 import AppCarousel from "../layout/AppCarousel";
 import { type Trip, trips } from "./mock";
-import MissingInfo from "./MissingInfo";
+import MissingInfo from "../layout/MissingInfo";
 import TripInfo from "./TripInfo";
 import AppHeader from "../layout/AppHeader";
 import { Bus, ImageOff } from "lucide-react";
