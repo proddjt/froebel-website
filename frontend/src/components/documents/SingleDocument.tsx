@@ -1,4 +1,4 @@
-import { Box, Center, Flex, Image, Stack, Text, Tooltip } from "@mantine/core";
+import { Box, Flex, Image, Stack, Text, Title } from "@mantine/core";
 import IconDocument from "./IconDocument";
 import ShowDownloadButtons from "./ShowDownloadButtons";
 import { useTranslations } from "@/i18n/client";
@@ -21,46 +21,39 @@ export default function SingleDocument({ document }: SingleDocumentProps) {
   return (
     <Box
       bd="1px solid var(--mantine-color-default-border)"
-      bdrs="md"
+      bdrs="lg"
       p={8}
       bg="var(--mantine-color-default-hover)"
-      h="100%"
     >
-      <Stack gap={8} h="100%">
-        <Center
-          h={140}
-          p={6}
-          bdrs="sm"
-          bg="var(--mantine-color-body)"
-          bd="1px solid var(--mantine-color-default-border)"
-        >
+      <Flex justify="space-between" align="center" gap={10}>
+        <Flex align="center" gap={10} miw={0}>
           <Image
             alt={t("components.image.preview_of", { name: document.document ?? "" })}
             src={PREVIEW_PLACEHOLDER}
-            h="100%"
-            w="100%"
-            fit="contain"
+            w={56}
+            h={72}
+            fit="cover"
+            radius="sm"
+            bd="1px solid var(--mantine-color-default-border)"
+            style={{ flexShrink: 0 }}
           />
-        </Center>
+          <Stack gap={0} miw={0}>
+            <Title order={4} fw="bold" fz={{ base: 15, md: 18 }} lineClamp={1}>
+              {document.document}
+            </Title>
+            <Flex gap={3}>
+              <IconDocument type={document.documentType ?? ""} />
 
-        <Tooltip label={document.document} multiline maw={240} withArrow openDelay={400}>
-          <Text fw={700} fz="sm" lh={1.3} lineClamp={2} mih="2.6em">
-            {document.document}
-          </Text>
-        </Tooltip>
-
-        <Flex justify="space-between" align="center" gap={6} mt="auto">
-          <Flex align="center" gap={4} miw={0}>
-            <IconDocument type={document.documentType ?? ""} />
-            <Text fz="xs" c="dimmed" truncate>
-              {document.documentType} · {document.size}
-            </Text>
-          </Flex>
-          <Flex gap={4} flex="none">
-            <ShowDownloadButtons />
-          </Flex>
+              <Text fz="xs" c="dimmed">
+                {document.documentType} - {document.size}
+              </Text>
+            </Flex>
+          </Stack>
         </Flex>
-      </Stack>
+        <Flex align="center" gap={10}>
+          <ShowDownloadButtons />
+        </Flex>
+      </Flex>
     </Box>
   );
 }
