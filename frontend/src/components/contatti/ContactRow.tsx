@@ -15,14 +15,13 @@ export default function ContactRow({
       py="xs"
       gap="sm"
       align="center"
-      bg="var(--mantine-color-cyan-0)"
+      bg="var(--mantine-primary-color-0)"
       bdrs="md"
-      style={{ border: "1px solid var(--mantine-color-cyan-1)" }}
     >
       <Icon
         size={18}
         strokeWidth={1.75}
-        color="var(--mantine-color-cyan-7)"
+        color="var(--mantine-primary-color-7)"
         style={{ flexShrink: 0 }}
         aria-hidden
       />
