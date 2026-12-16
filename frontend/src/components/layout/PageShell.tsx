@@ -5,7 +5,6 @@ import { ReactNode } from "react";
 export default async function PageShell({
   children,
   title,
-  centered = false,
 }: {
   children: ReactNode;
   title: string;
@@ -14,12 +13,7 @@ export default async function PageShell({
   return (
     <>
       <AppHeader title={title} />
-      <Container
-        size="xl"
-        w="100%"
-        py={{ base: "md", md: "xl" }}
-        my={centered ? "auto" : undefined}
-      >
+      <Container size="xl" w="100%" py={{ base: "md", md: "xl" }}>
         {children}
       </Container>
     </>
