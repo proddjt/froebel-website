@@ -76,6 +76,7 @@ export default function FileDropzone({
       ) : (
         <Dropzone
           mt={4}
+          py="sm"
           accept={PDF_MIME_TYPE}
           multiple={false}
           maxFiles={1}
@@ -83,21 +84,21 @@ export default function FileDropzone({
           onDrop={handleDrop}
           onReject={() => onReject?.()}
         >
-          <Group justify="center" gap="md" mih={140} style={{ pointerEvents: "none" }}>
+          <Group justify="center" gap="sm" mih={72} style={{ pointerEvents: "none" }}>
             <Dropzone.Accept>
               <Upload
-                size={44}
+                size={32}
                 strokeWidth={1.5}
                 color="var(--mantine-primary-color-6)"
                 aria-hidden
               />
             </Dropzone.Accept>
             <Dropzone.Reject>
-              <FileX size={44} strokeWidth={1.5} color="var(--mantine-color-red-6)" aria-hidden />
+              <FileX size={32} strokeWidth={1.5} color="var(--mantine-color-red-6)" aria-hidden />
             </Dropzone.Reject>
             <Dropzone.Idle>
               <FileText
-                size={44}
+                size={32}
                 strokeWidth={1.5}
                 color="var(--mantine-color-dimmed)"
                 aria-hidden
@@ -105,11 +106,11 @@ export default function FileDropzone({
             </Dropzone.Idle>
 
             <Box>
-              <Text size="md" fw={600} inline>
+              <Text size="sm" fw={600} inline>
                 {t("components.form_section.file.dropzone_title")}
               </Text>
               {description && (
-                <Text size="sm" c="dimmed" inline mt={7}>
+                <Text size="xs" c="dimmed" inline mt={4}>
                   {description}
                 </Text>
               )}

@@ -47,7 +47,7 @@ export default async function WorkWithUsInfo() {
   ];
 
   return (
-    <Stack gap="lg">
+    <Stack gap="lg" h="100%" justify="space-between">
       <Stack gap="xs" align="flex-start">
         <Badge variant="light" color="cyan" radius="md" size="md">
           {t("pages.lavora_con_noi.badge")}

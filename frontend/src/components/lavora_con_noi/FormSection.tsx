@@ -40,7 +40,14 @@ export default function FormSection() {
     },
   });
   return (
-    <Paper withBorder shadow="sm" radius="lg" p={{ base: "lg", md: "xl" }}>
+    <Paper
+      withBorder
+      shadow="sm"
+      radius="lg"
+      p={{ base: "lg", md: "xl" }}
+      h="100%"
+      style={{ display: "flex", flexDirection: "column" }}
+    >
       <Stack gap={4} mb="md">
         <Title order={3} c="var(--mantine-primary-color-9)">
           {t("components.form_section.title")}
@@ -50,8 +57,11 @@ export default function FormSection() {
         </Text>
       </Stack>
 
-      <form onSubmit={form.onSubmit((values) => console.log(values))}>
-        <Stack gap="sm">
+      <form
+        onSubmit={form.onSubmit((values) => console.log(values))}
+        style={{ flex: 1, display: "flex", flexDirection: "column" }}
+      >
+        <Stack gap="sm" flex={1}>
           <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
             <TextInput
               withAsterisk
@@ -86,7 +96,7 @@ export default function FormSection() {
             }
           />
           <Textarea
-            rows={5}
+            rows={4}
             label={t("components.form_section.textarea.textarea_label")}
             placeholder={t("components.form_section.textarea.textarea_placeholder")}
             key={form.key("notes")}
@@ -100,7 +110,7 @@ export default function FormSection() {
             {...form.getInputProps("termsOfService", { type: "checkbox" })}
           />
 
-          <Group justify="flex-end" mt="sm">
+          <Group justify="flex-end" mt="auto" pt="sm">
             <Button type="submit" radius="md" rightSection={<Send size={16} aria-hidden />}>
               {t("components.form_section.submit_button")}
             </Button>
