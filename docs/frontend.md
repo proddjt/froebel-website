@@ -208,7 +208,8 @@ All documented in `frontend/.env.example`; copy to `frontend/.env` (dev Supabase
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`                                             | supabase-js clients (`lib/supabase/`)                               | yes                |
 | `SUPABASE_STORAGE_BUCKET`                                                          | Payload storage (default `media`)                                   | no                 |
 | `SUPABASE_S3_REGION`, `SUPABASE_S3_ACCESS_KEY_ID`, `SUPABASE_S3_SECRET_ACCESS_KEY` | Payload storage (empty locally → uploads go to local disk)          | no                 |
-| `SITE_URL` (optional)                                                              | `lib/site-url.ts`: site URL for metadata, overrides the Vercel URLs | no                 |
+| `SITE_URL` (optional)                                                              | `lib/site-url.ts`: site URL for metadata, overrides the Vercel URLs                                                     | no                 |
+| `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`                                                  | `components/dove-siamo/LocationSection.tsx` (`@vis.gl/react-google-maps`); demo key for now, to be replaced in the future | yes                |
 
 A new variable must be added to `.env.example` (with an explanation and where to find it), to Vercel for both Preview and Production, and to this table.
 
@@ -289,6 +290,10 @@ CI: `.github/workflows/ci.yml`, job "Typecheck & build", runs on pushes to non-`
 ## 11. Changelog
 
 Newest first.
+
+### 2026-12-11: Google Maps API key env var
+
+- Documented `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` in `frontend/.env.example` and section 7 (used by `components/dove-siamo/LocationSection.tsx` via `@vis.gl/react-google-maps`). Currently uses a temporary Google Maps Demo Key (`developers.google.com/maps/demo-key`) for development/prototyping, to be replaced with a restricted Google Cloud API key in the future.
 
 ### 2026-12-04: school facts from the Payload `general-info` global
 
