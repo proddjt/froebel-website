@@ -3,7 +3,7 @@ import { Box, Modal, Paper, SimpleGrid, Stack } from "@mantine/core";
 import { useState } from "react";
 import AppCarousel from "../layout/AppCarousel";
 import { type Trip, trips } from "./mock";
-import EmptyListContent from "../layout/EmptyListContent";
+// import EmptyListContent from "../layout/EmptyListContent";
 import TripInfo from "./TripInfo";
 import AppHeader from "../layout/AppHeader";
 import { Bus, ImageOff } from "lucide-react";
@@ -17,14 +17,14 @@ type SelectedTrip = {
 export default function TripSection() {
   const [selected, setSelected] = useState<SelectedTrip | null>(null);
   const t = useTranslations();
-  if (!trips?.length)
-    return (
-      <EmptyListContent
-        title={t("pages.extra.gite.no_trips.title")}
-        description={t("pages.extra.gite.no_trips.description")}
-        Icon={Bus}
-      />
-    );
+  // if (!trips?.length)
+  //   return (
+  //     <EmptyListContent
+  //       title={t("pages.extra.gite.no_trips.title")}
+  //       description={t("pages.extra.gite.no_trips.description")}
+  //       Icon={Bus}
+  //     />
+  //   );
 
   return (
     <>
@@ -44,19 +44,21 @@ export default function TripSection() {
               style={{ alignItems: "center" }}
             >
               <TripInfo trip={trip} />
-              {trip.images.length ? (
+              {trip.images.length && (
                 <AppCarousel
                   height={260}
                   images={trip.images}
                   onSlideClick={(slideIndex) => setSelected({ trip, slideIndex })}
                 />
-              ) : (
-                <EmptyListContent
+              )}
+              {/* :
+               (
+                 <EmptyListContent
                   title={t("pages.extra.gite.no_images.title")}
                   description={t("pages.extra.gite.no_images.description")}
                   Icon={ImageOff}
                 />
-              )}
+              )} */}
             </SimpleGrid>
           </Paper>
         ))}
