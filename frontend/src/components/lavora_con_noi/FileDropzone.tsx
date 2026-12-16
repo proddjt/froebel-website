@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "@/i18n/client";
-import { ActionIcon, Group, Input, Paper, Stack, Text } from "@mantine/core";
+import { ActionIcon, Box, Group, Input, Paper, Stack, Text } from "@mantine/core";
 import { Dropzone, PDF_MIME_TYPE, type FileWithPath } from "@mantine/dropzone";
 import { FileCheck, FileText, FileX, Upload, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
@@ -104,7 +104,7 @@ export default function FileDropzone({
               />
             </Dropzone.Idle>
 
-            <div>
+            <Box>
               <Text size="md" fw={600} inline>
                 {t("components.form_section.file.dropzone_title")}
               </Text>
@@ -113,7 +113,7 @@ export default function FileDropzone({
                   {description}
                 </Text>
               )}
-            </div>
+            </Box>
           </Group>
         </Dropzone>
       )}
