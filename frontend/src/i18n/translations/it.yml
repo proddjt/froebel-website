@@ -34,6 +34,9 @@ pages:
       ideale per apprendere, condividere e costruire il proprio percorso formativo.
   dove_siamo:
     title: Dove siamo
+    address_label: Indirizzo
+    hours_label: Orari di apertura
+    directions_button: Ottieni indicazioni
   didattica:
     common:
       age_label: Fascia d'età
