@@ -32,6 +32,7 @@
     "@mantine/carousel": "^9.9.0",
     "@mantine/core": "^9.9.0",
     "@mantine/dates": "^9.9.0",
+    "@mantine/dropzone": "^9.9.1",
     "@mantine/form": "^9.9.0",
     "@mantine/hooks": "^9.9.0",
     "@mantine/modals": "^9.9.0",
