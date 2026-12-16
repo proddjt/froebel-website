@@ -75,9 +75,6 @@ export default function FormSection() {
             key={form.key("email")}
             {...form.getInputProps("email")}
           />
-
-          {/* 11) Colleghiamo FileDropzone al form con key + getInputProps("file")
-                  e usiamo onReject per mostrare l'errore se l'utente carica un file non PDF o > 5 MB */}
           <FileDropzone
             withAsterisk
             label={t("components.form_section.file.file_label")}
