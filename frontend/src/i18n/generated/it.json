@@ -1,5 +1,9 @@
 {
-  "common": { "languages": { "it": "Italiano", "en": "Inglese", "es": "Spagnolo" } },
+  "common": {
+    "languages": { "it": "Italiano", "en": "Inglese", "es": "Spagnolo" },
+    "show_more": "Mostra altri ({count})",
+    "show_less": "Mostra meno"
+  },
   "pages": {
     "home": {
       "title": "Home",
@@ -13,14 +17,30 @@
         "kindergarten": "Infanzia 3-6",
         "primary": "Primaria 6-11",
         "book": "Prenota un appuntamento"
-      }
+      },
+      "events": {
+        "subtitle": "Calendario",
+        "title": "Prossimi eventi",
+        "empty": "Non ci sono eventi disponibili..."
+      },
+      "documents": {
+        "subtitle": "Documenti",
+        "title": "Moduli e circolari",
+        "empty": "Non ci sono documenti pubblicati..."
+      },
+      "social": { "title": "Seguici su Instagram" }
     },
     "lavora_con_noi": { "title": "Lavora con noi" },
     "struttura": {
       "title": "La nostra struttura scolastica",
       "description": "La nostra scuola offre ambienti moderni, sicuri e accoglienti, pensati per favorire la crescita, lo studio e il benessere di ogni studente. Aule attrezzate, laboratori, spazi comuni e aree dedicate alle attività didattiche e ricreative rendono la nostra struttura un luogo ideale per apprendere, condividere e costruire il proprio percorso formativo."
     },
-    "dove_siamo": { "title": "Dove siamo" },
+    "dove_siamo": {
+      "title": "Dove siamo",
+      "address_label": "Indirizzo",
+      "hours_label": "Orari di apertura",
+      "directions_button": "Ottieni indicazioni"
+    },
     "didattica": {
       "common": {
         "age_label": "Fascia d'età",
@@ -49,7 +69,17 @@
       "error": "Impossibile caricare i contatti. Riprova più tardi."
     },
     "extra": {
-      "gite": { "title": "Gite" },
+      "gite": {
+        "title": "Gite",
+        "no_trips": {
+          "title": "Nessuna gita disponibile",
+          "description": "Al momento non ci sono uscite didattiche pubblicate. Torna a trovarci presto per scoprire le prossime attività!"
+        },
+        "no_images": {
+          "title": "Nessuna foto disponibile",
+          "description": "Le immagini di questa gita verranno aggiunte presto."
+        }
+      },
       "pn": { "title": "PN" },
       "pnrr": { "title": "PNRR" },
       "pon": { "title": "PON" }
