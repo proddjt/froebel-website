@@ -1,6 +1,4 @@
-import { getTranslations } from "@/i18n/server";
-
-export default async function Page() {
-  const t = await getTranslations();
-  return <>{t("pages.extra.pn.title")}</>;
+import PnSection from "@/components/pn/PnSection";
+export default function Page() {
+  return <PnSection />;
 }
