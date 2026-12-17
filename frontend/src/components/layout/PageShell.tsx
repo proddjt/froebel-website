@@ -8,6 +8,7 @@ export default async function PageShell({
 }: {
   children: ReactNode;
   title: string;
+  centered?: boolean;
 }) {
   return (
     <>
