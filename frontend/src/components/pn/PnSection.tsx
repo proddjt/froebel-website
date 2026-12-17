@@ -1,9 +1,10 @@
 "use client";
-
 import { Stack } from "@mantine/core";
 import { BookOpen, ClipboardList, GraduationCap } from "lucide-react";
 import { DocumentCardProps } from "../documents/DocumentCard";
 import DocumentCard from "../documents/DocumentCard";
+import PageShell from "../layout/PageShell";
+import { useTranslations } from "@/i18n/client";
 
 export default function PnSection() {
   const documentSections: DocumentCardProps[] = [
@@ -81,11 +82,15 @@ export default function PnSection() {
     },
   ];
 
+  const t = useTranslations();
+
   return (
-    <Stack gap={30}>
-      {documentSections.map((section) => (
-        <DocumentCard key={section.sectionTitle} {...section} />
-      ))}
-    </Stack>
+    <PageShell title={t("pages.extra.pn.title")}>
+      <Stack gap={30}>
+        {documentSections.map((section) => (
+          <DocumentCard key={section.sectionTitle} {...section} />
+        ))}
+      </Stack>
+    </PageShell>
   );
 }

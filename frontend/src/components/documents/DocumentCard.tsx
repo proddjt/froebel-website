@@ -4,6 +4,8 @@ import { LucideIcon } from "lucide-react";
 import ShowMoreButton from "./ShowMoreButton";
 import SingleDocument from "./SingleDocument";
 import { useDisclosure } from "@mantine/hooks";
+import AppDivider from "../layout/AppDivider";
+import PageShell from "../layout/PageShell";
 
 export type DocumentCardProps = {
   sectionTitle: string;
@@ -32,39 +34,36 @@ export default function DocumentCard({
   const hasMore = files.length > MAX_VISIBLE;
   const visibleFiles = open ? files : files.slice(0, MAX_VISIBLE);
   return (
-    <>
-      <Box bd="1px solid var(--mantine-color-default-border)" bdrs="lg" p={10}>
-        <Grid>
-          <Grid.Col span={{ base: 12, md: 3 }} p={10}>
-            <Stack justify="center" align="center">
-              <Box bg="var(--mantine-primary-color-filled)" p={15} bdrs="xl">
-                <Flex justify="center" align="center">
-                  <Icon size={30} color="white" />
-                </Flex>
-              </Box>
-              <Title order={2} ta="center" fw="bolder">
-                {sectionTitle}
-              </Title>
-            </Stack>
-            <Flex justify="center" my={10}>
-              <Divider bd="2px solid var(--mantine-primary-color-7)" bdrs="lg" w="25%" />
-            </Flex>
+    <Box bd="1px solid var(--mantine-color-default-border)" bdrs="lg" p={10}>
+      <Grid>
+        <Grid.Col span={{ base: 12, md: 3 }} p={10}>
+          <Stack justify="center" align="center">
+            <Box bg="var(--mantine-primary-color-filled)" p={15} bdrs="xl">
+              <Flex justify="center" align="center">
+                <Icon size={30} color="white" />
+              </Flex>
+            </Box>
+            <Title order={2} ta="center" fw="bolder" c="var(--mantine-primary-color-filled)">
+              {sectionTitle}
+            </Title>
+          </Stack>
+          <Stack align="center" my={10}>
+            <AppDivider w={108} h={4} orientation={90} />
+          </Stack>
+          <Text ta="center">{sectionDescription}</Text>
+        </Grid.Col>
 
-            <Text ta="center">{sectionDescription}</Text>
-          </Grid.Col>
+        <Divider orientation="vertical" visibleFrom="md" />
 
-          <Divider orientation="vertical" visibleFrom="md" />
-
-          <Grid.Col span={{ base: 12, md: "auto" }}>
-            <Stack gap={10}>
-              {visibleFiles.map((file) => (
-                <SingleDocument key={file.id} document={file} />
-              ))}
-            </Stack>
-            {hasMore ? <ShowMoreButton open={open} toggle={toggle} files={files} /> : null}
-          </Grid.Col>
-        </Grid>
-      </Box>
-    </>
+        <Grid.Col span={{ base: 12, md: "auto" }}>
+          <Stack gap={10}>
+            {visibleFiles.map((file) => (
+              <SingleDocument key={file.id} document={file} />
+            ))}
+          </Stack>
+          {hasMore ? <ShowMoreButton open={open} toggle={toggle} files={files} /> : null}
+        </Grid.Col>
+      </Grid>
+    </Box>
   );
 }

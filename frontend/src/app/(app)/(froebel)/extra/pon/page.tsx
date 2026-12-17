@@ -1,6 +1,5 @@
-import { getTranslations } from "@/i18n/server";
+import PonSection from "@/components/pon/PonSection";
 
 export default async function Page() {
-  const t = await getTranslations();
-  return <>{t("pages.extra.pon.title")}</>;
+  return <PonSection />;
 }

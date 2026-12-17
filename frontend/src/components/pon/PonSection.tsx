@@ -4,6 +4,8 @@ import { Stack } from "@mantine/core";
 import { Award, FileCheck, Laptop } from "lucide-react";
 import { DocumentCardProps } from "../documents/DocumentCard";
 import DocumentCard from "../documents/DocumentCard";
+import { useTranslations } from "@/i18n/client";
+import PageShell from "../layout/PageShell";
 
 export default function PonSection() {
   const documentSections: DocumentCardProps[] = [
@@ -81,11 +83,15 @@ export default function PonSection() {
     },
   ];
 
+  const t = useTranslations();
+
   return (
-    <Stack gap={30}>
-      {documentSections.map((section) => (
-        <DocumentCard key={section.sectionTitle} {...section} />
-      ))}
-    </Stack>
+    <PageShell title={t("pages.extra.pon.title")}>
+      <Stack gap={30}>
+        {documentSections.map((section) => (
+          <DocumentCard key={section.sectionTitle} {...section} />
+        ))}
+      </Stack>
+    </PageShell>
   );
 }
